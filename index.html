@@ -59,10 +59,11 @@
   .handle.m i{background:#ff5f93}.handle.e i{background:#4fb3f6}
   #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;background:#fff;border-radius:5vmin;
     padding:5vmin 6vmin;max-width:80vw;text-align:center;font-size:min(5.5vmin,34px);color:#5a5a7a;font-weight:700;box-shadow:0 2vmin 5vmin rgba(0,0,0,.12)}
+  #msg{white-space:pre-line}
+  #msg.long{font-size:min(4.2vmin,22px);text-align:left;max-height:80vh;overflow:auto}
   #msg .big{margin:3vmin auto 0;min-height:14vmin}
   #busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;background:#fff;border-radius:5vmin;padding:5vmin 7vmin;font-size:min(6vmin,36px);font-weight:800;color:#6b6b8a;box-shadow:0 2vmin 5vmin rgba(0,0,0,.12)}
   #say{position:fixed;left:50%;transform:translateX(-50%);width:min(94vw,560px);z-index:11;display:flex;flex-direction:column;align-items:center;gap:1vh}
-  #sayTabs{display:flex;gap:2vmin}
   .tab{border:none;border-radius:4vmin;font:inherit;font-weight:800;font-size:min(3.9vmin,24px);padding:.8vh 2.6vmin;white-space:nowrap;background:rgba(255,255,255,.75);color:#6b6b8a;box-shadow:0 .6vmin 0 rgba(0,0,0,.08)}
   .tab.on{background:#ffb84d;color:#fff}
   #sayCard{position:relative;width:100%;background:#fff;border-radius:6vmin;box-shadow:0 1.2vmin 0 rgba(0,0,0,.07),0 2vmin 5vmin rgba(0,0,0,.08);
@@ -86,7 +87,24 @@
   #sayHint{font-size:min(5.4vmin,32px);font-weight:800;color:#7a7aa0;min-height:1.3em;text-align:center;background:rgba(255,255,255,.7);border-radius:4vmin;padding:0 3vmin}
   #ear.compact #earBall{width:min(15vmin,96px);height:min(15vmin,96px);font-size:min(9vmin,58px)}
   #ear.compact #earLabel{display:none}
-  #btnMode{font-size:min(8vmin,48px);min-width:18vmin;min-height:18vmin;border-radius:5vmin}
+  #modeBar{position:fixed;top:max(1.5vmin,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:20}
+  #btnMode{border:none;border-radius:5vmin;font:inherit;font-weight:900;font-size:min(5vmin,30px);min-height:14vmin;padding:0 4vmin;color:#fff;background:#7fc8f8;
+    box-shadow:0 1vmin 0 rgba(0,0,0,.12);white-space:nowrap}
+  #btnMode.toQa{background:#b48cf0}#btnMode.toRep{background:#5cc98a}
+  #tabs{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:2vmin;z-index:19}
+  #micBar{width:min(40vmin,240px);height:min(3.4vmin,20px);border-radius:3vmin;background:rgba(255,255,255,.85);overflow:hidden;box-shadow:inset 0 0 0 .4vmin rgba(0,0,0,.06)}
+  #micFill{height:100%;width:0%;background:linear-gradient(90deg,#8fd694,#ffd166 70%,#ff8fab);border-radius:3vmin;transition:width .06s linear}
+  #ear.compact #micBar{width:min(24vmin,150px)}
+  .modeBtns{display:flex;gap:5vmin;flex-wrap:wrap;justify-content:center}
+  .modeBtns{flex-wrap:nowrap;gap:4vmin}
+  .modeBtns .big{min-width:0;width:min(42vmin,260px);min-height:min(42vmin,260px);border-radius:8vmin;padding:3vmin 2vmin;font-size:min(5.6vmin,36px)}
+  .modeBtns .big .ico{font-size:min(13vmin,84px);white-space:nowrap}
+  #ear.compact{bottom:max(4vmin,env(safe-area-inset-bottom))}
+  #ear.compact #micBar{height:min(2.6vmin,16px)}
+  #mictest{position:fixed;inset:0;z-index:55;background:rgba(240,248,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:4vmin;box-sizing:border-box}
+  #mtInfo{font:600 min(3.6vmin,18px)/1.45 ui-monospace,Menlo,monospace;color:#44445a;background:#fff;border-radius:3vmin;padding:2vmin 3vmin;max-width:92vw;white-space:pre-wrap;word-break:break-word}
+  #mtBar{width:min(80vw,420px);height:5vmin}
+  #mictest .big{min-height:13vmin;font-size:min(5vmin,30px);padding:2vmin 4vmin}
   #buddy{position:absolute;left:1vmin;top:1vmin;width:min(17vmin,100px);height:min(17vmin,100px);pointer-events:none}
   #qaChoices{display:flex;gap:2vmin;justify-content:center;margin-top:.8vh;flex-wrap:nowrap}
   .choice{border:none;border-radius:4vmin;background:#f3f7ff;box-shadow:0 .8vmin 0 rgba(0,0,0,.07);padding:.5vh 1.5vmin;display:flex;flex-direction:column;align-items:center;font:inherit;min-width:19vmin;flex:0 1 auto}
@@ -109,21 +127,25 @@
 
 <!-- play HUD -->
 <div id="starCount" class="hidden">⭐ <span id="nStars">0</span></div>
-<div class="topbar hidden" id="topbar"><button class="small" id="btnMode" aria-label="mode">💬</button><button class="small" id="btnSound" aria-label="sound">🔊</button></div>
+<div class="topbar hidden" id="topbar"><button class="small" id="btnSound" aria-label="sound">🔊</button></div>
+<div id="modeBar" class="hidden"><button id="btnMode"></button></div>
+<div id="tabs" class="hidden"><button class="tab" id="tab0">🔁 <span id="lblTab0">Talk</span></button><button class="tab on" id="tab1">🍎 <span id="lblTab1">Words</span></button><button class="tab" id="tab2">💬 <span id="lblTab2">Sentences</span></button></div>
 <div id="say" class="hidden">
-  <div id="sayTabs"><button class="tab on" id="tab1">🍎 <span id="lblTab1">Words</span></button><button class="tab" id="tab2">💬 <span id="lblTab2">Sentences</span></button><button class="tab" id="tab3">❓ <span id="lblTab3">Questions</span></button></div>
   <div id="sayCard"><canvas id="buddy"></canvas><button class="arrow" id="prevBtn" aria-label="back">‹</button><div id="sayPic"></div><div id="sayWord"></div><div id="qaChoices" class="hidden"></div><button class="arrow" id="nextBtn" aria-label="next">›</button></div>
   <div id="sayHint"></div>
 </div>
 <div id="words" class="hidden"></div>
-<div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="earLabel">I'm listening...</div></div>
+<div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="micBar"><div id="micFill"></div></div><div id="earLabel">I'm listening...</div></div>
 <button class="small hidden" id="parentBtn">⚙️ <span id="lblHold">hold</span></button>
 
 <!-- start -->
 <div class="screen" id="start">
   <h1 id="title">Talking Me</h1>
   <img id="startFace" class="hidden" alt="">
-  <button class="big green" id="btnStart"><span class="ico">▶</span><span id="lblStart">TAP TO START</span></button>
+  <div class="modeBtns">
+    <button class="big green" id="btnRepeat"><span class="ico">🔁</span><span id="lblRepeat">REPEAT</span></button>
+    <button class="big" style="background:#b48cf0" id="btnQA"><span class="ico">🐻❓</span><span id="lblQA">QUESTIONS</span></button>
+  </div>
   <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
 </div>
 
@@ -163,7 +185,9 @@
   </div>
   <div class="row">
     <button class="big blue" id="pCheck">✅ <span id="lblPCheck">Check words</span>: <span id="vCheck"></span></button>
-    <button class="big blue" id="pModel">🗣️ <span id="lblPModel">Helper voice</span>: <span id="vModel"></span></button>
+    <button class="big blue" id="pModel">🐻 <span id="lblPModel">Bear voice</span>: <span id="vModel"></span></button>
+    <button class="big blue" id="pFirst">🐻🍎 <span id="lblPFirst">Bear says the word first</span>: <span id="vFirst"></span></button>
+    <button class="big" style="background:#c9c9de" id="pMicTest">🎤 <span id="lblPMic">Mic test</span></button>
     <button class="big blue" id="pQaPics">❓🖼️ <span id="lblPQa">Question pictures</span>: <span id="vQa"></span></button>
   </div>
   <div class="info" id="lblCheckNote"></div>
@@ -173,6 +197,15 @@
   <button class="big" style="background:#c9c9de" id="pHome">🏠</button></div>
 </div>
 
+<div id="mictest" class="hidden">
+  <h2>🎤 Mic test</h2>
+  <div id="mtBar" class="micBarBig" style="border-radius:3vmin;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 .5vmin rgba(0,0,0,.08)"><div id="mtFill" style="height:100%;width:0%;background:linear-gradient(90deg,#8fd694,#ffd166 70%,#ff8fab)"></div></div>
+  <div id="mtInfo"></div>
+  <div class="row" style="display:flex;gap:3vmin;flex-wrap:wrap;justify-content:center">
+    <button class="big pink" id="mtRec">⏺ <span id="mtRecLbl">Record 3 s and play</span></button>
+    <button class="big green" id="mtClose">✓</button>
+  </div>
+</div>
 <div id="busy" class="hidden"></div>
 <div id="msg" class="hidden"><div id="msgText"></div><button class="big blue" id="msgBtn">OK</button></div>
 <div id="resume" class="hidden"><button class="big green" id="btnResume"><span class="ico">▶</span></button></div>
@@ -198,8 +231,11 @@ const WORDS = {
       hold:'hold',parent:'Grown-ups',photo:'Change photo',mouth:'Fix mouth',voice:'Voice',words:'Words',close:'Back to play',on:'on',off:'off',
       vo:{0:'normal',4:'high',6:'funny',8:'chipmunk'},repeats:'Repeats this time',badPhoto:'That photo did not open. Please try another one.',
       sayIt:'Say it! 🗣️',tryAgain:'Try again! 🙂',goodTry:'Good try! ⭐',praise:['Yay! 🎉','Super! 🌟','Well done! 👏','Great! 🎉','Wow! ✨'],
-      tab1:'Words',tab2:'Sentences',tab3:'Questions',look:'Look! 👀',qaPics:'Question pictures',check:'Check words',model:'Helper voice',
-      checkNote:'“Check words” lets the phone listen to see if he said the word. The phone sends the voice to its speech service (Google on Chrome, Apple on Safari) to do this. Turn it off and any talking counts.',
+      tab0:'Talk',repeat:'REPEAT',qa:'QUESTIONS',toQa:'🐻❓ Questions',toRep:'🔁 Repeat',first:'Bear says the word first',
+      micDenied:'The microphone is blocked, so he cannot be heard. To allow it:\n• iPhone: tap “aA” in the address bar › Website Settings › Microphone › Allow (or Settings › Safari › Microphone). Then reload.\n• Android Chrome: tap the lock 🔒 next to the address › Permissions › Microphone › Allow. Then reload.',
+      noMicFound:'No microphone was found on this device.',
+      tab1:'Words',tab2:'Sentences',tab3:'Questions',look:'Look! 👀',qaPics:'Question pictures',check:'Check words',model:'Bear voice',
+      checkNote:'“Check words” is off: any talking counts, and the repeat is always his own voice. If you turn it on (Android Chrome only), the phone sends the voice to Google to check the word. On iPhone it stays off because it would block the microphone.',
       firstNote:'Grown-up: in “Say it!” the phone checks the words with its speech service (Google or Apple). You can turn checking off: hold ⚙️.'},
   ar:{title:'وجهي يتكلم',start:'اضغط للبدء',sub:'الوجه يعيد ما يقوله بصوت مضحك. الصورة والصوت يبقيان على هذا الهاتف.',
       listen:'أنا أسمعك...',hear:'أسمعك!',talk:'',pickTitle:'للأهل: اختر صورة لوجهه',take:'التقط صورة',choose:'اختر صورة',
@@ -211,7 +247,10 @@ const WORDS = {
       hold:'اضغط مطولاً',parent:'للأهل',photo:'تغيير الصورة',mouth:'ضبط الفم',voice:'الصوت',words:'الكلمات',close:'العودة للعب',on:'تشغيل',off:'إيقاف',
       vo:{0:'عادي',4:'عالٍ',6:'مضحك',8:'سنجاب'},repeats:'مرات التكرار',badPhoto:'لم تفتح الصورة. جرّب صورة أخرى.',
       sayIt:'قلها! 🗣️',tryAgain:'حاول مرة أخرى! 🙂',goodTry:'محاولة جميلة! ⭐',praise:['يااي! 🎉','ممتاز! 🌟','أحسنت! 👏','رائع! 🎉','واو! ✨'],
-      tab1:'كلمات',tab2:'جمل',tab3:'أسئلة',look:'انظر! 👀',qaPics:'صور الأسئلة',check:'تحقق من الكلمات',model:'صوت المساعد',
+      tab0:'كلام',repeat:'كرر',qa:'أسئلة',toQa:'🐻❓ أسئلة',toRep:'🔁 كرر',first:'الدب يقول الكلمة أولاً',
+      micDenied:'الميكروفون محظور لذلك لا يُسمع صوته. للسماح:\n• آيفون: اضغط «aA» في شريط العنوان › إعدادات الموقع › الميكروفون › سماح (أو الإعدادات › سفاري › الميكروفون). ثم أعد التحميل.\n• أندرويد كروم: اضغط القفل 🔒 بجانب العنوان › الأذونات › الميكروفون › سماح. ثم أعد التحميل.',
+      noMicFound:'لم يتم العثور على ميكروفون في هذا الجهاز.',
+      tab1:'كلمات',tab2:'جمل',tab3:'أسئلة',look:'انظر! 👀',qaPics:'صور الأسئلة',check:'تحقق من الكلمات',model:'صوت الدب',
       checkNote:'«تحقق من الكلمات» يجعل الهاتف يستمع ليعرف إن قال الكلمة. يرسل الهاتف الصوت إلى خدمة الكلام (جوجل في كروم، أبل في سفاري). أوقفه وسيُحسب أي كلام.',
       firstNote:'للأهل: في «قلها!» يتحقق الهاتف من الكلمات عبر خدمة الكلام (جوجل أو أبل). يمكنك إيقاف التحقق: اضغط مطولاً على ⚙️.'}
 };
@@ -219,14 +258,18 @@ const ls = {get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;
 let lang = ls.get('tm_lang','en');
 let soundOn = ls.get('tm_sound','1') === '1';
 let wordsOn = ls.get('tm_words','0') === '1';
-let checkOn = ls.get('tm_check','1') === '1';
-let modelOn = ls.get('tm_model','1') === '1';
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let checkOn = ls.get('tm_check2','0') === '1';      // off by default: recognition can steal the mic
+let modelOn = ls.get('tm_bear','1') === '1';        // the bear's own voice (prompts only, never the repeat)
+let bearFirst = ls.get('tm_bearfirst','0') === '1'; // bear says the card word first
+let appMode = ls.get('tm_app','repeat') === 'qa' ? 'qa' : 'repeat';
+let repeatSub = ['talk','words','sents'].includes(ls.get('tm_sub','words')) ? ls.get('tm_sub','words') : 'words';
 let semis = +ls.get('tm_semis','6'); if (![0,4,6,8].includes(semis)) semis = 6;
 const W = () => WORDS[lang] || WORDS.en;
 function applyLang(){
   const w = W();
   document.documentElement.lang = lang; document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
-  $('title').textContent = w.title; document.title = w.title; $('lblStart').textContent = w.start; $('startSub').textContent = w.sub;
+  $('title').textContent = w.title; document.title = w.title; $('startSub').textContent = w.sub;
   $('lblPickTitle').textContent = w.pickTitle; $('lblTake').textContent = w.take; $('lblChoose').textContent = w.choose; $('lblPickSub').textContent = w.pickSub;
   $('lblAuto').textContent = w.auto; $('lblDone').textContent = w.done; $('lblHold').textContent = w.hold; $('lblParent').textContent = w.parent;
   $('lblPPhoto').textContent = w.photo; $('lblPMouth').textContent = w.mouth; $('lblPVoice').textContent = w.voice; $('lblPWords').textContent = w.words;
@@ -236,7 +279,9 @@ function applyLang(){
   $('pInfo').textContent = w.repeats + ': ' + stars;
   $('lblPCheck').textContent = w.check; $('vCheck').textContent = checkOn ? w.on : w.off;
   $('lblPModel').textContent = w.model; $('vModel').textContent = modelOn ? w.on : w.off; $('lblCheckNote').textContent = w.checkNote;
-  $('lblTab1').textContent = w.tab1; $('lblTab2').textContent = w.tab2; $('lblTab3').textContent = w.tab3;
+  $('lblPFirst').textContent = w.first; $('vFirst').textContent = bearFirst ? w.on : w.off; $('lblTab0').textContent = w.tab0;
+  $('lblRepeat').textContent = w.repeat; $('lblQA').textContent = w.qa; updateModeBtn();
+  $('lblTab1').textContent = w.tab1; $('lblTab2').textContent = w.tab2; 
   $('lblPQa').textContent = w.qaPics; $('vQa').textContent = qaPics ? w.on : w.off;
   if (typeof renderCard === 'function' && say.ready) renderCard(false);
   if (!$('adjTop').classList.contains('hidden') && !detecting) $('adjTop').textContent = w.adjust;
@@ -377,25 +422,44 @@ function wsolaStretch(x, alpha, sr){
 }
 
 // ---------- microphone + "voice activity" ----------
-let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.004, loud = 0, pre = [], rec = [], recDur = 0, silence = 0, voiced = 0, recThr = 0.02;
+let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud = 0, pre = [], rec = [], recDur = 0, silence = 0, voiced = 0, recThr = 0.02;
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
-const MINTHR = 0.012, SILENCE_END = 0.8, MAX_REC = 8;
-async function startMic(){
-  if (stream) return true;
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ showMsg(W().noMic); return false; }
-  try{
+const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
+const diag = {perm:'?', err:'', recorder:'-', blocks:0, lastBlockAt:0, zeroSince:0, peak:0, starved:false, tracks:'-'};
+async function queryPerm(){ try{ const r = await navigator.permissions.query({name:'microphone'}); diag.perm = r.state; r.onchange = () => { diag.perm = r.state; }; }catch(e){ diag.perm = 'unknown'; } }
+let micStarting = null;
+function startMic(){
+  if (stream && stream.getAudioTracks().some(t => t.readyState === 'live')) { ensureAudio(); return Promise.resolve(true); }
+  if (micStarting) return micStarting;
+  micStarting = (async () => {
+    queryPerm();
+    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ diag.err = 'no getUserMedia (needs https)'; showMsg(W().noMic); return false; }
+    ensureAudio();
     try{ if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; }catch(e){}
-    stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
-  }catch(e){ console.warn(e); showMsg(W().micFail); return false; }
-  ensureAudio();
-  micSrc = ac.createMediaStreamSource(stream);
-  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90;
-  proc = ac.createScriptProcessor(2048, 1, 1);
-  const zero = ac.createGain(); zero.gain.value = 0;
-  micSrc.connect(hp); hp.connect(proc); proc.connect(zero); zero.connect(ac.destination);
-  proc.onaudioprocess = onMic;
-  return true;
+    try{
+      stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
+    }catch(e){
+      console.warn(e); diag.err = (e && e.name) + ': ' + (e && e.message);
+      if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')){ diag.perm = 'denied'; showMsg(W().micDenied); }
+      else if (e && e.name === 'NotFoundError') showMsg(W().noMicFound);
+      else showMsg(W().micFail);
+      stream = null; return false;
+    }
+    diag.perm = 'granted'; diag.err = '';
+    stream.getAudioTracks().forEach(t => { t.onended = () => { diag.tracks = 'ended'; stream = null; }; t.onmute = () => { diag.tracks = 'muted'; }; t.onunmute = () => { diag.tracks = 'live'; }; });
+    diag.tracks = stream.getAudioTracks().map(t => t.readyState + (t.muted ? '/muted' : '')).join(',');
+    ensureAudio(); try{ await ac.resume(); }catch(e){}   // iOS can pause audio while asking for the mic
+    try{ if (micSrc) micSrc.disconnect(); if (proc){ proc.onaudioprocess = null; proc.disconnect(); } }catch(e){}
+    micSrc = ac.createMediaStreamSource(stream);
+    const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 80;
+    proc = ac.createScriptProcessor(2048, 1, 1); diag.recorder = 'Web Audio ScriptProcessor (2048 @ ' + ac.sampleRate + ' Hz)';
+    const zero = ac.createGain(); zero.gain.value = 0;
+    micSrc.connect(hp); hp.connect(proc); proc.connect(zero); zero.connect(ac.destination);
+    proc.onaudioprocess = onMic;
+    return true;
+  })();
+  return micStarting.finally(() => { micStarting = null; });
 }
 function stopMic(){
   try{ if (proc){ proc.onaudioprocess = null; proc.disconnect(); } if (micSrc) micSrc.disconnect(); }catch(e){}
@@ -404,13 +468,17 @@ function stopMic(){
 }
 function onMic(e){
   const x = e.inputBuffer.getChannelData(0); let s = 0; for (let i=0;i<x.length;i++) s += x[i]*x[i];
-  const rms = Math.sqrt(s/x.length), dur = x.length / ac.sampleRate; micLevel = rms;
+  const rms = Math.sqrt(s/x.length), dur = x.length / ac.sampleRate, now = performance.now(); micLevel = rms;
+  diag.blocks++; diag.lastBlockAt = now; diag.peak = Math.max(diag.peak*0.995, rms);
+  if (rms < 1e-6){ if (!diag.zeroSince) diag.zeroSince = now; else if (now - diag.zeroSince > 2500 && !diag.starved){ diag.starved = true; if (recog){ srFailed = true; stopRecog(); diag.err = 'mic gave silence while word-checking ran: checking switched off'; } } }
+  else { diag.zeroSince = 0; diag.starved = false; }
+  if (mt.rec){ mt.buf.push(new Float32Array(x)); if (mt.buf.length*dur >= 3) mtDone(); }
   if (state === 'listen'){
     if (performance.now() < cooldownUntil){ pre.length = 0; loud = 0; return; }
     pre.push(new Float32Array(x)); while (pre.length > Math.ceil(0.3/dur)) pre.shift();
-    const thr = Math.max(MINTHR, noise*2.8);
+    const thr = Math.max(MINTHR, noise*2.5); diag.thr = thr;
     if (rms > thr){ if (++loud >= 2){ recThr = thr; rec = pre.slice(); pre = []; recDur = rec.length*dur; silence = 0; voiced = loud*dur; setState('record'); recStartAt = performance.now(); } }
-    else { loud = 0; noise = noise*0.97 + rms*0.03; }
+    else { loud = 0; noise = Math.min(0.05, noise*0.97 + rms*0.03); }
   } else if (state === 'record'){
     rec.push(new Float32Array(x)); recDur += dur;
     if (rms > recThr*0.75){ silence = 0; voiced += dur; } else silence += dur;
@@ -419,12 +487,12 @@ function onMic(e){
 }
 let recStartAt = 0;
 function finishRecord(dur){
-  if (voiced < 0.25){ setState('listen'); return; }
+  if (voiced < 0.2){ setState('listen'); return; }
   setState('process');
   const keepTail = 0.2, dropBlocks = Math.max(0, Math.floor((silence - keepTail)/dur));
   const blocks = rec.slice(0, rec.length - dropBlocks); rec = [];
   lastRecEnd = performance.now();
-  setTimeout(() => { if (say.on) judgeAttempt(blocks); else playBack(blocks); }, 0);
+  setTimeout(() => { if (say.on) sayHeard(blocks); else playBack(blocks); }, 0);
 }
 let lastRecEnd = 0;
 let curSrc = null, talkEndTimer = 0;
@@ -453,7 +521,7 @@ function endTalk(){ cooldownUntil = performance.now() + 450; pre = []; loud = 0;
 // ---------- speech recognition (optional; used for "Words" in free talk and for checking in "Say it!") ----------
 const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recog = null, recogText = '', recogAt = 0, recogWant = false, srFailed = false, heard = [], heardAt = 0, ignoreRecogUntil = 0, recogOnlyT = 0;
-function needRecog(){ return !!(SRClass && stream && !srFailed && (say.on ? checkOn : wordsOn)); }
+function needRecog(){ return !!(SRClass && !isIOS && stream && !srFailed && (say.on ? checkOn : wordsOn)); }
 function startRecog(){
   if (!needRecog() || recog) return;
   recogWant = true;
@@ -461,14 +529,12 @@ function startRecog(){
     recog = new SRClass(); recog.continuous = true; recog.interimResults = true; recog.maxAlternatives = 3; recog.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
     recog.onresult = ev => {
       const now = performance.now();
-      if (now < ignoreRecogUntil || state === 'model' || state === 'paused' || state === 'giggle' || state === 'talk' && say.on) return;
+      if (now < ignoreRecogUntil || state === 'model' || state === 'paused' || state === 'giggle' || (state === 'talk' && say.on && now - lastRecEnd > 2000)) return;
       let t = ''; const alts = [];
       for (let i = ev.resultIndex; i < ev.results.length; i++){ const r = ev.results[i]; t += r[0].transcript + ' '; for (let j = 0; j < r.length; j++) alts.push(r[j].transcript); }
       t = t.trim(); if (!t) return; alts.unshift(t);
       if (say.on){
         heard = heard.concat(alts).slice(-24); heardAt = now; window.__tm.heard = heard.slice();
-        // if the phone gave the mic to recognition only (some Androids), judge from the words alone
-        if (state === 'listen'){ clearTimeout(recogOnlyT); recogOnlyT = setTimeout(() => { if (state === 'listen' && say.on && matchHeard().ok) sayCorrect(null); }, 1400); }
       } else {
         if (state !== 'record' && state !== 'process' && state !== 'talk') return;
         recogText = t; recogAt = now; if (state === 'talk') showWords(t);
@@ -565,10 +631,10 @@ function qaArm(){ clearTimeout(qaTimer); qaTimer = setTimeout(function chk(){ if
 function qaTap(i, b){
   if (!['listen','model','record','judge'].includes(state)) return;
   try{ speechSynthesis.cancel(); }catch(e){}
-  if (i === 0){ renderChoices(true, true); sayCorrect(null); }
+  if (i === 0){ renderChoices(true, true); celebrate(); if (modelOn) speakText((lang === 'ar' ? 'نعم! ' : 'Yes! ') + answerText(), {rate: 0.9, pitch: 1.5, buddy: true}, () => {}); }
   else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); qaMiss(null); }
 }
-function qaMiss(blocks){
+function qaMiss(){
   clearTimeout(qaTimer); say.tries++; window.__tm.lastResult = 'miss';
   const it = qaItem();
   if (say.tries >= 2 || it.open){
@@ -610,13 +676,15 @@ function drawBuddy(t){
   else { x.beginPath(); x.arc(cx, cy + r*0.3, r*0.16, 0.15*Math.PI, 0.85*Math.PI); x.strokeStyle = '#4a3328'; x.lineWidth = r*0.05; x.lineCap = 'round'; x.stroke(); }
 }
 
-const say = {on: ls.get('tm_mode','say') !== 'free', level: [1,2,3].includes(+ls.get('tm_level','1')) ? +ls.get('tm_level','1') : 1, idx: [+ls.get('tm_i1','0')||0, +ls.get('tm_i2','0')||0, +ls.get('tm_i3','0')||0], tries: 0, ready: true, hits: 0};
+const say = {on: true, level: 1, idx: [+ls.get('tm_i1','0')||0, +ls.get('tm_i2','0')||0, +ls.get('tm_i3','0')||0], tries: 0, ready: true, hits: 0};
+function syncSay(){ say.on = appMode === 'qa' || repeatSub !== 'talk'; say.level = appMode === 'qa' ? 3 : repeatSub === 'words' ? 1 : 2; }
+syncSay();
 const curList = () => say.level === 1 ? CARDS : say.level === 2 ? SENTS : QAS;
 const curItem = () => { const L = curList(); return L[((say.idx[say.level-1] % L.length) + L.length) % L.length]; };
 const targetText = () => { const it = curItem(); if (say.level === 3) return lang === 'ar' ? it.qa : it.q; return lang === 'ar' ? it[2] : it[0]; };
 function renderCard(anim){
   const it = curItem(), t = targetText(), el = $('sayWord'), qa = say.level === 3;
-  $('tab1').classList.toggle('on', say.level === 1); $('tab2').classList.toggle('on', say.level === 2); $('tab3').classList.toggle('on', qa);
+  syncTabs();
   $('say').classList.toggle('qa', qa);
   if (!anim && el.dataset.t === t) return; el.dataset.t = t;
   if (qa){ $('sayPic').textContent = it.pic; $('sayPic').classList.toggle('none', !it.pic); $('sayPic').style.background = 'radial-gradient(circle at 50% 45%, #fff 0 35%, #e8f1ff 70%)';
@@ -627,7 +695,6 @@ function renderCard(anim){
   const n = Math.max(...t.split(' ').map(w => w.length)), total = t.length;
   const fs = say.level === 1 ? Math.min(17, 80/Math.max(3,n)) : say.level === 2 ? Math.min(11, 70/Math.max(4,n), 150/Math.max(8,total)) : Math.min(8.5, 62/Math.max(4,n), 150/Math.max(10,total));
   el.style.fontSize = `min(${fs}vmin, ${fs*6.4}px)`;
-  $('tab1').classList.toggle('on', say.level === 1); $('tab2').classList.toggle('on', say.level === 2);
   window.__tm.target = t; window.__tm.level = say.level; window.__tm.answer = qa ? answerText() : t;
 }
 function hint(t){ $('sayHint').textContent = t; }
@@ -638,22 +705,36 @@ function startCard(){
   say.tries = 0; heard = []; renderCard(true); hint(say.level === 3 ? '❓' : W().sayIt);
   if (say.level === 3){ setState('model'); cardTimer = setTimeout(() => speakText(targetText(), {rate: 0.85, pitch: 1.5, buddy: true}, () => {
       cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; if (state === 'model'){ toListen(); hint('❓ 🗣️'); qaArm(); } }), 550); return; }
-  if (modelOn){ setState('model'); cardTimer = setTimeout(() => sayModel(targetText(), toListen), 550); } else toListen();
+  if (modelOn && bearFirst){ setState('model'); cardTimer = setTimeout(() => sayModel(targetText(), toListen), 550); } else toListen();
 }
 function toListen(){
   if (!say.on) return; heard = []; setState('listen'); cooldownUntil = Math.max(cooldownUntil, performance.now() + 300); hint(say.level === 3 ? '❓ 🗣️' : W().sayIt);
 }
 function nextCard(dir){ clearTimeout(qaTimer); say.idx[say.level-1] += (dir || 1); ls.set('tm_i'+say.level, say.idx[say.level-1]); startCard(); }
-function setLevel(l){ say.level = l; ls.set('tm_level', l); startCard(); }
+function syncTabs(){ $('tab0').classList.toggle('on', repeatSub === 'talk'); $('tab1').classList.toggle('on', repeatSub === 'words'); $('tab2').classList.toggle('on', repeatSub === 'sents'); }
+function updateModeBtn(){ const b = $('btnMode'); if (!b) return; b.textContent = appMode === 'qa' ? W().toRep : W().toQa; b.className = appMode === 'qa' ? 'toRep' : 'toQa'; }
+function applyMode(){
+  syncSay(); syncTabs(); updateModeBtn(); window.__tm.app = appMode; window.__tm.sub = repeatSub;
+  clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false; afterTalk = null;
+  if (curSrc){ try{ curSrc.stop(); }catch(e){} }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const playing = !$('ear').classList.contains('hidden');
+  show('tabs', playing && appMode === 'repeat'); show('say', playing && say.on); hideWords(); layoutHud(); updateEar(true);
+  if (!playing) return;
+  restartRecog();
+  if (say.on) startCard(); else setState('listen');
+}
+function setApp(m){ appMode = m; ls.set('tm_app', m); applyMode(); }
+function setSub(x){ repeatSub = x; ls.set('tm_sub', x); applyMode(); }
 function pickVoice(){ try{ const vs = speechSynthesis.getVoices(), want = lang === 'ar' ? 'ar' : 'en';
-  return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want) && /female|samantha|karen|moira|google/i.test(v.name)) || vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want)); }catch(e){ return null; } }
+  return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want) && v.localService) || vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want)); }catch(e){ return null; } }
 let spSeq = 0;
 function speakText(text, opts, cb){
   const my = ++spSeq;
   let done = false; const fin = () => { if (done) return; done = true; clearTimeout(tt); if (my !== spSeq) return; if (opts.buddy) buddyTalk = false; cb && cb(); };
   if (opts.buddy) buddyTalk = true;
   const tt = setTimeout(fin, 1500 + text.length*140);
-  if (!soundOn || !('speechSynthesis' in window)){ setTimeout(fin, 700); return; }
+  if (!soundOn || !modelOn || !('speechSynthesis' in window)){ clearTimeout(tt); setTimeout(fin, opts.buddy ? 900 + text.length*45 : 300); return; }
   try{
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
     u.lang = lang === 'ar' ? 'ar-SA' : 'en-US'; const v = pickVoice(); if (v) u.voice = v;
@@ -661,7 +742,6 @@ function speakText(text, opts, cb){
   }catch(e){ fin(); }
 }
 function sayModel(text, cb){
-  if (!modelOn){ cb && cb(); return; }
   setState('model'); $('sayWord').classList.add('talkHint');
   speakText(text, {rate: 0.75, pitch: 1.3, buddy: true}, () => { $('sayWord').classList.remove('talkHint'); cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; if (state === 'model') cb && cb(); });
 }
@@ -694,49 +774,39 @@ function matchHeard(){
   return {ok: best >= need, best, any: heard.length > 0};
 }
 window.__tm = window.__tm || {}; 
-function judgeAttempt(blocks){
-  setState('judge'); const start = performance.now();
-  const checking = checkOn && SRClass && !srFailed && !!recog;
-  const tick = () => {
-    if (!say.on) return;
-    const m = matchHeard();
-    if (m.ok) return sayCorrect(blocks);
-    if (!checking) return sayCorrect(blocks);                          // no checking: any talking counts
-    if (performance.now() - start < 1400) return setTimeout(tick, 100); // give recognition a moment
-    if (!m.any) return sayCorrect(blocks);                             // recognition heard nothing: be generous
-    sayMiss(blocks);
-  };
-  tick();
-}
 function confetti(n){ const cs = ['#ff7fa8','#7fc8f8','#8fd694','#ffd166','#c3a6ff','#ffb84d'];
   for (let i=0;i<n;i++) parts.push({x:Math.random()*VW, y:-Math.random()*VH*0.2, vx:(Math.random()-.5)*VW*0.3, vy:Math.random()*VH*0.2, life:2.2, r:Math.min(VW,VH)*0.012*(1+Math.random()), c:cs[i%cs.length], rot:Math.random()*6, rect:true}); }
-function sayCorrect(blocks){
-  clearTimeout(recogOnlyT); clearTimeout(qaTimer); if (state === 'talk') return;
-  if (say.level === 3) renderChoices(true, true);
+function checkingActive(){ return !!(checkOn && SRClass && !isIOS && !srFailed && recog); }
+function sayHeard(blocks){
+  clearTimeout(qaTimer);
+  // play HIS recording right away (never blocked by checking), then decide how to celebrate
+  playBack(blocks, () => {
+    const m = matchHeard();
+    window.__tm.match = m;
+    if (!checkingActive() || m.ok || !m.any) celebrate();
+    else sayMiss();
+  });
+}
+function celebrate(){
+  clearTimeout(qaTimer);
   say.hits++; window.__tm.hits = say.hits; window.__tm.lastResult = 'correct';
   const P = W().praise; hint(P[say.hits % P.length]);
   $('sayWord').classList.remove('talkHint'); $('sayWord').classList.add('lit');
   $('sayPic').classList.remove('pop'); void $('sayPic').offsetWidth; $('sayPic').classList.add('yay');
+  if (say.level === 3) renderChoices(true, true);
   confetti(60); chime();
-  const go = () => { setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1100); };
-  if (blocks) playBack(blocks, go);
-  else funnySpeak(say.level === 3 ? (answerText() || targetText()) : targetText(), go);
+  setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1300);
 }
-function sayMiss(blocks){
-  if (say.level === 3) return qaMiss(blocks);
+function sayMiss(){
+  if (say.level === 3) return qaMiss();
   say.tries++; window.__tm.lastResult = 'miss';
-  if (say.tries >= 2){ hint(W().goodTry); $('sayWord').classList.add('lit'); confetti(20); playBack(blocks, () => { setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1000); }); return; }
+  if (say.tries >= 2){ hint(W().goodTry); $('sayWord').classList.add('lit'); confetti(20); setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1200); return; }
   hint(W().tryAgain); softBoop();
-  cardTimer = setTimeout(() => { if (modelOn) sayModel(targetText(), () => { toListen(); hint(W().tryAgain); }); else { toListen(); hint(W().tryAgain); } }, 700);
+  cardTimer = setTimeout(() => { if (modelOn) sayModel(targetText(), () => { toListen(); hint(W().tryAgain); }); else { toListen(); hint(W().tryAgain); } }, 600);
 }
 function chime(){ if (!ac) return; [523,659,784,1047].forEach((f,i) => tone(f, 0.22, 'triangle', i*0.08, 0.25)); }
 function softBoop(){ if (!ac) return; tone(440, 0.18, 'sine', 0, 0.18, 560); tone(560, 0.2, 'sine', 0.16, 0.16, 660); }
-// recognition-only success (no recording available): the phone voice says it in a funny voice, mouth moves
-let fakeTalk = false;
-function funnySpeak(text, cb){
-  setState('talk'); fakeTalk = true; stars++; $('nStars').textContent = stars; popStar();
-  speakText(text, {rate: 1.05, pitch: 2}, () => { fakeTalk = false; endTalk(); cb && cb(); });
-}
+let fakeTalk = false; // kept false: the repeat is never a synthetic voice
 
 // ---------- UI state ----------
 function setState(s){ state = s; window.__tm.state = s; updateEar(); }
@@ -750,11 +820,11 @@ function updateEar(force){
   $('earLabel').textContent = m === 'hear' ? W().hear : m === 'talk' ? '🔁' : W().listen;
 }
 function show(id, on){ $(id).classList.toggle('hidden', !on); }
-function playHud(on){ ['starCount','topbar','ear','parentBtn'].forEach(id => show(id, on)); show('say', on && say.on); if (!on) $('words').classList.add('hidden'); }
+function playHud(on){ ['starCount','topbar','ear','parentBtn','modeBar'].forEach(id => show(id, on)); show('tabs', on && appMode === 'repeat'); show('say', on && say.on); if (!on) $('words').classList.add('hidden'); }
 function adjustUi(on){ ['adjTop','adjBar','hE1','hE2','hM1','hM2'].forEach(id => show(id, on)); }
-function showMsg(t, cb){ $('msgText').textContent = t; show('msg', true); $('msgBtn').onclick = () => { show('msg', false); cb && cb(); }; }
+function showMsg(t, cb){ $('msgText').textContent = t; $('msg').classList.toggle('long', t.length > 140); show('msg', true); $('msgBtn').onclick = () => { show('msg', false); cb && cb(); }; }
 
-async function goStart(){ stopMic(); playHud(false); adjustUi(false); show('pick', false); show('panel', false); show('start', true); setState('off'); }
+async function goStart(){ stopRecog(); playHud(false); adjustUi(false); show('pick', false); show('panel', false); show('start', true); setState('off'); }
 function goPick(){ show('start', false); show('panel', false); playHud(false); show('pick', true); show('btnPickBack', !!img); setState('pick'); }
 async function goAdjust(runDetect){
   show('pick', false); show('start', false); show('panel', false); playHud(false); adjustUi(true); setState('adjust');
@@ -771,7 +841,7 @@ async function autoFind(){
 async function goPlay(){
   adjustUi(false); show('pick', false); show('start', false); show('panel', false);
   ensureAudio(); playHud(true); setState('listen'); layoutHud();
-  const ok = await startMic(); if (!ok) return;
+  const ok = await startMic(); window.__tm.micOk = ok; if (!ok) return;
   if (needRecog()) startRecog();
   if (say.on){
     if (checkOn && SRClass && ls.get('tm_note','0') !== '1'){ ls.set('tm_note','1'); setState('paused'); showMsg(W().firstNote, () => startCard()); }
@@ -1017,11 +1087,13 @@ function computeCard(){
   const ex = (g.e1[0]+g.e2[0])/2, ey = (g.e1[1]+g.e2[1])/2;
   let cx = (ex + g.mx)/2, cy = ey + (g.my - ey)*0.4;
   cx = Math.min(imgW - cw/2, Math.max(cw/2, cx)); cy = Math.min(imgH - ch/2, Math.max(ch/2, cy));
-  const top = say.on ? VH*0.105 : VH*0.14, availH = say.on ? VH*0.33 : VH*0.58, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
+  const tabsOn = !$('tabs').classList.contains('hidden'), hudTop = Math.max(VH*0.09, ($('modeBar').getBoundingClientRect().bottom || 0) + VH*0.012);
+  const top = hudTop + (tabsOn ? VH*0.06 : 0), availH = say.on ? VH*0.31 - (tabsOn ? VH*0.02 : 0) : VH*0.56, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
   card = {w:cw*s, h:ch*s, s, cx, cy, cw, ch}; card.x = (VW - card.w)/2; card.y = top + (availH - card.h)/2;
 }
 function layoutHud(){ computeCard(); const w = $('words'); w.style.top = 'auto'; w.style.bottom = Math.max(0, VH - (card.y + card.h*0.97)) + 'px';
-  $('say').style.top = (card.y + card.h + VH*0.022) + 'px'; }
+  $('say').style.top = (card.y + card.h + VH*0.022) + 'px';
+  const hb = Math.max(VH*0.09, ($('modeBar').getBoundingClientRect().bottom || 0) + VH*0.012); $('tabs').style.top = hb + 'px'; }
 // adjust layout (whole photo)
 let adj = {x:0,y:0,s:1};
 function computeAdj(){ if (!img) return; const top = VH*0.17, bot = VH*0.17, s = Math.min(VW*0.96/imgW, (VH-top-bot)/imgH); adj = {s, x:(VW-imgW*s)/2, y:top + ((VH-top-bot) - imgH*s)/2}; }
@@ -1085,6 +1157,8 @@ function frame(now){
     // ear ring follows mic level
     const lv = state === 'record' || state === 'listen' ? Math.min(1, micLevel*12) : 0;
     $('earRing').style.transform = `scale(${1 + lv*0.35})`; $('earBall').style.transform = `scale(${1 + lv*0.12})`;
+    $('earRing').style.opacity = (state === 'record' ? 1 : Math.min(1, lv*2.5)).toFixed(2);
+    const pct = Math.min(100, Math.max(0, (Math.log10(Math.max(micLevel, 1e-4)) + 3.3)/2.3*100)); $('micFill').style.width = (state === 'talk' ? 0 : pct) + '%';
   }
   for (let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.life -= dt; if (p.life <= 0){ parts.splice(i,1); continue; }
     p.x += p.vx*dt; p.y += p.vy*dt; p.vy += VH*(p.rect ? 0.25 : 0.6)*dt; p.rot += dt*(p.rect ? 7 : 4); ctx.globalAlpha = Math.min(1, p.life*2);
@@ -1108,12 +1182,17 @@ cv.addEventListener('pointerdown', e => {
     setTimeout(() => { cooldownUntil = performance.now() + 500; if (state === 'giggle') setState('listen'); }, d*1000);
   }
 });
-$('btnStart').onclick = async () => {
-  ensureAudio();
+function unlockSpeech(){ try{ if ('speechSynthesis' in window){ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } }catch(e){} }
+async function startFrom(mode){
+  ensureAudio(); unlockSpeech();
+  appMode = mode; ls.set('tm_app', mode); syncSay(); updateModeBtn();
+  const micP = startMic();           // ask for the mic on this very first tap
   if (!img){ goPick(); return; }
   if (!marks) { marks = defaultMarks(); await goAdjust(true); return; }
-  goPlay();
-};
+  await micP; goPlay();
+}
+$('btnRepeat').onclick = () => startFrom('repeat');
+$('btnQA').onclick = () => startFrom('qa');
 async function onFile(e){
   const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
   try{
@@ -1127,18 +1206,10 @@ $('btnPickBack').onclick = () => { if (img && marks) goPlay(); else goStart(); }
 $('btnAuto').onclick = () => autoFind();
 $('btnDone').onclick = () => { ls.set('tm_marks', JSON.stringify(marks)); sampleLids(); ensureAudio(); goPlay(); };
 $('btnSound').onclick = () => { ensureAudio(); setSound(!soundOn); };
-function setMode(on){
-  say.on = on; ls.set('tm_mode', on ? 'say' : 'free'); $('btnMode').textContent = on ? '💬' : '🍎';
-  show('say', on); hideWords(); layoutHud(); updateEar(true); clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false;
-  if (curSrc){ afterTalk = null; try{ curSrc.stop(); }catch(e){} }
-  try{ speechSynthesis.cancel(); }catch(e){}
-  restartRecog();
-  if (on) startCard(); else setState('listen');
-}
-$('btnMode').onclick = () => { ensureAudio(); setMode(!say.on); };
-$('tab1').onclick = () => { ensureAudio(); setLevel(1); };
-$('tab2').onclick = () => { ensureAudio(); setLevel(2); };
-$('tab3').onclick = () => { ensureAudio(); setLevel(3); };
+$('btnMode').onclick = () => { ensureAudio(); setApp(appMode === 'qa' ? 'repeat' : 'qa'); };
+$('tab0').onclick = () => { ensureAudio(); setSub('talk'); };
+$('tab1').onclick = () => { ensureAudio(); setSub('words'); };
+$('tab2').onclick = () => { ensureAudio(); setSub('sents'); };
 $('pQaPics').onclick = () => { qaPics = !qaPics; ls.set('tm_qapics', qaPics?'1':'0'); applyLang(); };
 $('prevBtn').onclick = e => { e.stopPropagation(); ensureAudio(); nextCard(-1); };
 $('nextBtn').onclick = e => { e.stopPropagation(); ensureAudio(); nextCard(1); };
@@ -1147,7 +1218,7 @@ $('sayCard').addEventListener('pointerdown', e => { if (e.target.closest('.arrow
 $('sayCard').addEventListener('pointerup', e => {
   if (swipeX === null) return; const dx = e.clientX - swipeX; swipeX = null; ensureAudio();
   if (Math.abs(dx) > 50) { nextCard(dx < 0 ? 1 : -1); return; }
-  if (state === 'listen'){ $('sayPic').classList.remove('pop','yay'); void $('sayPic').offsetWidth; $('sayPic').classList.add('yay'); if (modelOn) sayModel(targetText(), toListen); }
+  if (state === 'listen'){ $('sayPic').classList.remove('pop','yay'); void $('sayPic').offsetWidth; $('sayPic').classList.add('yay'); if (modelOn && say.level !== 3) sayModel(targetText(), toListen); }
 });
 // parent corner: press and hold
 let holdT = 0;
@@ -1155,15 +1226,16 @@ $('parentBtn').addEventListener('pointerdown', e => { e.preventDefault(); clearT
 ['pointerup','pointercancel','pointerleave'].forEach(ev => $('parentBtn').addEventListener(ev, () => clearTimeout(holdT)));
 function openPanel(){ clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false; afterTalk = null; if (curSrc){ try{ curSrc.stop(); }catch(e){} } try{ speechSynthesis.cancel(); }catch(e){} setState('paused'); stopRecog(); applyLang(); show('panel', true); }
 $('pClose').onclick = () => { show('panel', false); setState('listen'); cooldownUntil = performance.now() + 400; restartRecog(); if (say.on) startCard(); };
-$('pCheck').onclick = () => { checkOn = !checkOn; ls.set('tm_check', checkOn?'1':'0'); applyLang(); };
-$('pModel').onclick = () => { modelOn = !modelOn; ls.set('tm_model', modelOn?'1':'0'); applyLang(); };
-$('pPhoto').onclick = () => { stopMic(); goPick(); };
-$('pMouth').onclick = () => { stopMic(); goAdjust(false); };
+$('pCheck').onclick = () => { if (isIOS){ checkOn = false; showMsg(W().checkNote); } else { checkOn = !checkOn; srFailed = false; } ls.set('tm_check2', checkOn?'1':'0'); applyLang(); };
+$('pModel').onclick = () => { modelOn = !modelOn; ls.set('tm_bear', modelOn?'1':'0'); applyLang(); };
+$('pFirst').onclick = () => { bearFirst = !bearFirst; ls.set('tm_bearfirst', bearFirst?'1':'0'); applyLang(); };
+$('pPhoto').onclick = () => { goPick(); };
+$('pMouth').onclick = () => { goAdjust(false); };
 $('pHome').onclick = () => goStart();
 $('pVoice').onclick = () => { const L = [6,8,4,0]; semis = L[(L.indexOf(semis)+1) % L.length]; ls.set('tm_semis', semis); applyLang(); };
 $('pWords').onclick = () => { wordsOn = !wordsOn; ls.set('tm_words', wordsOn?'1':'0'); applyLang(); };
 $('pLang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; ls.set('tm_lang', lang); applyLang(); };
-$('btnMode').textContent = say.on ? '💬' : '🍎';
+document.addEventListener('pointerdown', () => { if (ac && ac.state !== 'running') ac.resume().catch(()=>{}); }, true);
 $('btnResume').onclick = () => { ensureAudio(); show('resume', false); };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden){ if (curSrc){ try{ curSrc.stop(); }catch(e){} } stopRecog(); }
@@ -1171,12 +1243,65 @@ document.addEventListener('visibilitychange', () => {
   else startRecog();
 });
 
+// ---------- grown-ups: Mic test (diagnostics) ----------
+const mt = {rec:false, buf:[], iv:0};
+function mtLines(){
+  const now = performance.now(), sr = ac ? ac.sampleRate : 0;
+  const tr = stream ? stream.getAudioTracks().map(t => t.label.slice(0,28) + ' [' + t.readyState + (t.muted ? ', muted' : '') + (t.enabled ? '' : ', disabled') + ']').join(' ') : 'not started';
+  return [
+    'Secure page (https): ' + (window.isSecureContext ? 'yes' : 'NO'),
+    'Mic permission: ' + diag.perm,
+    'Mic: ' + tr,
+    'Audio engine: ' + (ac ? ac.state + ' @ ' + sr + ' Hz' : 'not started'),
+    'Recorder: ' + diag.recorder,
+    'Sound blocks: ' + diag.blocks + (diag.lastBlockAt ? ' (last ' + Math.round(now - diag.lastBlockAt) + ' ms ago)' : ''),
+    'Level now: ' + micLevel.toFixed(4) + '   peak: ' + diag.peak.toFixed(4) + (diag.starved ? '   ⚠ silence only' : ''),
+    'Noise floor: ' + noise.toFixed(4) + '   starts at: ' + Math.max(MINTHR, noise*2.5).toFixed(4),
+    'Word checking: ' + (checkOn ? 'on' : 'off') + (isIOS ? ' (iPhone: always off)' : '') + (recog ? ', running' : '') + (srFailed ? ', switched off after a problem' : ''),
+    'Repeat voice: his own recording, pitch +' + semis + ' semitones (never a phone voice)',
+    'Game state: ' + state,
+    diag.err ? 'Problem: ' + diag.err : 'Problem: none',
+    'Device: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 110)
+  ].join('\n');
+}
+async function openMicTest(){
+  ensureAudio(); show('mictest', true);
+  clearInterval(mt.iv); mt.iv = setInterval(() => {
+    $('mtInfo').textContent = mtLines();
+    const pct = Math.min(100, Math.max(0, (Math.log10(Math.max(micLevel, 1e-4)) + 3.3)/2.3*100)); $('mtFill').style.width = pct + '%';
+  }, 120);
+  await startMic(); try{ await ac.resume(); }catch(e){}
+}
+function closeMicTest(){ clearInterval(mt.iv); mt.rec = false; show('mictest', false); }
+async function mtStart(){
+  ensureAudio(); if (!(await startMic())) return;
+  try{ await ac.resume(); }catch(e){}
+  mt.buf = []; mt.rec = true; $('mtRecLbl').textContent = '🔴 … ' + (lang === 'ar' ? 'تكلم الآن' : 'speak now');
+  setTimeout(() => { if (mt.rec) mtDone(); }, 4000);
+}
+function mtDone(){
+  mt.rec = false; $('mtRecLbl').textContent = 'Record 3 s and play';
+  const sr = ac.sampleRate; let n = 0; mt.buf.forEach(b => n += b.length);
+  if (!n){ diag.err = 'recorded nothing: no sound blocks arrived from the mic'; return; }
+  const x = new Float32Array(n); let o = 0; mt.buf.forEach(b => { x.set(b, o); o += b.length; }); mt.buf = [];
+  let peak = 0; for (let i=0;i<n;i++) peak = Math.max(peak, Math.abs(x[i]));
+  diag.err = peak < 0.003 ? 'the recording is (almost) silent: peak ' + peak.toFixed(4) : diag.err;
+  const g = Math.min(8, 0.9/Math.max(peak, 1e-4)); for (let i=0;i<n;i++) x[i] *= g;
+  const play = (arr, rate, when) => { const b = ac.createBuffer(1, arr.length, sr); b.getChannelData(0).set(arr); const s2 = ac.createBufferSource(); s2.buffer = b; s2.playbackRate.value = rate; s2.connect(ac.destination); s2.start(ac.currentTime + when); return arr.length/sr/rate; };
+  const d1 = play(x, 1, 0.05);
+  const r = Math.pow(2, (semis || 6)/12); let y = x; try{ y = wsolaStretch(x, r, sr); }catch(e){}
+  play(y, r, d1 + 0.4);
+}
+$('pMicTest').onclick = () => openMicTest();
+$('mtClose').onclick = () => closeMicTest();
+$('mtRec').onclick = () => mtStart();
+
 // ---------- boot ----------
 window.__tm = {state:'off'};
 (async () => {
   resize(); applyLang();
   try{ const p = await idbGet('photo'); if (p){ await setPhoto(p); const m = ls.get('tm_marks', null); if (m) { marks = JSON.parse(m); sampleLids(); } } }catch(e){ console.warn(e); }
-  layoutHud(); requestAnimationFrame(frame);
+  updateModeBtn(); syncTabs(); queryPerm(); layoutHud(); requestAnimationFrame(frame);
 })();
 })();
 </script>
