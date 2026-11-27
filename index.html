@@ -101,8 +101,16 @@
   .modeBtns .big .ico{font-size:min(13vmin,84px);white-space:nowrap}
   #ear.compact{bottom:max(4vmin,env(safe-area-inset-bottom))}
   #ear.compact #micBar{height:min(2.6vmin,16px)}
-  #mictest{position:fixed;inset:0;z-index:55;background:rgba(240,248,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:4vmin;box-sizing:border-box}
-  #mtInfo{font:600 min(3.6vmin,18px)/1.45 ui-monospace,Menlo,monospace;color:#44445a;background:#fff;border-radius:3vmin;padding:2vmin 3vmin;max-width:92vw;white-space:pre-wrap;word-break:break-word}
+  #mictest{position:fixed;inset:0;z-index:55;background:rgba(240,248,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1.4vh;padding:4vmin 4vmin 8vmin;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #mictest>*{flex-shrink:0}
+  #mictest h2{margin:1vh 0 0}
+  #mtVoice{font:800 min(5.5vmin,30px)/1.2 Baloo\ 2,system-ui,sans-serif;padding:1.5vmin 4vmin;border-radius:5vmin;background:#e9e9f2;color:#777}
+  #mtVoice.yes{background:#8fd694;color:#fff}
+  #mtModes{display:flex;gap:2vmin}
+  #mtModes button{border:0;border-radius:3vmin;background:#fff;box-shadow:0 .6vmin 0 rgba(0,0,0,.1);font:700 min(3.8vmin,20px)/1.2 system-ui,sans-serif;padding:1.6vmin 2.6vmin;color:#555;display:flex;flex-direction:column;align-items:center}
+  #mtModes button small{font-weight:600;font-size:.8em;opacity:.8}
+  #mtModes button.on{background:#7aa7ff;color:#fff}
+  #mtInfo{font:600 min(3.1vmin,16px)/1.35 ui-monospace,Menlo,monospace;color:#44445a;background:#fff;border-radius:3vmin;padding:2vmin 3vmin;max-width:92vw;white-space:pre-wrap;word-break:break-word}
   #mtBar{width:min(80vw,420px);height:5vmin}
   #mictest .big{min-height:13vmin;font-size:min(5vmin,30px);padding:2vmin 4vmin}
   #buddy{position:absolute;left:1vmin;top:1vmin;width:min(17vmin,100px);height:min(17vmin,100px);pointer-events:none}
@@ -201,6 +209,8 @@
 <div id="mictest" class="hidden">
   <h2>🎤 Mic test</h2>
   <div id="mtBar" class="micBarBig" style="border-radius:3vmin;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 .5vmin rgba(0,0,0,.08)"><div id="mtFill" style="height:100%;width:0%;background:linear-gradient(90deg,#8fd694,#ffd166 70%,#ff8fab)"></div></div>
+  <div id="mtVoice">🗣️ Heard voice? <b>no</b></div>
+  <div id="mtModes"><button data-m="A">A Standard<small>–</small></button><button data-m="B">B Raw<small>–</small></button><button data-m="C">C Call mode<small>–</small></button></div>
   <div id="mtInfo"></div>
   <div class="row" style="display:flex;gap:3vmin;flex-wrap:wrap;justify-content:center">
     <button class="big pink" id="mtRec">⏺ <span id="mtRecLbl">Record 3 s and play</span></button>
@@ -427,7 +437,15 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v4';
+const APP_VERSION = '2026-11-27 v5';
+// mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
+const AMODES = {
+  A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
+  B: {name:'Raw',      c:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}, session:'auto'},
+  C: {name:'Call mode',c:{echoCancellation:false, noiseSuppression:true,  autoGainControl:true},  session:'play-and-record'}
+};
+let amode = AMODES[localStorage.getItem('tm_amode')] ? localStorage.getItem('tm_amode') : 'A';
+const modePeak = {A:null, B:null, C:null};
 const diag = {perm:'?', err:'', recorder:'-', blocks:0, lastBlockAt:0, zeroSince:0, peak:0, starved:false, tracks:'-'};
 async function queryPerm(){ try{ const r = await navigator.permissions.query({name:'microphone'}); diag.perm = r.state; r.onchange = () => { diag.perm = r.state; }; }catch(e){ diag.perm = 'unknown'; } }
 let micStarting = null;
@@ -438,9 +456,10 @@ function startMic(){
     queryPerm();
     if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ diag.err = 'no getUserMedia (needs https)'; showMsg(W().noMic); return false; }
     ensureAudio();
-    try{ if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; }catch(e){}
+    const M = AMODES[amode];
+    try{ if (navigator.audioSession && navigator.audioSession.type !== M.session) navigator.audioSession.type = M.session; }catch(e){}
     try{
-      stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation: !isIOS, noiseSuppression:true, autoGainControl:true}});
+      stream = await navigator.mediaDevices.getUserMedia({audio: Object.assign({channelCount:1}, M.c)});
     }catch(e){
       console.warn(e); diag.err = (e && e.name) + ': ' + (e && e.message);
       if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')){ diag.perm = 'denied'; showMsg(W().micDenied); }
@@ -459,7 +478,7 @@ function startMic(){
     const zero = ac.createGain(); zero.gain.value = 0;
     micAn = ac.createAnalyser(); micAn.fftSize = 2048; micAn.smoothingTimeConstant = 0;
     micSrc.connect(hp); hp.connect(proc); hp.connect(micAn); proc.connect(zero); zero.connect(ac.destination);
-    proc.onaudioprocess = onMic; recMode = 'sp'; diag.graphAt = performance.now();
+    proc.onaudioprocess = onMic; recMode = 'sp'; diag.graphAt = performance.now(); diag.peak = 0; noise = 0.001; noiseRaw = 0.001; if (modePeak[amode] === null) modePeak[amode] = 0;
     return true;
   })();
   return micStarting.finally(() => { micStarting = null; });
@@ -493,16 +512,22 @@ function onMic(e){
     const rms = Math.sqrt(s/x.length), dur = x.length / ac.sampleRate, now = performance.now(); micLevel = rms;
     const copy = new Float32Array(x);                      // copy now: the browser reuses this buffer
     ring.push({i: blockIdx++, d: copy}); while (ring.length > Math.ceil(RING_SEC/dur)) ring.shift();
-    diag.blocks++; diag.lastBlockAt = now; diag.peak = Math.max(diag.peak*0.995, rms);
+    diag.blocks++; diag.lastBlockAt = now; diag.peak = Math.max(diag.peak*0.995, rms); if (modePeak[amode] !== null) modePeak[amode] = Math.max(modePeak[amode], rms);
     if (rms < 1e-6){ if (!diag.zeroSince) diag.zeroSince = now; else if (now - diag.zeroSince > 2500 && !diag.starved){ diag.starved = true; if (recog){ srFailed = true; stopRecog(); diag.err = 'mic gave silence while word-checking ran: checking switched off'; } } }
     else { diag.zeroSince = 0; diag.starved = false; }
     vadStep(rms, blockFeatures(x, rms), dur, copy);
   }catch(err){ diag.err = 'mic: ' + err.message; }
 }
 function vadStep(rms, f, dur, copy){
-  const thr = Math.max(MINTHR*0.8, noise*3);
-  const voicedNow = f.band > thr && f.zcr < 0.35 && f.ratio > 0.4 && (f.flat < 0.3 || (f.band > thr*5 && f.flat < 0.45));
-  feat = Object.assign(f, {voiced: voicedNow, thr}); diag.thr = thr;
+  // relative to his own room: ~3.5x the background, never below 0.002 (works for a quiet iPhone mic too)
+  const thr = Math.max(0.002, noise*3.5), rthr = Math.max(0.0025, noiseRaw*4);
+  const bandOk = f.band > thr && f.zcr < 0.4 && f.ratio > 0.25 && (f.flat < 0.4 || (f.band > thr*4 && f.flat < 0.5));
+  const rmsOk = rms > rthr && f.zcr < 0.2 && f.flat < 0.4;     // fallback: clearly louder than the room and tonal (not hiss)
+  const warm = performance.now() - (diag.graphAt || 0) < 1200;  // first ~1 s after the mic opens: learn the room, don't trigger
+  if (warm){ noise = noise*0.85 + f.band*0.15; noiseRaw = noiseRaw*0.85 + rms*0.15; feat = Object.assign(f, {voiced:false, thr, rthr, via:''}); if (state === 'listen' && copy){ pre.push(copy); while (pre.length > 12) pre.shift(); } return; }
+  const voicedNow = bandOk || rmsOk;
+  if (voicedNow) diag.voiceAt = performance.now();
+  feat = Object.assign(f, {voiced: voicedNow, thr, rthr, via: bandOk ? 'speech band' : rmsOk ? 'loudness' : ''}); diag.thr = thr;
   if (state === 'listen'){
     if (copy){ pre.push(copy); while (pre.length > Math.ceil(0.45/dur)) pre.shift(); }
     if (performance.now() < cooldownUntil){ loud = 0; return; }
@@ -513,12 +538,13 @@ function vadStep(rms, f, dur, copy){
         diag.onset = {t: performance.now()|0, band: +f.band.toFixed(4), flat: +f.flat.toFixed(2), zcr: +f.zcr.toFixed(2), ratio: +f.ratio.toFixed(2), thr: +thr.toFixed(4), noise: +noise.toFixed(4)};
         recThr = thr; recPeakBand = f.band; setState('record'); recStartAt = performance.now(); if (!copy) mrStart();
       }
-    } else { loud = 0; noise = Math.min(0.05, noise*0.98 + f.band*0.02); noiseRaw = Math.min(0.08, noiseRaw*0.98 + rms*0.02); }
+    } else { loud = 0; }
+    if (!voicedNow){ noise = Math.min(0.05, noise*0.98 + f.band*0.02); noiseRaw = Math.min(0.08, noiseRaw*0.98 + rms*0.02); }
   } else if (state === 'record'){
     if (copy) rec.push(copy); recDur += dur;
     recPeakBand = Math.max(recPeakBand, f.band);
     // "still talking" is relative to this utterance too, so phone auto-gain on background noise can't keep it open
-    const still = f.band > Math.max(recThr*0.75, recPeakBand*0.08) && f.zcr < 0.45;
+    const still = (f.band > Math.max(recThr*0.75, recPeakBand*0.08) && f.zcr < 0.4 && f.flat < 0.45) || (rms > rthr*0.8 && f.zcr < 0.25 && f.flat < 0.45);
     if (still){ silence = 0; voiced += dur; lastVoicedLen = copy ? rec.length : 0; } else silence += dur;
     if (silence >= SILENCE_END || recDur >= MAX_REC) finishRecord(dur);
   }
@@ -550,7 +576,7 @@ function playBack(blocks, after){
   let x = new Float32Array(n), o = 0; blocks.forEach(b => { x.set(b, o); o += b.length; });
   denoise(x, sr);
   let peak = 0; for (let i=0;i<n;i++){ const a = Math.abs(x[i]); if (a > peak) peak = a; }
-  const g = Math.min(8, 0.9/Math.max(peak, 1e-4)); for (let i=0;i<n;i++) x[i] *= g;
+  const g = Math.min(80, 0.9/Math.max(peak, 1e-4)); for (let i=0;i<n;i++) x[i] *= g;   // normalise to 0.9 peak
   const f = Math.min(n, Math.round(sr*0.01)); for (let i=0;i<f;i++){ x[i] *= i/f; x[n-1-i] *= i/f; }
   const r = Math.pow(2, semis/12); let y = x;
   try{ if (semis) y = wsolaStretch(x, r, sr); }catch(e){ console.warn(e); y = x; }
@@ -561,7 +587,7 @@ function playBack(blocks, after){
   const done = () => { if (curSrc !== src) return; curSrc = null; clearTimeout(talkEndTimer); endTalk(); };
   src.onended = done; src.start();
   talkEndTimer = setTimeout(done, (y.length/sr/r)*1000 + 1500);
-  window.__tm.lastPlay = {inSec: n/sr, outSec: y.length/sr/r, semis};
+  window.__tm.lastPlay = {inSec: n/sr, outSec: y.length/sr/r, semis, inPeak: +peak.toFixed(4), gain: +g.toFixed(1)};
 }
 function endTalk(){ cooldownUntil = performance.now() + 450; pre = []; loud = 0; setTimeout(hideWords, 1800); if (state === 'talk' || state === 'giggle') setState('listen');
   if (afterTalk){ const f = afterTalk; afterTalk = null; f(); } }
@@ -1360,11 +1386,12 @@ function mtLines(){
     'Mic permission: ' + diag.perm,
     'Mic: ' + tr,
     'Audio engine: ' + (ac ? ac.state + ' @ ' + sr + ' Hz' : 'not started') + '   audioSession: ' + as,
+    'Mic setup: ' + amode + ' ' + AMODES[amode].name + ' (echo ' + (AMODES[amode].c.echoCancellation?'on':'off') + ', noise ' + (AMODES[amode].c.noiseSuppression?'on':'off') + ', auto-gain ' + (AMODES[amode].c.autoGainControl?'on':'off') + ')',
     'Recorder: ' + diag.recorder,
     'Sound blocks: ' + diag.blocks + (diag.lastBlockAt ? ' (last ' + Math.round(now - diag.lastBlockAt) + ' ms ago)' : ''),
     'Level now: ' + micLevel.toFixed(4) + '   peak: ' + diag.peak.toFixed(4) + (diag.starved ? '   ⚠ silence only' : ''),
-    'Speech band: ' + feat.band.toFixed(4) + '  flat: ' + feat.flat.toFixed(2) + '  zcr: ' + feat.zcr.toFixed(2) + '  → ' + (feat.voiced ? 'SPEECH' : '—'),
-    'Noise floor: ' + noise.toFixed(4) + '   starts at: ' + (feat.thr || 0).toFixed(4),
+    'Speech band: ' + feat.band.toFixed(4) + '  flat: ' + feat.flat.toFixed(2) + '  zcr: ' + feat.zcr.toFixed(2) + '  → ' + (feat.voiced ? 'VOICE (' + feat.via + ')' : '—'),
+    'Noise floor: ' + noise.toFixed(4) + '   starts at: ' + (feat.thr || 0).toFixed(4) + ' (or loudness ' + (feat.rthr || 0).toFixed(4) + ')',
     'Word checking: ' + (checkOn ? 'on' : 'off') + (isIOS ? ' (iPhone: always off)' : '') + (recog ? ', running' : '') + (srFailed ? ', switched off after a problem' : ''),
     'Repeat voice: his own recording, pitch +' + semis + ' semitones (never a phone voice)',
     'Game state: ' + state + (state === 'paused' ? ' (normal while this menu is open)' : '') + '   (auto-resumes: ' + (diag.wd || 0) + (diag.wdLast ? ', last ' + diag.wdLast : '') + ')',
@@ -1377,7 +1404,8 @@ function mtLines(){
 async function openMicTest(){
   ensureAudio(); show('mictest', true);
   clearInterval(mt.iv); mt.iv = setInterval(() => {
-    $('mtInfo').textContent = mtLines();
+    $('mtInfo').textContent = mtLines(); mtModesUI();
+    const v = diag.voiceAt && performance.now() - diag.voiceAt < 400; $('mtVoice').classList.toggle('yes', !!v); $('mtVoice').innerHTML = '🗣️ Heard voice? <b>' + (v ? 'YES' : 'no') + '</b>';
     const pct = Math.min(100, Math.max(0, (Math.log10(Math.max(micLevel, 1e-4)) + 3.3)/2.3*100)); $('mtFill').style.width = pct + '%';
   }, 120);
   await startMic(); try{ if (ac.state !== 'running') await ac.resume(); }catch(e){}
@@ -1406,13 +1434,21 @@ async function mtStart(){
     if (!data){ diag.mtResult = 'nothing captured'; diag.err = diag.err || 'no sound captured by either recorder'; return; }
     diag.mtResult = how + ', ' + (data.length/ac.sampleRate).toFixed(1) + ' s, peak ' + peak.toFixed(3) + (peak < 0.003 ? ' (silent)' : '');
     try{ if (ac.state !== 'running') await ac.resume(); }catch(e){}
-    const sr = ac.sampleRate, g = Math.min(8, 0.9/Math.max(peak, 1e-4)); for (let i=0;i<data.length;i++) data[i] *= g;
+    const sr = ac.sampleRate, g = Math.min(80, 0.9/Math.max(peak, 1e-4)); diag.mtResult += ', played louder x' + g.toFixed(0); for (let i=0;i<data.length;i++) data[i] *= g;
     const play = (arr, rate, when) => { const b = ac.createBuffer(1, arr.length, sr); b.getChannelData(0).set(arr); const s2 = ac.createBufferSource(); s2.buffer = b; s2.playbackRate.value = rate; s2.connect(ac.destination); s2.start(ac.currentTime + when); return arr.length/sr/rate; };
     const d1 = play(data, 1, 0.05);
     const r = Math.pow(2, (semis || 6)/12); let y = data; try{ y = wsolaStretch(data, r, sr); }catch(e){}
     play(y, r, d1 + 0.4);
   }, 3000);
 }
+function mtModesUI(){ document.querySelectorAll('#mtModes button').forEach(b => { const m = b.dataset.m; b.classList.toggle('on', m === amode); b.querySelector('small').textContent = modePeak[m] === null ? 'peak –' : 'peak ' + modePeak[m].toFixed(3); }); }
+async function setAmode(m){
+  if (!AMODES[m] || mt.busy) return; amode = m; localStorage.setItem('tm_amode', m);
+  try{ if (proc){ proc.onaudioprocess = null; proc.disconnect(); } if (micSrc) micSrc.disconnect(); }catch(e){}
+  if (stream) stream.getTracks().forEach(t => t.stop()); stream = micSrc = proc = null; recMode = 'sp'; diag.lastBlockAt = 0;
+  if (modePeak[m] === null) modePeak[m] = 0; await startMic(); try{ if (ac.state !== 'running') await ac.resume(); }catch(e){} mtModesUI();
+}
+document.querySelectorAll('#mtModes button').forEach(b => b.onclick = () => setAmode(b.dataset.m));
 $('pMicTest').onclick = () => openMicTest();
 $('mtClose').onclick = () => closeMicTest();
 $('mtRec').onclick = () => mtStart();
