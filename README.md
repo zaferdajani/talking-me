@@ -23,3 +23,9 @@ One self-contained `index.html`. Needs https for the microphone. Grown-ups menu 
 - **ME & YOU:** a toy goes to his photo or to the bear; he taps who has it, then reads and says "I have the ball" / "You have the ball" (or "My ball!" / "Your ball!"), always from his side.
 - **STAR SHOW:** his best tries, kept with "⭐ He said it!" / "⭐ Keep", played back as a short show with his face and the words lighting up (self-modelling). Grown-ups can listen to or delete each one. Saved tries are also used to model the phrase in his own voice next time.
 - No word checking is needed: any talking counts, and a grown-up button covers the rest. A gentle break reminder appears after 10 minutes.
+
+## v6.6 — TV mode
+- 📺 TV mode button on the start screen and in the grown-ups menu (remembered on the phone).
+- When the phone is turned sideways, the game offers TV mode.
+- Sideways layout for AirPlay mirroring: his face big on the left, words and pictures big on the right.
+- Grown-ups menu: Bunny camera front (default) or back (wide).

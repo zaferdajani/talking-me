@@ -203,6 +203,81 @@
   #actGrid.list .row .ai .e{font-size:min(8vmin,44px)}
   #actGrid.list .row .ai .t{text-align:left}
   #act.m-show #actGrid.one .ai{min-width:min(40vmin,220px);min-height:min(14vh,28vmin)}
+  /* ---------- v6.6 TV mode ---------- */
+  #btnTv{border:none;border-radius:4vmin;font:inherit;font-weight:800;font-size:min(3.6vmin,20px);padding:1vh 3vmin;background:rgba(255,255,255,.85);color:#6b6b8a;box-shadow:0 .6vmin 0 rgba(0,0,0,.08)}
+  #tvSuggest{position:fixed;left:50%;top:max(2vh,env(safe-area-inset-top));transform:translateX(-50%);z-index:58;background:#fff;border-radius:5vmin;padding:1.2vh 2.5vh;display:flex;gap:2vh;align-items:center;
+    font-weight:900;font-size:min(5vh,26px);color:#6b6b8a;box-shadow:0 1vh 3vh rgba(0,0,0,.15);white-space:nowrap}
+  #tvSuggest .abtn{min-height:10vh;font-size:min(5vh,26px)}
+  #tvSuggest.hidden,#tvTurn.hidden{display:none!important}
+  #tvTurn{position:fixed;left:50%;top:max(1vh,env(safe-area-inset-top));transform:translateX(-50%);z-index:58;background:#fff3c4;border-radius:4vmin;padding:1vh 3vmin;font-weight:900;font-size:min(4vmin,22px);color:#8a6a00}
+  #actCam.back #actVid,#actCam.back #actDots{transform:none}
+  body.tv #start{flex-direction:column;justify-content:center;gap:2.5vh;padding:3vh 4vw}
+  body.tv #start h1{font-size:10vh}
+  body.tv #startFace{width:20vh;height:20vh;border-width:1vh}
+  body.tv #startSub{display:none}
+  body.tv .modeGrid{grid-template-columns:repeat(3,minmax(0,1fr));width:min(88vw,160vh);gap:2.5vh}
+  body.tv .modeGrid .big{min-height:24vh;font-size:5.4vh;border-radius:5vh}
+  body.tv .modeGrid .big .ico{font-size:10vh}
+  body.tv #btnTv{font-size:4vh}
+  body.tv #starCount{font-size:7vh;padding:1vh 2.5vh;left:max(1.5vh,env(safe-area-inset-left))}
+  body.tv #modeBar{left:calc(max(1.5vh,env(safe-area-inset-left)) + 24vh);transform:none}
+  body.tv #btnMode{font-size:5vh;min-height:11vh;padding:0 3vh}
+  body.tv .topbar{right:max(1.5vh,env(safe-area-inset-right))}
+  body.tv #btnSound{font-size:6vh;min-width:11vh;min-height:11vh}
+  body.tv #tabs{left:auto!important;right:calc(max(1.5vh,env(safe-area-inset-right)) + 14vh);transform:none;top:2vh!important}
+  body.tv .tab{font-size:4.6vh;padding:1vh 2.4vh}
+  body.tv #say{left:auto!important;right:max(2vw,env(safe-area-inset-right));transform:none!important;width:52vw!important;top:15vh!important;bottom:2vh;justify-content:center;gap:2vh}
+  body.tv #sayCard{padding:2vh 9vh;border-radius:5vh}
+  body.tv #sayPic{width:30vh;height:30vh;font-size:21vh}
+  body.tv #say.qa #sayPic{width:22vh;height:22vh;font-size:15vh}
+  body.tv #buddy,body.tv #say.qa #buddy{width:16vh;height:16vh}
+  body.tv .arrow{width:10vh;height:10vh;font-size:6vh;max-width:none;max-height:none}
+  body.tv .choice{min-width:16vh;border-radius:3vh;padding:1vh 2vh}
+  body.tv .choice .ce{font-size:12vh}
+  body.tv .choice .ct{font-size:5.5vh}
+  body.tv #sayHint{font-size:6vh;border-radius:3vh}
+  body.tv #words{left:auto!important;right:2vw;transform:none;width:50vw;max-width:50vw;font-size:14vh;bottom:auto!important;top:40vh!important}
+  body.tv #ear{left:calc(max(1.5vh,env(safe-area-inset-left)) + 16vh)!important;right:auto!important;top:auto!important;bottom:max(1vh,env(safe-area-inset-bottom))!important;transform:none!important}
+  body.tv #ear.compact #earBall{width:11vh;height:11vh;font-size:7vh}
+  body.tv #ear #micBar{width:18vh;height:2vh}
+  body.tv #parentBtn{font-size:3.6vh;min-height:9vh;left:max(1.5vh,env(safe-area-inset-left))}
+  body.tv #keepBtn{left:auto;right:3vw;transform:none;font-size:4.6vh;min-height:10vh}
+  body.tv #act{left:auto!important;right:max(2vw,env(safe-area-inset-right));transform:none!important;width:52vw!important;top:14vh!important;max-height:85vh!important;gap:1.4vh;justify-content:flex-start}
+  body.tv #actAsk{padding:.6vh 3vh .6vh 1vh;border-radius:5vh}
+  body.tv #actBuddy{width:10vh;height:10vh}
+  body.tv #actQ{font-size:6vh}
+  body.tv #actGrid{gap:1.6vh}
+  body.tv #actGrid.shelf{padding:1.6vh;border-radius:4vh}
+  body.tv .ai{min-height:17vh;border-radius:3.5vh}
+  body.tv .ai .e{font-size:10.5vh}
+  body.tv .ai .t{font-size:4.6vh}
+  body.tv #actGrid.two .ai{min-height:22vh}
+  body.tv #actGrid.meyou .ai{min-height:30vh}
+  body.tv #actGrid.meyou canvas{width:19vh;height:19vh}
+  body.tv #actGrid.meyou .t{font-size:5.6vh}
+  body.tv .held{font-size:12vh}
+  body.tv #actGrid.one .ai{min-width:26vh;min-height:17vh}
+  body.tv #act.m-show #actGrid.one .ai{min-width:34vh;min-height:24vh}
+  body.tv #act.m-show #actGrid.one .ai .e{font-size:17vh}
+  body.tv #actHint{font-size:5.6vh;border-radius:3vh}
+  body.tv .abtn{font-size:5vh;min-height:10vh;border-radius:3vh;padding:0 3vh}
+  body.tv #actCam{width:calc(34vh*1.333)}
+  body.tv #act.m-says #actGrid.one .ai{min-height:13vh;min-width:22vh}
+  body.tv #act.m-says #actGrid.one .ai .e{font-size:9vh}
+  body.tv #actBar{gap:2vh}
+  body.tv #actGrid.list .row .ai{min-height:10vh}
+  body.tv #actGrid.list .row .ai .e{font-size:7vh}
+  body.tv #actToast{font-size:6vh}
+  body.tv #act{top:12vh!important;gap:1.1vh}
+  body.tv .ai{min-height:14.5vh}
+  body.tv .ai .e{font-size:9vh}
+  body.tv .ai .t{font-size:4.2vh}
+  body.tv #actHint{font-size:4.6vh;padding:.4vh 2vh}
+  body.tv .abtn{min-height:9vh;font-size:4.4vh}
+  body.tv #act.m-says #actAsk{display:none}
+  body.tv #actCam{width:calc(30vh*1.333)}
+  body.tv #act.m-says #actGrid.one .ai{min-height:11vh}
+  body.tv #act.m-says #actGrid.one .ai .e{font-size:7.5vh}
 </style>
 </head>
 <body>
@@ -229,6 +304,8 @@
 <div id="actFx"></div>
 <div id="actToast" class="hidden"></div>
 <button id="keepBtn" class="hidden">⭐ <span id="lblKeep">Keep for Star Show</span></button>
+<div id="tvSuggest" class="hidden"><span id="lblTvSug">Phone is sideways. Use TV mode?</span><button class="abtn" id="tvYes">📺 ✓</button><button class="abtn" id="tvNo">✖</button></div>
+<div id="tvTurn" class="hidden">📱↻ <span id="lblTvTurn">TV mode: turn the phone sideways</span></div>
 <div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="micBar"><div id="micFill"></div></div><div id="earLabel">I'm listening...</div></div>
 <button class="small hidden" id="parentBtn">⚙️ <span id="lblHold">hold</span></button>
 
@@ -245,6 +322,7 @@
     <button class="big actBtn" style="background:#f2b134" id="btn_show" data-m="show" data-en="STAR SHOW" data-ar="عرض النجوم"><span class="ico">⭐🎬</span><span class="lbl">STAR SHOW</span></button>
   </div>
   <div id="ver"></div>
+  <button id="btnTv">📺 TV mode: off</button>
   <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
 </div>
 
@@ -286,6 +364,8 @@
     <button class="big blue" id="pCheck">✅ <span id="lblPCheck">Check words</span>: <span id="vCheck"></span></button>
     <button class="big blue" id="pModel">🐻 <span id="lblPModel">Bear voice</span>: <span id="vModel"></span></button>
     <button class="big blue" id="pFirst">🐻🍎 <span id="lblPFirst">Bear says the word first</span>: <span id="vFirst"></span></button>
+    <button class="big blue" id="pTv">📺 <span id="lblPTv">TV mode</span>: <span id="vTv"></span></button>
+    <button class="big blue" id="pCam">📷 <span id="lblPCam">Bunny camera</span>: <span id="vCam"></span></button>
     <button class="big" style="background:#c9c9de" id="pMicTest">🎤 <span id="lblPMic">Mic test</span></button>
     <button class="big blue" id="pQaPics">❓🖼️ <span id="lblPQa">Question pictures</span>: <span id="vQa"></span></button>
   </div>
@@ -527,7 +607,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v6.5';
+const APP_VERSION = '2026-11-28 v6.6';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -863,7 +943,7 @@ function renderCard(anim){
   el.classList.remove('lit','talkHint'); fillLetters(el, t, 0.04);
   const n = Math.max(...t.split(' ').map(w => w.length)), total = t.length;
   const fs = say.level === 1 ? Math.min(17, 80/Math.max(3,n)) : say.level === 2 ? Math.min(11, 70/Math.max(4,n), 150/Math.max(8,total)) : Math.min(8.5, 62/Math.max(4,n), 150/Math.max(10,total));
-  el.style.fontSize = `min(${fs}vmin, ${fs*6.4}px)`;
+  el.style.fontSize = tvOn() ? (fs*0.95) + 'vh' : `min(${fs}vmin, ${fs*6.4}px)`;
   window.__tm.target = t; window.__tm.level = say.level; window.__tm.answer = qa ? answerText() : t;
 }
 function hint(t){ $('sayHint').textContent = t; }
@@ -1022,7 +1102,7 @@ async function goPlay(){
 // ---------- canvas ----------
 const cv = $('game'), ctx = cv.getContext('2d');
 let VW = 0, VH = 0, DPR = 1;
-function resize(){ DPR = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; cv.width = VW*DPR|0; cv.height = VH*DPR|0; layoutHandles(); layoutHud(); }
+function resize(){ tvApply(); DPR = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; cv.width = VW*DPR|0; cv.height = VH*DPR|0; layoutHandles(); layoutHud(); }
 addEventListener('resize', resize);
 // background bits
 const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -1261,6 +1341,7 @@ function computeCard(){
   const tabsOn = !$('tabs').classList.contains('hidden'), hudTop = Math.max(VH*0.09, ($('modeBar').getBoundingClientRect().bottom || 0) + VH*0.012);
   const top = hudTop + (tabsOn ? VH*0.06 : 0), availH = isAct(appMode) ? VH*actFaceH() : say.on ? VH*0.31 - (tabsOn ? VH*0.02 : 0) : VH*0.56, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
   card = {w:cw*s, h:ch*s, s, cx, cy, cw, ch}; card.x = (VW - card.w)/2; card.y = top + (availH - card.h)/2;
+  if (tvOn()){ const aw = VW*0.42, ah = VH*(appMode === 'says' ? 0.62 : 0.72), t2 = VH*0.14, s2 = Math.min(aw/cw, ah/ch); card = {w:cw*s2, h:ch*s2, s:s2, cx, cy, cw, ch}; card.x = Math.max(VW*0.03, 34) + (aw - card.w)/2; card.y = t2 + (ah - card.h)/2; }
 }
 function layoutHud(){ computeCard(); const w = $('words'); w.style.top = 'auto'; w.style.bottom = Math.max(0, VH - (card.y + card.h*0.97)) + 'px';
   $('say').style.top = (card.y + card.h + VH*0.022) + 'px'; actLayout();
@@ -1573,7 +1654,7 @@ let karaRaf = 0;
 function setPhrase(text, pro){
   act.phrase = text || ''; const el = $('actPhrase'); el.innerHTML = ''; el.classList.remove('lit');
   if (text) text.split(' ').forEach((w, i) => { const s = document.createElement('span'); s.className = 'w' + (pro && pro.includes(i) ? ' pro' : ''); s.textContent = w; el.appendChild(s); });
-  const n = (text || '').length; const fs = Math.min(11, 92/Math.max(7, n)); el.style.fontSize = `min(${fs}vmin, ${fs*6}px)`;
+  const n = (text || '').length; const fs = Math.min(11, 92/Math.max(7, n)); el.style.fontSize = tvOn() ? Math.min(15, 150/Math.max(7, n)) + 'vh' : `min(${fs}vmin, ${fs*6}px)`;
   window.__tm.phrase = act.phrase;
 }
 function litPhrase(){ const el = $('actPhrase'); el.classList.remove('lit'); void el.offsetWidth; el.classList.add('lit'); }
@@ -1792,10 +1873,10 @@ const SY = {cur:null, last:'', armed:false, armedAt:0, camOk:false, tries:0};
 async function camStart(){
   if (cam.stream && cam.stream.getVideoTracks().some(t => t.readyState === 'live')){ show('actCam', true); return true; }
   try{ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no camera api');
-    cam.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 480}, height: {ideal: 360}}, audio: false}); }
+    cam.stream = await navigator.mediaDevices.getUserMedia({video: camFacing === 'environment' ? {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}} : {facingMode: 'user', width: {ideal: 480}, height: {ideal: 360}}, audio: false}); }
   catch(e){ cam.err = (e && e.name) || 'camera'; cam.stream = null; return false; }
   const v = $('actVid'); v.srcObject = cam.stream; try{ await v.play(); }catch(e){}
-  show('actCam', true); layoutHud();
+  $('actCam').classList.toggle('back', camFacing === 'environment'); show('actCam', true); layoutHud();
   if (!cam.lm){
     cam.loading = cam.loading || (async () => { const vision = await import(MP_BUNDLE); const fs = await vision.FilesetResolver.forVisionTasks(MP_WASM);
       const o = d => ({baseOptions: {modelAssetPath: MP_POSE, delegate: d}, runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5});
@@ -2020,6 +2101,32 @@ function showManage(){
   const back = document.createElement('button'); back.className = 'abtn'; back.textContent = '⭐ ' + tr('Back to the show', 'العودة للعرض'); back.onclick = ev => { ev.stopPropagation(); showStart(); };
   g.appendChild(back);
 }
+
+// ---------------- v6.6: TV mode (AirPlay mirroring, landscape 16:9) ----------------
+var tvMode = ls.get('tm_tv', '0') === '1', camFacing = ls.get('tm_camfacing', 'user') === 'environment' ? 'environment' : 'user', tvAsked = false;
+function tvOn(){ return tvMode && innerWidth > innerHeight; }
+function tvApply(){
+  const on = tvOn(); document.body.classList.toggle('tv', on); window.__tm.tv = on;
+  const sug = $('tvSuggest'); if (sug) show('tvSuggest', !tvMode && !tvAsked && innerWidth > innerHeight && innerWidth >= 560);
+  const t = $('tvTurn'); if (t) show('tvTurn', tvMode && innerWidth <= innerHeight && !$('start').classList.contains('hidden'));
+  tvLabels();
+}
+function tvLabels(){
+  const b = $('btnTv'); if (b) b.textContent = '📺 ' + tr('TV mode', 'وضع التلفاز') + ': ' + (tvMode ? W().on : W().off);
+  const p = $('vTv'); if (p) p.textContent = tvMode ? W().on : W().off;
+  const c = $('vCam'); if (c) c.textContent = camFacing === 'environment' ? tr('back (wide)', 'الخلفية') : tr('front', 'الأمامية');
+  const l = $('lblPTv'); if (l) l.textContent = tr('TV mode', 'وضع التلفاز'); const lc = $('lblPCam'); if (lc) lc.textContent = tr('Bunny camera', 'كاميرا الأرنب');
+  const s1 = $('lblTvSug'); if (s1) s1.textContent = tr('Phone is sideways. Use TV mode?', 'الهاتف بالعرض. استخدم وضع التلفاز؟');
+  const s2 = $('lblTvTurn'); if (s2) s2.textContent = tr('TV mode: turn the phone sideways', 'وضع التلفاز: أدر الهاتف بالعرض');
+}
+function setTv(on){ tvMode = on; ls.set('tm_tv', on ? '1' : '0'); tvAsked = true; resize(); }
+$('btnTv').onclick = e => { e.stopPropagation(); setTv(!tvMode); };
+$('pTv').onclick = () => setTv(!tvMode);
+$('tvYes').onclick = e => { e.stopPropagation(); setTv(true); };
+$('tvNo').onclick = e => { e.stopPropagation(); tvAsked = true; tvApply(); };
+$('pCam').onclick = () => { camFacing = camFacing === 'user' ? 'environment' : 'user'; ls.set('tm_camfacing', camFacing); try{ camStop(); }catch(e){} tvLabels(); };
+$('pLang').addEventListener('click', tvLabels);
+addEventListener('orientationchange', () => setTimeout(resize, 250));
 
 document.querySelectorAll('.actBtn').forEach(b => b.onclick = () => startFrom(b.dataset.m));
 function actLabels(){ document.querySelectorAll('.actBtn').forEach(b => b.querySelector('.lbl').innerHTML = lang === 'ar' ? b.dataset.ar : b.dataset.en); $('lblSaid').textContent = tr('He said it!', 'قالها!'); $('lblKeep').textContent = tr('Keep for Star Show', 'احفظ لعرض النجوم'); $('ver').textContent = APP_VERSION; }
