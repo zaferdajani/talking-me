@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Talking Me</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#cfeefb;
+    font-family:"Baloo 2","Comic Sans MS","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  #game{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;z-index:5;padding:4vmin;box-sizing:border-box}
+  .hidden{display:none!important}
+  h1{margin:0;font-size:min(13vmin,90px);color:#ff7fa8;text-shadow:0 0.6vmin 0 #fff,0 1vmin 2vmin rgba(0,0,0,.08);letter-spacing:1px;text-align:center}
+  h2{margin:0;font-size:min(6.5vmin,40px);color:#6b6b8a;text-align:center;max-width:92vw}
+  .big{border:none;border-radius:6vmin;padding:4vmin 6vmin;min-width:min(52vmin,320px);min-height:20vmin;
+    font:inherit;font-size:min(7vmin,46px);font-weight:800;color:#fff;cursor:pointer;background:#7fc8f8;
+    box-shadow:0 1.4vmin 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;box-sizing:border-box}
+  .big:active{transform:translateY(1vmin);box-shadow:0 0.4vmin 0 rgba(0,0,0,.12)}
+  .big .ico{font-size:min(12vmin,80px);line-height:1}
+  .green{background:#8fd694}.pink{background:#ff9fbf}.blue{background:#7fc8f8}
+  label.big input{display:none}
+  .btns{display:flex;gap:4vmin;flex-wrap:wrap;justify-content:center}
+  .sub{font-size:min(4vmin,24px);color:#6b6b8a;font-weight:700;text-align:center;max-width:90vw}
+  #startFace{width:min(42vmin,260px);height:min(42vmin,260px);border-radius:50%;object-fit:cover;border:1.6vmin solid #fff;box-shadow:0 1.5vmin 4vmin rgba(0,0,0,.12)}
+  .topbar{position:fixed;top:max(1.5vmin,env(safe-area-inset-top));right:1.5vmin;display:flex;gap:1.5vmin;z-index:20}
+  .small{border:none;border-radius:3vmin;background:rgba(255,255,255,.88);font:inherit;font-weight:800;color:#6b6b8a;
+    font-size:min(4.2vmin,26px);min-width:12vmin;min-height:12vmin;padding:0 2vmin;cursor:pointer;box-shadow:0 .6vmin 0 rgba(0,0,0,.08)}
+  #btnSound{font-size:min(9vmin,56px);min-width:18vmin;min-height:18vmin;border-radius:5vmin}
+  .small.off{opacity:.5}
+  #starCount{position:fixed;left:1.5vmin;top:max(1.5vmin,env(safe-area-inset-top));z-index:20;background:rgba(255,255,255,.88);
+    border-radius:5vmin;padding:1.5vmin 3.5vmin;font-size:min(8vmin,50px);font-weight:800;color:#f2a516;box-shadow:0 .6vmin 0 rgba(0,0,0,.08)}
+  #ear{position:fixed;left:50%;transform:translateX(-50%);bottom:max(3vmin,env(safe-area-inset-bottom));z-index:12;display:flex;flex-direction:column;align-items:center;gap:1vmin;pointer-events:none}
+  #earBall{position:relative;width:min(22vmin,140px);height:min(22vmin,140px);border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:min(13vmin,84px);box-shadow:0 1vmin 3vmin rgba(0,0,0,.12);transition:background .2s}
+  #earRing{position:absolute;inset:-2vmin;border-radius:50%;border:1.4vmin solid #8fd694;opacity:.0;transition:opacity .2s}
+  #earLabel{font-size:min(6vmin,38px);font-weight:800;color:#6b6b8a;background:rgba(255,255,255,.8);border-radius:4vmin;padding:.5vmin 3vmin;white-space:nowrap}
+  #ear.hear #earBall{background:#e6f9e3}
+  #ear.hear #earRing{opacity:1}
+  #ear.talk #earBall{background:#ffe3ee}
+  #words{position:fixed;left:50%;transform:translateX(-50%);z-index:13;max-width:94vw;text-align:center;pointer-events:none;
+    font-size:min(14vmin,96px);font-weight:900;color:#ff6f9f;line-height:1.05;text-shadow:0 .7vmin 0 #fff,0 0 3vmin #fff;word-break:break-word}
+  #words span{display:inline-block;animation:pop .35s both}
+  @keyframes pop{0%{transform:scale(0) translateY(4vmin);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+  #parentBtn{position:fixed;left:1.5vmin;bottom:max(1.5vmin,env(safe-area-inset-bottom));z-index:20;opacity:.7;font-size:min(3.4vmin,20px);min-height:10vmin}
+  #panel{position:fixed;inset:0;z-index:40;background:rgba(207,238,251,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vmin;padding:4vmin;box-sizing:border-box;overflow:auto}
+  #panel .row{display:flex;gap:2.5vmin;flex-wrap:wrap;justify-content:center}
+  #panel .big{flex-direction:row;flex-wrap:wrap;gap:1.5vmin;min-height:14vmin;min-width:min(40vmin,260px);font-size:min(5vmin,30px);padding:2.5vmin 4vmin}
+  #panel .info{font-size:min(3.6vmin,20px);color:#6b6b8a;font-weight:700;text-align:center;max-width:90vw}
+  #adjBar{position:fixed;left:0;right:0;bottom:max(2vmin,env(safe-area-inset-bottom));display:flex;gap:3vmin;justify-content:center;z-index:25}
+  #adjBar .big{min-height:14vmin;min-width:min(36vmin,220px);font-size:min(5.5vmin,34px);padding:2vmin 4vmin}
+  #adjTop{position:fixed;left:2vmin;right:2vmin;top:max(2vmin,env(safe-area-inset-top));z-index:25;background:rgba(255,255,255,.9);border-radius:4vmin;padding:2vmin 3vmin;
+    text-align:center;font-size:min(4.4vmin,26px);font-weight:800;color:#6b6b8a}
+  .handle{position:fixed;z-index:24;width:min(13vmin,80px);height:min(13vmin,80px);margin:calc(min(13vmin,80px) / -2) 0 0 calc(min(13vmin,80px) / -2);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+  .handle i{display:block;width:38%;height:38%;border-radius:50%;border:.7vmin solid #fff;box-shadow:0 0 0 .5vmin rgba(0,0,0,.25)}
+  .handle.m i{background:#ff5f93}.handle.e i{background:#4fb3f6}
+  #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:50;background:#fff;border-radius:5vmin;
+    padding:5vmin 6vmin;max-width:80vw;text-align:center;font-size:min(5.5vmin,34px);color:#5a5a7a;font-weight:700;box-shadow:0 2vmin 5vmin rgba(0,0,0,.12)}
+  #msg .big{margin:3vmin auto 0;min-height:14vmin}
+  #busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;background:#fff;border-radius:5vmin;padding:5vmin 7vmin;font-size:min(6vmin,36px);font-weight:800;color:#6b6b8a;box-shadow:0 2vmin 5vmin rgba(0,0,0,.12)}
+  #resume{position:fixed;inset:0;z-index:60;background:rgba(207,238,251,.85);display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- play HUD -->
+<div id="starCount" class="hidden">⭐ <span id="nStars">0</span></div>
+<div class="topbar hidden" id="topbar"><button class="small" id="btnSound" aria-label="sound">🔊</button></div>
+<div id="words" class="hidden"></div>
+<div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="earLabel">I'm listening...</div></div>
+<button class="small hidden" id="parentBtn">⚙️ <span id="lblHold">hold</span></button>
+
+<!-- start -->
+<div class="screen" id="start">
+  <h1 id="title">Talking Me</h1>
+  <img id="startFace" class="hidden" alt="">
+  <button class="big green" id="btnStart"><span class="ico">▶</span><span id="lblStart">TAP TO START</span></button>
+  <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
+</div>
+
+<!-- pick photo -->
+<div class="screen hidden" id="pick">
+  <h2 id="lblPickTitle">Grown-up: pick a photo of his face</h2>
+  <div class="btns">
+    <label class="big pink"><span class="ico">📷</span><span id="lblTake">Take photo</span><input type="file" accept="image/*" capture="user" id="fileCam"></label>
+    <label class="big blue"><span class="ico">🖼️</span><span id="lblChoose">Choose photo</span><input type="file" accept="image/*" id="fileGal"></label>
+  </div>
+  <div class="sub" id="lblPickSub">Face the camera, mouth closed, good light. The photo stays on this phone. It is never uploaded.</div>
+  <button class="small hidden" id="btnPickBack">✖</button>
+</div>
+
+<!-- adjust mouth/eyes -->
+<div id="adjTop" class="hidden"></div>
+<div class="handle e hidden" id="hE1"><i></i></div>
+<div class="handle e hidden" id="hE2"><i></i></div>
+<div class="handle m hidden" id="hM1"><i></i></div>
+<div class="handle m hidden" id="hM2"><i></i></div>
+<div id="adjBar" class="hidden">
+  <button class="big blue" id="btnAuto"><span id="lblAuto">🔍 Find face</span></button>
+  <button class="big green" id="btnDone"><span id="lblDone">✓ Done</span></button>
+</div>
+
+<!-- parent panel -->
+<div id="panel" class="hidden">
+  <h2 id="lblParent">Grown-ups</h2>
+  <div class="row">
+    <button class="big pink" id="pPhoto">📷 <span id="lblPPhoto">Change photo</span></button>
+    <button class="big blue" id="pMouth">🎯 <span id="lblPMouth">Fix mouth</span></button>
+  </div>
+  <div class="row">
+    <button class="big blue" id="pVoice">🐿️ <span id="lblPVoice">Voice</span>: <span id="vVoice"></span></button>
+    <button class="big blue" id="pWords">🔤 <span id="lblPWords">Words</span>: <span id="vWords"></span></button>
+    <button class="big blue" id="pLang">🌐 <span id="vLang">EN</span></button>
+  </div>
+  <div class="info" id="pInfo"></div>
+  <div class="info" id="lblWordsNote">“Words” shows what he said in big letters. It uses the phone's speech service, which may send the voice online (Google on Chrome, Apple on Safari). Off by default.</div>
+  <div class="row"><button class="big green" id="pClose">✓ <span id="lblPClose">Back to play</span></button>
+  <button class="big" style="background:#c9c9de" id="pHome">🏠</button></div>
+</div>
+
+<div id="busy" class="hidden"></div>
+<div id="msg" class="hidden"><div id="msgText"></div><button class="big blue" id="msgBtn">OK</button></div>
+<div id="resume" class="hidden"><button class="big green" id="btnResume"><span class="ico">▶</span></button></div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const MP_BUNDLE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+const MP_WASM   = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
+const MP_MODEL  = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const qs = new URLSearchParams(location.search);
+
+// ---------- words ----------
+const WORDS = {
+  en:{title:'Talking Me',start:'TAP TO START',sub:'The face says back what he says, in a funny voice. The photo and voice stay on this phone.',
+      listen:"I'm listening...",hear:'I hear you!',talk:'',pickTitle:'Grown-up: pick a photo of his face',take:'Take photo',choose:'Choose photo',
+      pickSub:'Face the camera, mouth closed, good light. The photo stays on this phone. It is never uploaded.',
+      adjust:'Put the 🔵 dots on the eyes and the 🔴 dots on the two corners of the mouth',finding:'Finding the face…',
+      notFound:'I could not find the face by myself. Please move the dots by hand.',auto:'🔍 Find face',done:'✓ Done',
+      micFail:'The microphone did not start. Please allow the microphone. (On a phone the page must open with https.)',
+      noMic:'This browser has no microphone access here. Open the page with https in Safari or Chrome.',
+      hold:'hold',parent:'Grown-ups',photo:'Change photo',mouth:'Fix mouth',voice:'Voice',words:'Words',close:'Back to play',on:'on',off:'off',
+      vo:{0:'normal',4:'high',6:'funny',8:'chipmunk'},repeats:'Repeats this time',badPhoto:'That photo did not open. Please try another one.'},
+  ar:{title:'وجهي يتكلم',start:'اضغط للبدء',sub:'الوجه يعيد ما يقوله بصوت مضحك. الصورة والصوت يبقيان على هذا الهاتف.',
+      listen:'أنا أسمعك...',hear:'أسمعك!',talk:'',pickTitle:'للأهل: اختر صورة لوجهه',take:'التقط صورة',choose:'اختر صورة',
+      pickSub:'الوجه للأمام، الفم مغلق، إضاءة جيدة. الصورة تبقى على هذا الهاتف ولا تُرفع أبداً.',
+      adjust:'ضع النقاط 🔵 على العينين والنقاط 🔴 على طرفي الفم',finding:'أبحث عن الوجه…',
+      notFound:'لم أجد الوجه وحدي. حرّك النقاط بيدك من فضلك.',auto:'🔍 ابحث عن الوجه',done:'✓ تم',
+      micFail:'لم يعمل الميكروفون. اسمح بالميكروفون من فضلك. (على الهاتف يجب فتح الصفحة عبر https.)',
+      noMic:'هذا المتصفح لا يسمح بالميكروفون هنا. افتح الصفحة عبر https في سفاري أو كروم.',
+      hold:'اضغط مطولاً',parent:'للأهل',photo:'تغيير الصورة',mouth:'ضبط الفم',voice:'الصوت',words:'الكلمات',close:'العودة للعب',on:'تشغيل',off:'إيقاف',
+      vo:{0:'عادي',4:'عالٍ',6:'مضحك',8:'سنجاب'},repeats:'مرات التكرار',badPhoto:'لم تفتح الصورة. جرّب صورة أخرى.'}
+};
+const ls = {get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}, set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
+let lang = ls.get('tm_lang','en');
+let soundOn = ls.get('tm_sound','1') === '1';
+let wordsOn = ls.get('tm_words','0') === '1';
+let semis = +ls.get('tm_semis','6'); if (![0,4,6,8].includes(semis)) semis = 6;
+const W = () => WORDS[lang] || WORDS.en;
+function applyLang(){
+  const w = W();
+  document.documentElement.lang = lang; document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  $('title').textContent = w.title; document.title = w.title; $('lblStart').textContent = w.start; $('startSub').textContent = w.sub;
+  $('lblPickTitle').textContent = w.pickTitle; $('lblTake').textContent = w.take; $('lblChoose').textContent = w.choose; $('lblPickSub').textContent = w.pickSub;
+  $('lblAuto').textContent = w.auto; $('lblDone').textContent = w.done; $('lblHold').textContent = w.hold; $('lblParent').textContent = w.parent;
+  $('lblPPhoto').textContent = w.photo; $('lblPMouth').textContent = w.mouth; $('lblPVoice').textContent = w.voice; $('lblPWords').textContent = w.words;
+  $('lblPClose').textContent = w.close; $('vLang').textContent = lang.toUpperCase();
+  $('vVoice').textContent = w.vo[semis]; $('vWords').textContent = wordsOn ? w.on : w.off;
+  $('btnSound').textContent = soundOn ? '🔊' : '🔇'; $('btnSound').classList.toggle('off', !soundOn);
+  $('pInfo').textContent = w.repeats + ': ' + stars;
+  if (!$('adjTop').classList.contains('hidden') && !detecting) $('adjTop').textContent = w.adjust;
+  updateEar(true);
+}
+
+// ---------- storage (photo stays on device) ----------
+function idbOpen(){ return new Promise((res,rej)=>{ try{ const r = indexedDB.open('talking-me',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);}catch(e){rej(e);} }); }
+async function idbGet(k){ try{ const db = await idbOpen(); return await new Promise((res,rej)=>{ const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }catch(e){ return ls.get('tm_'+k,null); } }
+async function idbSet(k,v){ try{ const db = await idbOpen(); await new Promise((res,rej)=>{ const t = db.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){ ls.set('tm_'+k,v); } }
+
+// ---------- face data ----------
+let img = null, imgW = 0, imgH = 0, marks = null, lidColor = ['#e8b59a','#e8b59a'];
+// marks (normalized 0..1): e1,e2 eyes [x,y]; m1,m2 mouth corners [x,y]; my mouth line y (optional); chin y (optional); ewr/ehr eye size ratios
+function defaultMarks(){
+  return {e1:[0.39,0.40],e2:[0.61,0.40],m1:[0.43,0.62],m2:[0.57,0.62],my:null,chin:null,ewr:0.42,ehr:0.55,auto:false};
+}
+const P = (m) => [m[0]*imgW, m[1]*imgH];
+function geom(){
+  const e1=P(marks.e1), e2=P(marks.e2), m1=P(marks.m1), m2=P(marks.m2);
+  const dEye = Math.hypot(e2[0]-e1[0], e2[1]-e1[1]) || imgW*0.2;
+  const mx = (m1[0]+m2[0])/2, my = marks.my!=null ? marks.my*imgH : (m1[1]+m2[1])/2;
+  const mw = Math.max(Math.abs(m2[0]-m1[0]), dEye*0.35);
+  let yB = marks.chin!=null ? marks.chin*imgH + mw*0.35 : my + mw*1.25;
+  yB = Math.min(imgH, Math.max(yB, my + mw*0.6));
+  const ew = dEye*marks.ewr, eh = ew*marks.ehr, cornerY = (m1[1]+m2[1])/2;
+  // the lip line follows a smile/frown curve through the corners and the middle
+  const lineY = x => { const u = Math.min(1, Math.abs((x - mx)/(mw/2))); return my + (cornerY - my)*u*u; };
+  return {e1,e2,m1,m2,dEye,mx,my,mw,yB,ew,eh,lineY};
+}
+function sampleLids(){
+  try{
+    const c = document.createElement('canvas'); c.width = imgW; c.height = imgH; const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(img,0,0);
+    const g = geom();
+    lidColor = [g.e1,g.e2].map(e => {
+      const sx = Math.round(e[0]-g.ew*0.15), sy = Math.round(e[1]-g.eh*1.05), sw = Math.max(2,Math.round(g.ew*0.3)), sh = Math.max(2,Math.round(g.eh*0.25));
+      const d = x.getImageData(Math.max(0,sx),Math.max(0,sy),sw,sh).data; let r=0,gg=0,b=0,n=0;
+      for (let i=0;i<d.length;i+=4){ r+=d[i]; gg+=d[i+1]; b+=d[i+2]; n++; }
+      return n ? `rgb(${r/n|0},${gg/n|0},${b/n|0})` : '#e8b59a';
+    });
+  }catch(e){}
+}
+function loadImage(src){ return new Promise((res,rej)=>{ const i = new Image(); i.onload=()=>res(i); i.onerror=rej; i.src = src; }); }
+async function fileToDataURL(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const i = await loadImage(url); const max = 1024; const s = Math.min(1, max/Math.max(i.naturalWidth,i.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth*s); c.height = Math.round(i.naturalHeight*s);
+    c.getContext('2d').drawImage(i,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.9);
+  } finally { URL.revokeObjectURL(url); }
+}
+async function setPhoto(dataURL){ img = await loadImage(dataURL); imgW = img.naturalWidth; imgH = img.naturalHeight; $('startFace').src = dataURL; $('startFace').classList.remove('hidden'); }
+
+// ---------- face finding (optional, needs internet; photo is processed on this device) ----------
+let detecting = false;
+async function detectFace(){
+  if (qs.has('nodetect')) throw new Error('detect off');
+  const run = (async () => {
+    const vision = await import(MP_BUNDLE);
+    const fs = await vision.FilesetResolver.forVisionTasks(MP_WASM);
+    const fl = await vision.FaceLandmarker.createFromOptions(fs, {baseOptions:{modelAssetPath:MP_MODEL, delegate:'CPU'}, runningMode:'IMAGE', numFaces:1});
+    const r = fl.detect(img); try{ fl.close(); }catch(e){}
+    const lm = r && r.faceLandmarks && r.faceLandmarks[0]; if (!lm) return null;
+    const pt = i => [lm[i].x, lm[i].y], mid = (a,b) => [(lm[a].x+lm[b].x)/2, (lm[a].y+lm[b].y)/2];
+    const e1 = mid(33,133), e2 = mid(362,263);
+    const dEye = Math.hypot((e2[0]-e1[0])*imgW, (e2[1]-e1[1])*imgH);
+    const ewPx = (Math.hypot((lm[133].x-lm[33].x)*imgW,(lm[133].y-lm[33].y)*imgH) + Math.hypot((lm[263].x-lm[362].x)*imgW,(lm[263].y-lm[362].y)*imgH))/2;
+    const ehPx = (Math.abs(lm[145].y-lm[159].y) + Math.abs(lm[374].y-lm[386].y))/2*imgH;
+    const a = e1[0] < e2[0] ? [e1,e2] : [e2,e1];
+    const m = lm[61].x < lm[291].x ? [pt(61),pt(291)] : [pt(291),pt(61)];
+    return {e1:a[0],e2:a[1],m1:m[0],m2:m[1],my:(lm[13].y+lm[14].y)/2,chin:lm[152].y,
+            ewr:Math.min(0.7,Math.max(0.3,ewPx/dEye*1.05)), ehr:Math.min(0.9,Math.max(0.35,(ehPx*1.6)/Math.max(1,ewPx))), auto:true};
+  })();
+  return Promise.race([run, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), 20000))]);
+}
+
+// ---------- audio ----------
+let ac = null, out = null, bus = null, an = null, anBuf = null;
+function ensureAudio(){
+  if (!ac){
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    ac = new AC(); out = ac.createGain(); out.gain.value = soundOn ? 1 : 0; out.connect(ac.destination);
+    an = ac.createAnalyser(); an.fftSize = 1024; anBuf = new Float32Array(an.fftSize); an.connect(out);
+    bus = ac.createGain(); bus.connect(an);
+    // tiny silent buffer unlocks iOS audio
+    try{ const b = ac.createBuffer(1,1,22050), s = ac.createBufferSource(); s.buffer=b; s.connect(ac.destination); s.start(0);}catch(e){}
+  }
+  if (ac.state !== 'running') ac.resume().catch(()=>{});
+  return ac;
+}
+function setSound(on){ soundOn = on; ls.set('tm_sound', on?'1':'0'); if (out) out.gain.setTargetAtTime(on?1:0, ac.currentTime, 0.02); applyLang(); }
+function outLevel(){
+  if (!an) return 0; an.getFloatTimeDomainData(anBuf); let s=0; for (let i=0;i<anBuf.length;i++) s+=anBuf[i]*anBuf[i]; return Math.sqrt(s/anBuf.length);
+}
+function tone(freq, dur, type, when, vol, slideTo){
+  if (!ac) return; const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol, t+0.015); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(bus); o.start(t); o.stop(t+dur+0.05);
+}
+function giggleSound(){
+  // "hee-hee-hee" : short vowel-ish chirps with falling pitch
+  const n = 5 + (Math.random()*2|0);
+  for (let i=0;i<n;i++){
+    const f = 820 + Math.random()*120 - i*35, w = i*0.12;
+    tone(f, 0.1, 'triangle', w, 0.45, f*0.72); tone(f*2, 0.08, 'sine', w, 0.12, f*1.5);
+  }
+  return n*0.12 + 0.15;
+}
+
+// ---------- pitch shift: WSOLA time-stretch, then play faster (same length, higher voice) ----------
+function wsolaStretch(x, alpha, sr){
+  const N = sr > 30000 ? 1024 : 512, Hs = N>>1, Ha = Hs/alpha, tol = N>>2, L = N>>1;
+  const win = new Float32Array(N); for (let i=0;i<N;i++) win[i] = 0.5 - 0.5*Math.cos(2*Math.PI*i/(N-1));
+  const outLen = Math.ceil(x.length*alpha) + N; const y = new Float32Array(outLen), norm = new Float32Array(outLen);
+  let prev = 0, k = 0, last = 0;
+  for (;; k++){
+    const nominal = Math.round(k*Ha), o = k*Hs;
+    if (nominal + N + tol >= x.length || o + N >= outLen) break;
+    let best = nominal;
+    if (k > 0){
+      const target = prev + Hs; let bestC = -Infinity;
+      if (target + L < x.length){
+        for (let d = -tol; d <= tol; d += 2){
+          const p = nominal + d; if (p < 0 || p + L >= x.length) continue;
+          let c = 0; for (let i=0;i<L;i+=2) c += x[p+i]*x[target+i];
+          if (c > bestC){ bestC = c; best = p; }
+        }
+      }
+    }
+    for (let i=0;i<N;i++){ y[o+i] += x[best+i]*win[i]; norm[o+i] += win[i]; }
+    prev = best; last = o + N;
+  }
+  for (let i=0;i<last;i++) if (norm[i] > 1e-3) y[i] /= norm[i];
+  return y.subarray(0, last);
+}
+
+// ---------- microphone + "voice activity" ----------
+let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.004, loud = 0, pre = [], rec = [], recDur = 0, silence = 0, voiced = 0, recThr = 0.02;
+let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
+let cooldownUntil = 0, stars = 0; // repeats this session
+const MINTHR = 0.012, SILENCE_END = 0.8, MAX_REC = 8;
+async function startMic(){
+  if (stream) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ showMsg(W().noMic); return false; }
+  try{
+    try{ if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; }catch(e){}
+    stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
+  }catch(e){ console.warn(e); showMsg(W().micFail); return false; }
+  ensureAudio();
+  micSrc = ac.createMediaStreamSource(stream);
+  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 90;
+  proc = ac.createScriptProcessor(2048, 1, 1);
+  const zero = ac.createGain(); zero.gain.value = 0;
+  micSrc.connect(hp); hp.connect(proc); proc.connect(zero); zero.connect(ac.destination);
+  proc.onaudioprocess = onMic;
+  return true;
+}
+function stopMic(){
+  try{ if (proc){ proc.onaudioprocess = null; proc.disconnect(); } if (micSrc) micSrc.disconnect(); }catch(e){}
+  if (stream) stream.getTracks().forEach(t=>t.stop());
+  stream = micSrc = proc = null; stopRecog();
+}
+function onMic(e){
+  const x = e.inputBuffer.getChannelData(0); let s = 0; for (let i=0;i<x.length;i++) s += x[i]*x[i];
+  const rms = Math.sqrt(s/x.length), dur = x.length / ac.sampleRate; micLevel = rms;
+  if (state === 'listen'){
+    if (performance.now() < cooldownUntil){ pre.length = 0; loud = 0; return; }
+    pre.push(new Float32Array(x)); while (pre.length > Math.ceil(0.3/dur)) pre.shift();
+    const thr = Math.max(MINTHR, noise*2.8);
+    if (rms > thr){ if (++loud >= 2){ recThr = thr; rec = pre.slice(); pre = []; recDur = rec.length*dur; silence = 0; voiced = loud*dur; setState('record'); recStartAt = performance.now(); } }
+    else { loud = 0; noise = noise*0.97 + rms*0.03; }
+  } else if (state === 'record'){
+    rec.push(new Float32Array(x)); recDur += dur;
+    if (rms > recThr*0.75){ silence = 0; voiced += dur; } else silence += dur;
+    if (silence >= SILENCE_END || recDur >= MAX_REC) finishRecord(dur);
+  }
+}
+let recStartAt = 0;
+function finishRecord(dur){
+  if (voiced < 0.25){ setState('listen'); return; }
+  setState('process');
+  const keepTail = 0.2, dropBlocks = Math.max(0, Math.floor((silence - keepTail)/dur));
+  const blocks = rec.slice(0, rec.length - dropBlocks); rec = [];
+  setTimeout(() => playBack(blocks), 0);
+}
+let curSrc = null, talkEndTimer = 0;
+function playBack(blocks){
+  const sr = ac.sampleRate; let n = 0; blocks.forEach(b => n += b.length);
+  let x = new Float32Array(n), o = 0; blocks.forEach(b => { x.set(b, o); o += b.length; });
+  let peak = 0; for (let i=0;i<n;i++){ const a = Math.abs(x[i]); if (a > peak) peak = a; }
+  const g = Math.min(8, 0.9/Math.max(peak, 1e-4)); for (let i=0;i<n;i++) x[i] *= g;
+  const f = Math.min(n, Math.round(sr*0.01)); for (let i=0;i<f;i++){ x[i] *= i/f; x[n-1-i] *= i/f; }
+  const r = Math.pow(2, semis/12); let y = x;
+  try{ if (semis) y = wsolaStretch(x, r, sr); }catch(e){ console.warn(e); y = x; }
+  const buf = ac.createBuffer(1, y.length, sr); (buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y));
+  const src = ac.createBufferSource(); src.buffer = buf; src.playbackRate.value = r; src.connect(bus);
+  curSrc = src; setState('talk'); stars++; $('nStars').textContent = stars; applyLang(); popStar();
+  showWords(recogText && recogAt >= recStartAt - 500 ? recogText : '');
+  const done = () => { if (curSrc !== src) return; curSrc = null; clearTimeout(talkEndTimer); endTalk(); };
+  src.onended = done; src.start();
+  talkEndTimer = setTimeout(done, (y.length/sr/r)*1000 + 1500);
+  window.__tm.lastPlay = {inSec: n/sr, outSec: y.length/sr/r, semis};
+}
+function endTalk(){ cooldownUntil = performance.now() + 450; pre = []; loud = 0; setTimeout(hideWords, 1800); if (state === 'talk' || state === 'giggle') setState('listen'); }
+
+// ---------- optional speech-to-words ----------
+let recog = null, recogText = '', recogAt = 0, recogWant = false;
+function startRecog(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!wordsOn || !SR || recog) return;
+  recogWant = true;
+  try{
+    recog = new SR(); recog.continuous = true; recog.interimResults = true; recog.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
+    recog.onresult = ev => {
+      if (state !== 'record' && state !== 'process' && state !== 'talk') return;
+      let t = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+      t = t.trim(); if (!t) return; recogText = t; recogAt = performance.now();
+      if (state === 'talk') showWords(t);
+    };
+    recog.onerror = ev => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){ recogWant = false; } };
+    recog.onend = () => { recog = null; if (recogWant && wordsOn && stream) setTimeout(startRecog, 400); };
+    recog.start();
+  }catch(e){ recog = null; }
+}
+function stopRecog(){ recogWant = false; if (recog){ try{ recog.abort(); }catch(e){} recog = null; } }
+let shownWords = '';
+function showWords(t){
+  if (!t || t === shownWords) return; shownWords = t; const el = $('words'); el.innerHTML = '';
+  let i = 0;
+  t.split(/\s+/).forEach((word, wi) => {
+    if (wi) el.appendChild(document.createTextNode(' '));
+    const w = document.createElement('b'); w.style.whiteSpace = 'nowrap'; w.style.fontWeight = 'inherit';
+    [...word].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; s.style.animationDelay = (i++*0.05)+'s'; w.appendChild(s); });
+    el.appendChild(w);
+  });
+  layoutHud();
+  el.classList.remove('hidden');
+}
+function hideWords(){ if (state === 'talk') return; shownWords = ''; $('words').classList.add('hidden'); }
+
+// ---------- UI state ----------
+function setState(s){ state = s; window.__tm.state = s; updateEar(); }
+let earMode = '';
+function updateEar(force){
+  const ear = $('ear'); const m = (state === 'record') ? 'hear' : (state === 'talk' || state === 'process' || state === 'giggle') ? 'talk' : 'listen';
+  if (m === earMode && !force) return; earMode = m;
+  ear.classList.toggle('hear', m === 'hear'); ear.classList.toggle('talk', m === 'talk');
+  $('earIco').textContent = m === 'talk' ? '😄' : '👂';
+  $('earLabel').textContent = m === 'hear' ? W().hear : m === 'talk' ? '🔁' : W().listen;
+}
+function show(id, on){ $(id).classList.toggle('hidden', !on); }
+function playHud(on){ ['starCount','topbar','ear','parentBtn'].forEach(id => show(id, on)); if (!on) $('words').classList.add('hidden'); }
+function adjustUi(on){ ['adjTop','adjBar','hE1','hE2','hM1','hM2'].forEach(id => show(id, on)); }
+function showMsg(t, cb){ $('msgText').textContent = t; show('msg', true); $('msgBtn').onclick = () => { show('msg', false); cb && cb(); }; }
+
+async function goStart(){ stopMic(); playHud(false); adjustUi(false); show('pick', false); show('panel', false); show('start', true); setState('off'); }
+function goPick(){ show('start', false); show('panel', false); playHud(false); show('pick', true); show('btnPickBack', !!img); setState('pick'); }
+async function goAdjust(runDetect){
+  show('pick', false); show('start', false); show('panel', false); playHud(false); adjustUi(true); setState('adjust');
+  $('adjTop').textContent = W().adjust; layoutHandles();
+  if (runDetect) await autoFind();
+}
+async function autoFind(){
+  detecting = true; $('busy').textContent = '🔍 ' + W().finding; show('busy', true);
+  let m = null; try{ m = await detectFace(); }catch(e){ console.warn('detect', e); }
+  show('busy', false); detecting = false;
+  if (m){ marks = m; sampleLids(); layoutHandles(); window.__tm.detect = 'auto'; }
+  else { window.__tm.detect = 'manual'; showMsg(W().notFound); }
+}
+async function goPlay(){
+  adjustUi(false); show('pick', false); show('start', false); show('panel', false);
+  ensureAudio(); playHud(true); setState('listen');
+  const ok = await startMic(); if (ok && wordsOn) startRecog();
+}
+
+// ---------- canvas ----------
+const cv = $('game'), ctx = cv.getContext('2d');
+let VW = 0, VH = 0, DPR = 1;
+function resize(){ DPR = Math.min(2, window.devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; cv.width = VW*DPR|0; cv.height = VH*DPR|0; layoutHandles(); layoutHud(); }
+addEventListener('resize', resize);
+// background bits
+const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const bgStars = Array.from({length:22}, () => ({x:Math.random(), y:Math.random(), r:0.6+Math.random()*0.8, p:Math.random()*6.28, sp:0.5+Math.random()}));
+const bgLetters = Array.from({length:10}, (_,i) => ({x:Math.random(), y:Math.random(), ch:LET[Math.random()*26|0], c:['#ffb3cf','#9fd6f5','#b9e6a8','#ffe08a','#d3c0f5'][i%5], v:0.01+Math.random()*0.015, rot:Math.random()*6.28}));
+const parts = [];
+function star(x,y,r,c,rot){ ctx.beginPath(); for (let i=0;i<10;i++){ const a = rot + i*Math.PI/5 - Math.PI/2, rr = i%2 ? r*0.45 : r; ctx.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); } ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
+function rrect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawBg(t, dt){
+  const g = ctx.createLinearGradient(0,0,0,VH); g.addColorStop(0,'#bfe6fb'); g.addColorStop(1,'#fdeef5'); ctx.fillStyle = g; ctx.fillRect(0,0,VW,VH);
+  const u = Math.min(VW,VH)/100;
+  ctx.fillStyle = 'rgba(255,255,255,.75)';
+  [[0.15,0.08,1],[0.8,0.16,1.3],[0.5,0.93,1.6]].forEach(([cx,cy,s],i) => { const x = ((cx + t*0.006*(i+1)) % 1.3 - 0.15)*VW, y = cy*VH, k = 7*u*s;
+    ctx.beginPath(); ctx.arc(x,y,k,0,7); ctx.arc(x+k,y-k*0.4,k*1.1,0,7); ctx.arc(x+k*2.1,y,k*0.9,0,7); ctx.fill(); });
+  bgLetters.forEach(L => { L.y -= L.v*dt; if (L.y < -0.1){ L.y = 1.1; L.x = Math.random(); L.ch = LET[Math.random()*26|0]; }
+    ctx.save(); ctx.translate(L.x*VW, L.y*VH); ctx.rotate(Math.sin(t*0.5+L.rot)*0.3); ctx.globalAlpha = 0.55; ctx.fillStyle = L.c;
+    ctx.font = `900 ${9*u}px "Comic Sans MS",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(L.ch,0,0); ctx.restore(); });
+  bgStars.forEach(s => { const a = 0.5+0.5*Math.sin(t*s.sp*2+s.p); ctx.globalAlpha = 0.35+0.65*a; star(s.x*VW, s.y*VH, s.r*2.2*u*(0.8+0.3*a), '#ffe58a', s.p); });
+  ctx.globalAlpha = 1;
+}
+// face drawing in image coordinates (caller sets transform)
+function drawFace(open, blink){
+  ctx.drawImage(img, 0, 0);
+  const g = geom();
+  if (open > 0.01){
+    const D = g.mw*0.48*open, L = g.lineY, halfW = g.mw*0.72, x0 = g.mx - halfW, x1 = g.mx + halfW;
+    const d = x => { const u = (x - g.mx)/halfW; return Math.abs(u) >= 1 ? 0 : D*Math.pow(0.5+0.5*Math.cos(Math.PI*u), 1.2); };
+    // mouth inside
+    ctx.save(); ctx.beginPath(); ctx.moveTo(x0, L(x0) - 0.5);
+    for (let x = x0; x <= x1; x += g.mw/40) ctx.lineTo(x, L(x) - 0.5 - d(x)*0.12);
+    for (let x = x1; x >= x0; x -= g.mw/40) ctx.lineTo(x, L(x) + d(x) + 1);
+    ctx.lineTo(x0, L(x0)); ctx.closePath(); ctx.fillStyle = '#5b1f2c'; ctx.fill(); ctx.clip();
+    const tH = Math.min(D*0.32, g.mw*0.09), tx0 = g.mx - g.mw*0.4, tx1 = g.mx + g.mw*0.4;
+    ctx.beginPath(); ctx.moveTo(tx0, L(tx0) - D*0.3);
+    for (let x = tx0; x <= tx1; x += g.mw/40) ctx.lineTo(x, L(x) - D*0.3);
+    for (let x = tx1; x >= tx0; x -= g.mw/40) ctx.lineTo(x, L(x) + tH);
+    ctx.closePath(); ctx.fillStyle = '#fffaf2'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(g.mx, g.my + D*1.0, g.mw*0.26, D*0.45, 0, 0, 7); ctx.fillStyle = '#e8708a'; ctx.fill();
+    ctx.restore();
+    // move the jaw down in thin strips (chin bottom stays put so the neck stays joined)
+    const sw = Math.max(1, (x1-x0)/90);
+    for (let x = x0; x < x1; x += sw){
+      const dx = d(x + sw/2); if (dx < 0.05) continue;
+      const ly = L(x + sw/2), h = g.yB - ly;
+      ctx.drawImage(img, x, ly, sw, h, x, ly + dx, sw + 0.6, h - dx);
+    }
+    // upper lip lifts a hair
+    const upH = g.mw*0.35;
+    for (let x = x0; x < x1; x += sw){
+      const dx = d(x + sw/2)*0.12; if (dx < 0.05) continue;
+      const ly = L(x + sw/2);
+      ctx.drawImage(img, x, ly - upH, sw, upH, x, ly - upH, sw + 0.6, upH - dx);
+    }
+  }
+  if (blink > 0.5){
+    [g.e1, g.e2].forEach((e,i) => {
+      const rx = g.ew*0.62, ry = Math.max(g.eh*0.78, g.ew*0.32);
+      ctx.beginPath(); ctx.ellipse(e[0], e[1], rx, ry, 0, 0, 7); ctx.fillStyle = lidColor[i]; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(e[0]-rx*0.9, e[1]); ctx.quadraticCurveTo(e[0], e[1]+ry*0.7, e[0]+rx*0.9, e[1]);
+      ctx.strokeStyle = 'rgba(60,35,30,.85)'; ctx.lineWidth = Math.max(1.5, g.ew*0.07); ctx.lineCap = 'round'; ctx.stroke();
+    });
+  }
+}
+// play layout
+let card = {x:0,y:0,w:0,h:0,s:1,cx:0,cy:0,cw:0,ch:0};
+function computeCard(){
+  if (!img) return; const g = geom();
+  let cw = g.dEye*4.1, ch = cw*1.28; if (cw > imgW){ ch *= imgW/cw; cw = imgW; } if (ch > imgH){ cw *= imgH/ch; ch = imgH; }
+  const ex = (g.e1[0]+g.e2[0])/2, ey = (g.e1[1]+g.e2[1])/2;
+  let cx = (ex + g.mx)/2, cy = ey + (g.my - ey)*0.4;
+  cx = Math.min(imgW - cw/2, Math.max(cw/2, cx)); cy = Math.min(imgH - ch/2, Math.max(ch/2, cy));
+  const top = VH*0.14, availH = VH*0.58, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
+  card = {w:cw*s, h:ch*s, s, cx, cy, cw, ch}; card.x = (VW - card.w)/2; card.y = top + (availH - card.h)/2;
+}
+function layoutHud(){ computeCard(); const w = $('words'); w.style.top = 'auto'; w.style.bottom = Math.max(0, VH - (card.y + card.h*0.97)) + 'px'; }
+// adjust layout (whole photo)
+let adj = {x:0,y:0,s:1};
+function computeAdj(){ if (!img) return; const top = VH*0.17, bot = VH*0.17, s = Math.min(VW*0.96/imgW, (VH-top-bot)/imgH); adj = {s, x:(VW-imgW*s)/2, y:top + ((VH-top-bot) - imgH*s)/2}; }
+const HANDLES = {hE1:'e1', hE2:'e2', hM1:'m1', hM2:'m2'};
+function layoutHandles(){
+  if (!img || !marks) return; computeAdj();
+  for (const [id,k] of Object.entries(HANDLES)){ const el = $(id); el.style.left = (adj.x + marks[k][0]*imgW*adj.s) + 'px'; el.style.top = (adj.y + marks[k][1]*imgH*adj.s) + 'px'; }
+}
+let dragging = null;
+for (const [id,k] of Object.entries(HANDLES)){
+  const el = $(id);
+  el.addEventListener('pointerdown', e => { e.preventDefault(); dragging = k; try{ el.setPointerCapture(e.pointerId);}catch(_){} });
+  el.addEventListener('pointermove', e => { if (dragging !== k) return; const x = (e.clientX - adj.x)/(imgW*adj.s), y = (e.clientY - adj.y)/(imgH*adj.s);
+    marks[k] = [Math.min(1,Math.max(0,x)), Math.min(1,Math.max(0,y))]; if (k[0]==='m'){ marks.my = null; } layoutHandles(); });
+  const up = () => { if (dragging === k){ dragging = null; sampleLids(); } };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
+
+// ---------- animation loop ----------
+let last = performance.now(), T = 0, mouth = 0, blinkUntil = 0, nextBlink = performance.now() + 2500, wiggle = 0;
+function popStar(){ for (let i=0;i<6;i++) parts.push({x:VW/2, y:card.y + card.h*0.7, vx:(Math.random()-.5)*VW*0.9, vy:-(0.3+Math.random()*0.5)*VH, life:1.2, r:(2+Math.random()*2)*Math.min(VW,VH)/100, c:['#ffe58a','#ffb3cf','#9fd6f5'][i%3], rot:Math.random()*6}); }
+function sparkle(x,y,n){ for (let i=0;i<n;i++){ const a = Math.random()*6.28, v = (0.15+Math.random()*0.3)*Math.min(VW,VH); parts.push({x,y,vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:0.8, r:(1.5+Math.random()*2)*Math.min(VW,VH)/100, c:['#ffe58a','#ffb3cf','#9fd6f5','#b9e6a8'][i%4], rot:Math.random()*6}); } }
+function frame(now){
+  const dt = Math.min(0.05, (now - last)/1000); last = now; T += dt;
+  ctx.setTransform(DPR,0,0,DPR,0,0); drawBg(T, dt);
+  // mouth follows the sound coming out
+  let target = 0;
+  if (state === 'talk' || state === 'giggle'){ const l = outLevel(); target = Math.min(1, Math.max(0, (l - 0.015)*5.5)); }
+  mouth += (target - mouth) * (target > mouth ? 0.55 : 0.28);
+  if (now > nextBlink){ blinkUntil = now + 140; nextBlink = now + 2200 + Math.random()*3000; }
+  const blink = now < blinkUntil ? 1 : 0;
+  wiggle *= Math.pow(0.04, dt);
+  if (img && marks && state === 'adjust'){
+    computeAdj(); ctx.save(); ctx.translate(adj.x, adj.y); ctx.scale(adj.s, adj.s);
+    ctx.fillStyle = '#fff'; ctx.fillRect(-6/adj.s, -6/adj.s, imgW + 12/adj.s, imgH + 12/adj.s);
+    const prev = dragging || detecting ? 0 : Math.max(0, Math.sin(T*3.2))*0.75;
+    drawFace(prev, dragging ? 0 : blink);
+    const g = geom(); ctx.strokeStyle = 'rgba(255,95,147,.9)'; ctx.lineWidth = 3/adj.s; ctx.setLineDash([8/adj.s,6/adj.s]);
+    ctx.beginPath(); ctx.moveTo(g.m1[0], g.m1[1]); ctx.lineTo(g.m2[0], g.m2[1]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+  } else if (img && marks && state !== 'off' && state !== 'pick'){
+    computeCard();
+    const bob = Math.sin(T*1.6), talkBob = (state === 'talk') ? mouth : 0;
+    const rot = bob*0.03 + Math.sin(T*38)*0.09*wiggle, dy = Math.sin(T*3.2)*card.h*0.008 - talkBob*card.h*0.01;
+    const sc = 1 + talkBob*0.015 + wiggle*0.04;
+    ctx.save(); ctx.translate(card.x + card.w/2, card.y + card.h/2 + dy); ctx.rotate(rot); ctx.scale(sc, sc);
+    const b = Math.min(card.w, card.h)*0.035, r = Math.min(card.w, card.h)*0.12;
+    ctx.shadowColor = 'rgba(0,0,0,.15)'; ctx.shadowBlur = b*2.5; ctx.shadowOffsetY = b*0.8; ctx.fillStyle = '#fff';
+    rrect(-card.w/2 - b, -card.h/2 - b, card.w + 2*b, card.h + 2*b, r + b); ctx.fill(); ctx.shadowColor = 'transparent';
+    rrect(-card.w/2, -card.h/2, card.w, card.h, r); ctx.clip();
+    ctx.scale(card.s, card.s); ctx.translate(-card.cx, -card.cy);
+    drawFace(mouth, blink);
+    ctx.restore();
+    if (state === 'talk' && mouth > 0.45 && Math.random() < 0.25){ const g = geom();
+      const sx = card.x + card.w/2 + (g.mx - card.cx)*card.s, sy = card.y + card.h/2 + (g.my - card.cy)*card.s; sparkle(sx, sy, 1); }
+    // ear ring follows mic level
+    const lv = state === 'record' || state === 'listen' ? Math.min(1, micLevel*12) : 0;
+    $('earRing').style.transform = `scale(${1 + lv*0.35})`; $('earBall').style.transform = `scale(${1 + lv*0.12})`;
+  }
+  for (let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.life -= dt; if (p.life <= 0){ parts.splice(i,1); continue; }
+    p.x += p.vx*dt; p.y += p.vy*dt; p.vy += VH*0.6*dt; p.rot += dt*4; ctx.globalAlpha = Math.min(1, p.life*2); star(p.x, p.y, p.r, p.c, p.rot); }
+  ctx.globalAlpha = 1;
+  window.__tm.mouth = mouth;
+  requestAnimationFrame(frame);
+}
+
+// ---------- input ----------
+cv.addEventListener('pointerdown', e => {
+  if (state !== 'listen' && state !== 'giggle') { if (state === 'talk') sparkle(e.clientX, e.clientY, 4); return; }
+  ensureAudio();
+  const onFace = e.clientX > card.x && e.clientX < card.x + card.w && e.clientY > card.y && e.clientY < card.y + card.h;
+  sparkle(e.clientX, e.clientY, onFace ? 10 : 5);
+  if (onFace && state === 'listen'){
+    wiggle = 1; setState('giggle'); const d = giggleSound();
+    setTimeout(() => { cooldownUntil = performance.now() + 500; if (state === 'giggle') setState('listen'); }, d*1000);
+  }
+});
+$('btnStart').onclick = async () => {
+  ensureAudio();
+  if (!img){ goPick(); return; }
+  if (!marks) { marks = defaultMarks(); await goAdjust(true); return; }
+  goPlay();
+};
+async function onFile(e){
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  try{
+    $('busy').textContent = '⏳'; show('busy', true);
+    const url = await fileToDataURL(f); await setPhoto(url); await idbSet('photo', url);
+    marks = defaultMarks(); show('busy', false); await goAdjust(true);
+  }catch(err){ console.warn(err); show('busy', false); showMsg(W().badPhoto); }
+}
+$('fileCam').onchange = onFile; $('fileGal').onchange = onFile;
+$('btnPickBack').onclick = () => { if (img && marks) goPlay(); else goStart(); };
+$('btnAuto').onclick = () => autoFind();
+$('btnDone').onclick = () => { ls.set('tm_marks', JSON.stringify(marks)); sampleLids(); ensureAudio(); goPlay(); };
+$('btnSound').onclick = () => { ensureAudio(); setSound(!soundOn); };
+// parent corner: press and hold
+let holdT = 0;
+$('parentBtn').addEventListener('pointerdown', e => { e.preventDefault(); clearTimeout(holdT); holdT = setTimeout(openPanel, 800); });
+['pointerup','pointercancel','pointerleave'].forEach(ev => $('parentBtn').addEventListener(ev, () => clearTimeout(holdT)));
+function openPanel(){ if (curSrc){ try{ curSrc.stop(); }catch(e){} } setState('paused'); stopRecog(); applyLang(); show('panel', true); }
+$('pClose').onclick = () => { show('panel', false); setState('listen'); cooldownUntil = performance.now() + 400; if (wordsOn) startRecog(); };
+$('pPhoto').onclick = () => { stopMic(); goPick(); };
+$('pMouth').onclick = () => { stopMic(); goAdjust(false); };
+$('pHome').onclick = () => goStart();
+$('pVoice').onclick = () => { const L = [6,8,4,0]; semis = L[(L.indexOf(semis)+1) % L.length]; ls.set('tm_semis', semis); applyLang(); };
+$('pWords').onclick = () => { wordsOn = !wordsOn; ls.set('tm_words', wordsOn?'1':'0'); applyLang(); };
+$('pLang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; ls.set('tm_lang', lang); applyLang(); };
+$('btnResume').onclick = () => { ensureAudio(); show('resume', false); };
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ if (curSrc){ try{ curSrc.stop(); }catch(e){} } stopRecog(); }
+  else if (ac && ac.state !== 'running' && state !== 'off'){ ac.resume().catch(()=>{}); setTimeout(() => { if (ac.state !== 'running') show('resume', true); else if (wordsOn && stream) startRecog(); }, 300); }
+  else if (wordsOn && stream) startRecog();
+});
+
+// ---------- boot ----------
+window.__tm = {state:'off'};
+(async () => {
+  resize(); applyLang();
+  try{ const p = await idbGet('photo'); if (p){ await setPhoto(p); const m = ls.get('tm_marks', null); if (m) { marks = JSON.parse(m); sampleLids(); } } }catch(e){ console.warn(e); }
+  layoutHud(); requestAnimationFrame(frame);
+})();
+})();
+</script>
+</body>
+</html>
