@@ -192,6 +192,11 @@
   @keyframes camDid{0%{box-shadow:0 0 0 0 #8fd694}30%{box-shadow:0 0 0 2vmin #8fd694}100%{box-shadow:0 0 0 0 #8fd694}}
   #actGrid.one{grid-template-columns:1fr;width:auto}
   #actGrid.one .ai{min-width:min(30vmin,160px);min-height:min(11vh,22vmin)}
+  #actGrid.meyou .ai{position:relative;min-height:min(20vh,36vmin)}
+  #actGrid.meyou canvas{width:min(13vh,24vmin);height:min(13vh,24vmin);border-radius:50%;box-shadow:0 0 0 .8vmin #fff,0 .6vmin 1.6vmin rgba(0,0,0,.15)}
+  #actGrid.meyou .t{font-size:min(5.4vmin,30px);color:#e2559a}
+  .held{position:absolute;right:2vmin;top:1vmin;font-size:min(9vh,16vmin);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .held.pop{animation:picPop .5s both}
 </style>
 </head>
 <body>
@@ -230,6 +235,7 @@
     <button class="big" style="background:#b48cf0" id="btnQA"><span class="ico">🐻❓</span><span id="lblQA">QUESTIONS</span></button>
     <button class="big actBtn" style="background:#ffb84d" id="btn_shelf" data-m="shelf" data-en="I WANT" data-ar="أريد"><span class="ico">🧸🍪</span><span class="lbl">I WANT</span></button>
     <button class="big actBtn" style="background:#ff8fab" id="btn_says" data-m="says" data-en="BUNNY SAYS" data-ar="الأرنب يقول"><span class="ico">🐰👏</span><span class="lbl">BUNNY SAYS</span></button>
+    <button class="big actBtn" style="background:#5bc0be" id="btn_meyou" data-m="meyou" data-en="ME &amp; YOU" data-ar="أنا وأنت"><span class="ico">🙋🐻</span><span class="lbl">ME &amp; YOU</span></button>
   </div>
   <div id="ver"></div>
   <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
@@ -514,7 +520,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v6.3';
+const APP_VERSION = '2026-11-27 v6.4';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -805,7 +811,7 @@ function qaMiss(){
 }
 // the buddy: a round cartoon bear drawn on a small canvas, mouth moves while it talks
 let buddyTalk = false, buddyMouth = 0;
-function drawBuddy(t){ ['buddy','actBuddy'].forEach(id => drawBuddyOn($(id), t)); }
+function drawBuddy(t){ ['buddy','actBuddy','meBear'].forEach(id => drawBuddyOn($(id), t)); }
 function drawBuddyOn(c, t){
   if (!c || c.offsetParent === null) return; const bunny = c.id === 'actBuddy' && buddyKind === 'bunny';
   const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, DPR); if (c.width !== Math.round(w*d)){ c.width = Math.round(w*d); c.height = Math.round(h*d); }
@@ -1885,12 +1891,71 @@ function saysDid(byCam){
   actT(() => { setPhrase(me, [0]); modelPhrase(me, () => { actHint('🗣️ ' + tr('Your turn!', 'دورك!')); $('lblSaid').textContent = tr('He said it!', 'قالها!'); actListen(6000); }); }, 900);
 }
 
+// ---------------- 4) ME & YOU: I / you, my / your (always from HIS side) ----------------
+const MY_ITEMS = [['ball','⚽','الكرة'],['cake','🎂','الكعكة'],['hat','👒','القبعة'],['star','⭐','النجمة'],['car','🚗','السيارة'],['apple','🍎','التفاحة'],['teddy','🧸','الدبدوب'],['balloon','🎈','البالون']];
+const ME = {side:'', last:'', sides:[], item:null, tpl:'', tries:0, busy:false};
+function meLines(it, tpl){
+  if (lang === 'ar') return {q: 'مع مين ' + it[2] + '؟', me: 'معي ' + it[2], you: 'معك ' + it[2]};
+  return tpl === 'whose' ? {q: 'Whose ' + it[0] + ' is it?', me: 'My ' + it[0] + '!', you: 'Your ' + it[0] + '!'}
+                         : {q: 'Who has the ' + it[0] + '?', me: 'I have the ' + it[0], you: 'You have the ' + it[0]};
+}
+function faceThumb(c){
+  try{ const g = geom(), cx = (g.e1[0] + g.e2[0] + g.mx*2)/4, cy = ((g.e1[1] + g.e2[1])/2 + g.my)/2, s = g.dEye*3.1, w = c.clientWidth || 80, d = Math.min(2, DPR);
+    c.width = Math.round(w*d); c.height = Math.round(w*d); const x = c.getContext('2d'); x.drawImage(img, cx - s/2, cy - s/2, s, s, 0, 0, c.width, c.height); }catch(e){}
+}
+function meStart(){ ME.sides = []; meRound(); }
+function meRound(){
+  actClearTimers(); karaStop(); act.busy = false; ME.tries = 0; ME.busy = true; act.round = null; showSaid(false);
+  if (breakCheck()) return;
+  const pool = MY_ITEMS.filter(i => i[0] !== ME.last); const it = pool[Math.random()*pool.length|0]; ME.item = it; ME.last = it[0];
+  const recent = ME.sides.slice(-2); ME.side = recent.length === 2 && recent[0] === recent[1] ? (recent[0] === 'me' ? 'you' : 'me') : (Math.random() < 0.5 ? 'me' : 'you'); ME.sides.push(ME.side);
+  ME.tpl = Math.random() < 0.5 ? 'have' : 'whose'; const L = meLines(it, ME.tpl); ME.lines = L;
+  window.__tm.meSide = ME.side; window.__tm.meItem = it[0];
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'two meyou';
+  const mk = (who, label) => { const b = document.createElement('button'); b.className = 'ai who'; b.dataset.who = who;
+    b.innerHTML = `<canvas ${who === 'you' ? 'id="meBear"' : ''}></canvas><span class="t">${label}</span><span class="held"></span>`;
+    b.onclick = ev => { ev.stopPropagation(); ensureAudio(); meTap(who, b); }; g.appendChild(b); return b; };
+  const bMe = mk('me', tr('I · me · my', 'أنا')), bYou = mk('you', tr('you · your', 'أنت'));
+  faceThumb(bMe.querySelector('canvas'));
+  setPhrase(''); act.emoji = it[1]; actHint(''); setState('act');
+  const target = ME.side === 'me' ? bMe : bYou;
+  actT(() => { flyTo(it[1], target.querySelector('.held')); }, 300);
+  actT(() => { bearSay(L.q, () => { if (state === 'model') setState('act'); ME.busy = false; actHint('👆 ' + tr('Tap!', 'اضغط!')); }); }, 1100);
+  actT(() => { ME.busy = false; }, 2600);
+}
+function flyTo(e, holder){
+  const fx = $('actFx'), s = document.createElement('div'); s.className = 'fly'; s.textContent = e; s.style.transform = 'translate(-50%,-50%) scale(1.2)';
+  const r = holder.getBoundingClientRect(), x1 = r.left + r.width/2, y1 = r.top + r.height/2; s.style.left = x1 + 'px'; s.style.top = y1 + 'px'; fx.appendChild(s);
+  const done = () => { s.remove(); holder.textContent = e; holder.classList.remove('pop'); void holder.offsetWidth; holder.classList.add('pop'); tone(880, 0.12, 'triangle', 0, 0.2, 1200); };
+  try{ const a = s.animate([{transform: `translate(-50%,-50%) translate(${VW/2 - x1}px,${VH*0.3 - y1}px) scale(2.5)`}, {transform: 'translate(-50%,-50%) scale(1.2)'}], {duration: 650, easing: 'ease-in-out'}); a.onfinish = done; }catch(err){ done(); }
+}
+function meTap(who, b){
+  if (ME.busy || !['act','model','listen'].includes(state) || act.busy) return;
+  try{ speechSynthesis.cancel(); }catch(e){} buddyTalk = false;
+  if (who !== ME.side){
+    ME.tries++; window.__tm.lastResult = 'me-wrong'; b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); softBoop();
+    const h = document.querySelector(`#actGrid .who[data-who="${ME.side}"] .held`); if (h){ h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
+    if (ME.tries < 2){ actHint('👀 ' + tr('Look! Who has it?', 'انظر! مع مين؟')); return; }
+    b = document.querySelector(`#actGrid .who[data-who="${ME.side}"]`);
+  }
+  act.busy = true; actClearTimers(); window.__tm.lastResult = 'me-right';
+  document.querySelectorAll('#actGrid .who').forEach(x => x.classList.toggle('dim', x !== b)); b.classList.add('right');
+  const line = ME.side === 'me' ? ME.lines.me : ME.lines.you; setPhrase(line, [0]); chime();
+  act.round = {onTalk: () => meWin(true), onQuiet: () => meWin(false), onSaid: () => { if (['listen','act','model'].includes(state)) meWin(true); else bigSparkle(); }};
+  actHint('📖 ' + tr('Read it!', 'اقرأها!'));
+  actT(() => modelPhrase(line, () => { actHint('🗣️ ' + tr('Your turn!', 'دورك!')); actListen(8000); }, {read: true}), 400);
+}
+function meWin(said){
+  actClearTimers(); karaStop(); setState('celebrate'); litPhrase(); confetti(said ? 60 : 25); chime(); act.round = {onSaid: () => bigSparkle()};
+  window.__tm.lastResult = said ? 'me-said' : 'me-done';
+  actHint(said ? W().praise[(act.rounds++) % W().praise.length] : W().goodTry);
+  actT(meRound, 2200);
+}
+
 document.querySelectorAll('.actBtn').forEach(b => b.onclick = () => startFrom(b.dataset.m));
 function actLabels(){ document.querySelectorAll('.actBtn').forEach(b => b.querySelector('.lbl').innerHTML = lang === 'ar' ? b.dataset.ar : b.dataset.en); $('lblSaid').textContent = tr('He said it!', 'قالها!'); $('lblKeep').textContent = tr('Keep for Star Show', 'احفظ لعرض النجوم'); $('ver').textContent = APP_VERSION; }
 $('pLang').addEventListener('click', actLabels); actLabels();
 
-function meStart(){}
-function meRound(){}
 function showStart(){}
 // ---------- boot ----------
 window.__tm = {state:'off'};
