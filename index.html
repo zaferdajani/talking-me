@@ -504,7 +504,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v6.1';
+const APP_VERSION = '2026-11-27 v6.2';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -832,7 +832,7 @@ function renderCard(anim){
   const it = curItem(), t = targetText(), el = $('sayWord'), qa = say.level === 3;
   syncTabs();
   $('say').classList.toggle('qa', qa);
-  if (!anim && el.dataset.t === t) return; el.dataset.t = t;
+  if (!anim && (el.dataset.t === t || (qa && say.tapped))) return; el.dataset.t = t;
   if (qa){ $('sayPic').textContent = it.pic; $('sayPic').classList.toggle('none', !it.pic); $('sayPic').style.background = 'radial-gradient(circle at 50% 45%, #fff 0 35%, #e8f1ff 70%)';
     if (anim) qaOrder = null; renderChoices(qaPics || !!it.pics, false); }
   else { $('qaChoices').classList.add('hidden'); $('sayPic').classList.remove('none'); $('sayPic').textContent = it[1]; $('sayPic').style.background = `radial-gradient(circle at 50% 45%, #fff 0 35%, ${it[3]} 70%)`; }
