@@ -129,6 +129,60 @@
   #ear.compact{left:auto;right:2vmin;transform:none}
   #sayCard.hearing{box-shadow:0 0 0 1.4vmin #8fd694,0 2vmin 5vmin rgba(0,0,0,.08)}
   #resume{position:fixed;inset:0;z-index:60;background:rgba(207,238,251,.85);display:flex;align-items:center;justify-content:center}
+  /* ---------- v6 start screen ---------- */
+  .modeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6vmin;width:min(94vw,560px)}
+  .modeGrid .big{min-width:0;width:100%;min-height:min(15.5vh,30vmin);border-radius:6vmin;padding:1.4vh 1.5vmin;font-size:min(5vmin,30px);gap:.4vh;line-height:1.05;text-align:center}
+  .modeGrid .big .ico{font-size:min(8.5vh,15vmin);white-space:nowrap}
+  #start{gap:1.6vh;justify-content:flex-start;padding-top:max(3vh,env(safe-area-inset-top))}
+  #start h1{font-size:min(11vmin,70px)}
+  #startFace{width:min(24vh,36vmin);height:min(24vh,36vmin)}
+  #startSub{font-size:min(3.4vmin,19px)}
+  #ver{position:fixed;right:2vmin;bottom:max(1vmin,env(safe-area-inset-bottom));font-size:min(3vmin,14px);color:#9a9ab8;font-weight:700;z-index:6}
+  #btnMode.home{background:#ffb3cf;min-width:16vmin}
+  /* ---------- v6 activities ---------- */
+  #act{position:fixed;left:50%;transform:translateX(-50%);width:min(96vw,620px);z-index:11;display:flex;flex-direction:column;align-items:center;gap:1vh;overflow-y:auto;overflow-x:hidden;padding-bottom:1vh;box-sizing:border-box}
+  #actAsk{display:flex;align-items:center;gap:2vmin;background:#fff;border-radius:6vmin;padding:.4vh 4vmin .4vh 1vmin;box-shadow:0 .8vmin 0 rgba(0,0,0,.06);max-width:96%}
+  #actAsk.hidden{display:flex!important;visibility:hidden}
+  #actBuddy{width:min(8vh,15vmin);height:min(8vh,15vmin);flex:0 0 auto}
+  #actQ{font-size:min(5.6vmin,32px);font-weight:900;color:#6b6b8a;line-height:1.1}
+  #actPhrase{font-weight:900;color:#5b6bd6;text-align:center;line-height:1.15;min-height:1.15em;font-size:min(10vmin,60px);max-width:100%}
+  #actPhrase .w{display:inline-block;margin:0 .2em;transition:color .15s,transform .15s;text-shadow:0 .5vmin 0 #fff}
+  #actPhrase .w.on{color:#ff9f1a;transform:translateY(-1.2vmin) scale(1.12);text-shadow:0 .5vmin 0 #ffe3a3}
+  #actPhrase .w.pro{color:#e2559a;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.12em}
+  #actPhrase.lit .w{color:#ffae1a;animation:litBounce .6s both}
+  #actGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vmin;width:100%;box-sizing:border-box}
+  #actGrid:empty{display:none}
+  #actGrid.shelf{background:linear-gradient(#f1d3a6,#e2b47a);border-radius:5vmin;padding:2vmin;box-shadow:inset 0 -1.2vmin 0 #c98f55,0 1vmin 2vmin rgba(0,0,0,.08)}
+  #actGrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ai{border:none;border-radius:5vmin;background:#fff;box-shadow:0 1vmin 0 rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6vh .5vmin;font:inherit;min-height:min(14vh,26vmin);cursor:pointer}
+  .ai:active{transform:translateY(.6vmin)}
+  .ai .e{font-size:min(7.5vh,14vmin);line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;white-space:nowrap}
+  .ai .t{font-size:min(4.6vmin,26px);font-weight:900;color:#6b6b8a;line-height:1.1;text-align:center}
+  .ai.pick{animation:picYay .8s both;box-shadow:0 0 0 1vmin #ffd166}
+  .ai.right{background:#fff3c4;box-shadow:0 0 0 1vmin #ffd166}
+  .ai.dim{opacity:.35}
+  .ai.nope{animation:nope .45s}
+  .ai canvas{width:min(10vh,19vmin);height:min(10vh,19vmin);border-radius:50%}
+  #actHint{font-size:min(5.2vmin,30px);font-weight:800;color:#7a7aa0;min-height:1.2em;text-align:center;background:rgba(255,255,255,.7);border-radius:4vmin;padding:0 3vmin}
+  #actHint:empty{visibility:hidden}
+  #actBar{display:flex;gap:3vmin;justify-content:center;flex-wrap:wrap}
+  .abtn{border:none;border-radius:5vmin;font:inherit;font-weight:900;font-size:min(4.6vmin,26px);min-height:11vmin;padding:0 4vmin;color:#6b6b8a;background:rgba(255,255,255,.9);box-shadow:0 .8vmin 0 rgba(0,0,0,.1)}
+  #actSaid{background:#ffd166;color:#6a4b00}
+  .abtn.hidden{display:none}
+  #actFx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+  .fly{position:fixed;font-size:min(12vmin,70px);line-height:1;transform:translate(-50%,-50%) scale(3);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .fly.k-bounce{animation:kBounce 1.7s ease-in-out both}
+  @keyframes kBounce{0%,100%{transform:translate(-50%,-50%) scale(3)}20%{transform:translate(-50%,-180%) scale(3)}40%{transform:translate(-50%,-50%) scale(3.4,2.6)}60%{transform:translate(-50%,-130%) scale(3)}80%{transform:translate(-50%,-50%) scale(3.2,2.8)}}
+  .fly.k-zoom{animation:kZoom 1.6s ease-in both}
+  @keyframes kZoom{0%{transform:translate(-50%,-50%) scale(3)}25%{transform:translate(-70%,-50%) scale(3) rotate(-4deg)}100%{transform:translate(70vw,-50%) scale(3)}}
+  .fly.k-float{animation:kFloat 1.8s ease-in both}
+  @keyframes kFloat{0%{transform:translate(-50%,-50%) scale(3)}30%{transform:translate(-40%,-90%) scale(3) rotate(6deg)}60%{transform:translate(-60%,-160%) scale(3) rotate(-6deg)}100%{transform:translate(-50%,-60vh) scale(3);opacity:0}}
+  .fly.k-munch{animation:kMunch 1.6s ease-in-out both}
+  @keyframes kMunch{0%{transform:translate(-50%,-50%) scale(3)}25%{transform:translate(-50%,-50%) scale(2.7) rotate(-10deg)}50%{transform:translate(-50%,-50%) scale(2) rotate(10deg)}75%{transform:translate(-50%,-50%) scale(1.2) rotate(-8deg)}100%{transform:translate(-50%,-50%) scale(0)}}
+  .fly.k-wiggle{animation:kWiggle 1.6s ease-in-out both}
+  @keyframes kWiggle{0%,100%{transform:translate(-50%,-50%) scale(3)}20%{transform:translate(-50%,-50%) scale(3.3) rotate(-12deg)}40%{transform:translate(-50%,-50%) scale(3.3) rotate(12deg)}60%{transform:translate(-50%,-50%) scale(3.4) rotate(-10deg)}80%{transform:translate(-50%,-50%) scale(3.1) rotate(8deg)}}
+  #actToast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:52;background:#fff;border-radius:5vmin;padding:2.5vmin 5vmin;font-size:min(5.4vmin,30px);font-weight:900;color:#e09a00;box-shadow:0 2vmin 5vmin rgba(0,0,0,.15);pointer-events:none}
+  #keepBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:max(3vmin,env(safe-area-inset-bottom));z-index:21;border:none;border-radius:5vmin;font:inherit;font-weight:900;font-size:min(4.4vmin,24px);min-height:11vmin;padding:0 4vmin;background:#ffd166;color:#6a4b00;box-shadow:0 .8vmin 0 rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -144,6 +198,17 @@
   <div id="sayHint"></div>
 </div>
 <div id="words" class="hidden"></div>
+<div id="act" class="hidden">
+  <div id="actAsk"><canvas id="actBuddy"></canvas><div id="actQ"></div></div>
+  <div id="actCam" class="hidden"><video id="actVid" playsinline muted autoplay></video><canvas id="actDots"></canvas><div id="actCamMsg"></div></div>
+  <div id="actPhrase"></div>
+  <div id="actGrid"></div>
+  <div id="actHint"></div>
+  <div id="actBar"><button class="abtn hidden" id="actSaid">⭐ <span id="lblSaid">He said it!</span></button><button class="abtn" id="actNext" aria-label="next">➡️</button></div>
+</div>
+<div id="actFx"></div>
+<div id="actToast" class="hidden"></div>
+<button id="keepBtn" class="hidden">⭐ <span id="lblKeep">Keep for Star Show</span></button>
 <div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="micBar"><div id="micFill"></div></div><div id="earLabel">I'm listening...</div></div>
 <button class="small hidden" id="parentBtn">⚙️ <span id="lblHold">hold</span></button>
 
@@ -151,10 +216,12 @@
 <div class="screen" id="start">
   <h1 id="title">Talking Me</h1>
   <img id="startFace" class="hidden" alt="">
-  <div class="modeBtns">
+  <div class="modeGrid">
     <button class="big green" id="btnRepeat"><span class="ico">🔁</span><span id="lblRepeat">REPEAT</span></button>
     <button class="big" style="background:#b48cf0" id="btnQA"><span class="ico">🐻❓</span><span id="lblQA">QUESTIONS</span></button>
+    <button class="big actBtn" style="background:#ffb84d" id="btn_shelf" data-m="shelf" data-en="I WANT" data-ar="أريد"><span class="ico">🧸🍪</span><span class="lbl">I WANT</span></button>
   </div>
+  <div id="ver"></div>
   <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
 </div>
 
@@ -437,7 +504,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v5';
+const APP_VERSION = '2026-11-27 v6.1';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -554,10 +621,10 @@ function finishRecord(dur){
   if (voiced < 0.2){ setState('listen'); return; }
   setState('process');
   lastRecEnd = performance.now();
-  if (recMode === 'mr'){ mrStop(blocks2 => { if (blocks2) setTimeout(() => { if (say.on) sayHeard(blocks2); else playBack(blocks2); }, 0); else setState('listen'); }); return; }
+  if (recMode === 'mr'){ mrStop(blocks2 => { if (blocks2) setTimeout(() => routeHeard(blocks2), 0); else setState('listen'); }); return; }
   const tail = Math.ceil(0.15/dur), end = Math.min(rec.length, (lastVoicedLen || rec.length) + tail);
   const blocks = rec.slice(0, end); rec = [];
-  setTimeout(() => { if (say.on) sayHeard(blocks); else playBack(blocks); }, 0);
+  setTimeout(() => routeHeard(blocks), 0);
 }
 let lastRecEnd = 0;
 let curSrc = null, talkEndTimer = 0;
@@ -570,8 +637,8 @@ function denoise(x, sr){
   for (let k=0;k<nf;k++){ const t = lv[k] > gate ? 1 : 0.2; for (let i=k*F;i<(k+1)*F;i++){ g += (t - g)*(t > g ? 0.02 : 0.002); x[i] *= g; } }
 }
 let afterTalk = null;
-function playBack(blocks, after){
-  afterTalk = after || null;
+function playBack(blocks, after, opts){
+  afterTalk = after || null; opts = opts || {};
   const sr = ac.sampleRate; let n = 0; blocks.forEach(b => n += b.length);
   let x = new Float32Array(n), o = 0; blocks.forEach(b => { x.set(b, o); o += b.length; });
   denoise(x, sr);
@@ -582,7 +649,8 @@ function playBack(blocks, after){
   try{ if (semis) y = wsolaStretch(x, r, sr); }catch(e){ console.warn(e); y = x; }
   const buf = ac.createBuffer(1, y.length, sr); (buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y));
   const src = ac.createBufferSource(); src.buffer = buf; src.playbackRate.value = r; src.connect(bus);
-  curSrc = src; setState('talk'); stars++; $('nStars').textContent = stars; applyLang(); popStar();
+  curSrc = src; setState('talk'); if (!opts.noStar){ stars++; $('nStars').textContent = stars; applyLang(); popStar(); }
+  try{ actOnPlay(y.length/sr/r, opts); }catch(e){}
   if (!say.on) showWords(recogText && recogAt >= recStartAt - 500 ? recogText : '');
   const done = () => { if (curSrc !== src) return; curSrc = null; clearTimeout(talkEndTimer); endTalk(); };
   src.onended = done; src.start();
@@ -694,18 +762,18 @@ function qaMatch(){
 function renderChoices(show, highlight){
   const box = $('qaChoices'), it = qaItem(); box.innerHTML = '';
   if (!show || !it.c.length){ box.classList.add('hidden'); return; }
-  if (!qaOrder) qaOrder = it.c.map((_, i) => i).sort(() => Math.random() - 0.5);
+  if (!qaOrder) qaOrder = it.yn ? it.c.map((c, i) => [c[1] === 'yes' ? 0 : 1, i]).sort((a, b) => a[0] - b[0]).map(p => p[1]) : it.c.map((_, i) => i).sort(() => Math.random() - 0.5);
   qaOrder.forEach(i => { const c = it.c[i], b = document.createElement('button'); b.className = 'choice' + (highlight && i === 0 ? ' right' : '');
     b.innerHTML = `<span class="ce">${c[0]}</span><span class="ct">${lang === 'ar' ? c[2] : c[1]}</span>`; b.dataset.i = i;
     b.onclick = ev => { ev.stopPropagation(); ensureAudio(); qaTap(i, b); }; box.appendChild(b); });
   box.classList.remove('hidden');
 }
 function qaArm(){ clearTimeout(qaTimer); qaTimer = setTimeout(function chk(){ if (!say.on || say.level !== 3) return;
-  if (state === 'listen') qaMiss(null); else if (state === 'record' || state === 'judge' || state === 'process') qaTimer = setTimeout(chk, 1500); }, 9000); }
+  if (state === 'listen'){ if (say.tapped) celebrate(); else qaMiss(null); } else if (state === 'record' || state === 'judge' || state === 'process') qaTimer = setTimeout(chk, 1500); }, 9000); }
 function qaTap(i, b){
-  if (!['listen','model','record','judge'].includes(state)) return;
+  if (!['listen','model','record','judge'].includes(state) || say.tapped) return;
   try{ speechSynthesis.cancel(); }catch(e){}
-  if (i === 0){ renderChoices(true, true); celebrate(); if (modelOn) speakText((lang === 'ar' ? 'نعم! ' : 'Yes! ') + answerText(), {rate: 0.9, pitch: 1.5, buddy: true}, () => {}); }
+  if (i === 0){ qaRight(); }
   else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); qaMiss(null); }
 }
 function qaMiss(){
@@ -722,28 +790,32 @@ function qaMiss(){
   const wasShown = qaPics || it.pics; renderChoices(true, false);
   hint(wasShown ? W().tryAgain : W().look);
   setState('model');
-  const line = wasShown ? (lang === 'ar' ? 'هل هو ' + answerText() + '؟' : 'Is it ' + answerText() + '?') : (lang === 'ar' ? 'انظر!' : 'Look!');
+  const line = (wasShown && !it.yn) ? (lang === 'ar' ? 'هل هو ' + answerText() + '؟' : 'Is it ' + answerText() + '?') : (lang === 'ar' ? 'انظر!' : 'Look!');
   cardTimer = setTimeout(() => speakText(line, {rate: 0.85, pitch: 1.5, buddy: true}, () => { cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; toListen(); hint(wasShown ? W().tryAgain : W().look); qaArm(); }), 500);
 }
 // the buddy: a round cartoon bear drawn on a small canvas, mouth moves while it talks
 let buddyTalk = false, buddyMouth = 0;
-function drawBuddy(t){
-  const c = $('buddy'); if (!c || c.offsetParent === null) return;
+function drawBuddy(t){ ['buddy','actBuddy'].forEach(id => drawBuddyOn($(id), t)); }
+function drawBuddyOn(c, t){
+  if (!c || c.offsetParent === null) return; const bunny = c.id === 'actBuddy' && buddyKind === 'bunny';
   const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, DPR); if (c.width !== Math.round(w*d)){ c.width = Math.round(w*d); c.height = Math.round(h*d); }
   const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
   const target = buddyTalk ? 0.25 + 0.75*Math.abs(Math.sin(t*12))*(0.6 + 0.4*Math.sin(t*3.3)) : 0;
   buddyMouth += (target - buddyMouth)*0.35;
   const r = Math.min(w, h)*0.36, cx = w/2, cy = h*0.54 + Math.sin(t*2.2)*h*0.015 - buddyMouth*h*0.01;
   const C = (X, Y, R, col) => { x.beginPath(); x.arc(X, Y, R, 0, 7); x.fillStyle = col; x.fill(); };
-  C(cx - r*0.78, cy - r*0.78, r*0.34, '#c98d5c'); C(cx + r*0.78, cy - r*0.78, r*0.34, '#c98d5c');
-  C(cx - r*0.78, cy - r*0.78, r*0.18, '#f2b9a0'); C(cx + r*0.78, cy - r*0.78, r*0.18, '#f2b9a0');
-  C(cx, cy, r, '#d9a06b');
-  x.beginPath(); x.ellipse(cx, cy + r*0.32, r*0.55, r*0.42, 0, 0, 7); x.fillStyle = '#f6dcc0'; x.fill();
+  if (bunny){ [-1, 1].forEach(s => { const wob = Math.sin(t*2.4 + s)*0.08; x.save(); x.translate(cx + s*r*0.42, cy - r*0.75); x.rotate(s*0.18 + wob);
+      x.beginPath(); x.ellipse(0, -r*0.55, r*0.24, r*0.7, 0, 0, 7); x.fillStyle = '#f4f1f7'; x.fill();
+      x.beginPath(); x.ellipse(0, -r*0.52, r*0.12, r*0.52, 0, 0, 7); x.fillStyle = '#ffc2d4'; x.fill(); x.restore(); }); }
+  else { C(cx - r*0.78, cy - r*0.78, r*0.34, '#c98d5c'); C(cx + r*0.78, cy - r*0.78, r*0.34, '#c98d5c');
+  C(cx - r*0.78, cy - r*0.78, r*0.18, '#f2b9a0'); C(cx + r*0.78, cy - r*0.78, r*0.18, '#f2b9a0'); }
+  C(cx, cy, r, bunny ? '#f4f1f7' : '#d9a06b');
+  x.beginPath(); x.ellipse(cx, cy + r*0.32, r*0.55, r*0.42, 0, 0, 7); x.fillStyle = bunny ? '#ffffff' : '#f6dcc0'; x.fill();
   const bl = (t % 3.7) < 0.12;
   [-1, 1].forEach(s => { if (bl){ x.beginPath(); x.moveTo(cx + s*r*0.42 - r*0.12, cy - r*0.12); x.lineTo(cx + s*r*0.42 + r*0.12, cy - r*0.12); x.strokeStyle = '#3b2a22'; x.lineWidth = r*0.06; x.lineCap = 'round'; x.stroke(); }
     else { C(cx + s*r*0.42, cy - r*0.12, r*0.13, '#3b2a22'); C(cx + s*r*0.42 + r*0.04, cy - r*0.17, r*0.045, '#fff'); } });
   C(cx - r*0.62, cy + r*0.18, r*0.13, 'rgba(255,140,150,.45)'); C(cx + r*0.62, cy + r*0.18, r*0.13, 'rgba(255,140,150,.45)');
-  x.beginPath(); x.ellipse(cx, cy + r*0.14, r*0.13, r*0.09, 0, 0, 7); x.fillStyle = '#4a3328'; x.fill();
+  x.beginPath(); x.ellipse(cx, cy + r*0.14, r*0.13, r*0.09, 0, 0, 7); x.fillStyle = bunny ? '#ff8fb1' : '#4a3328'; x.fill();
   const mo = buddyMouth;
   if (mo > 0.05){ x.beginPath(); x.ellipse(cx, cy + r*0.42, r*0.2*(1 - mo*0.2), r*0.05 + r*0.2*mo, 0, 0, 7); x.fillStyle = '#7a2a35'; x.fill();
     x.save(); x.clip(); C(cx, cy + r*0.42 + r*0.2*mo, r*0.15, '#ef8a9a'); x.restore(); }
@@ -751,7 +823,7 @@ function drawBuddy(t){
 }
 
 const say = {on: true, level: 1, idx: [+ls.get('tm_i1','0')||0, +ls.get('tm_i2','0')||0, +ls.get('tm_i3','0')||0], tries: 0, ready: true, hits: 0};
-function syncSay(){ say.on = appMode === 'qa' || repeatSub !== 'talk'; say.level = appMode === 'qa' ? 3 : repeatSub === 'words' ? 1 : 2; }
+function syncSay(){ say.on = !isAct(appMode) && (appMode === 'qa' || repeatSub !== 'talk'); say.level = appMode === 'qa' ? 3 : repeatSub === 'words' ? 1 : 2; }
 syncSay();
 const curList = () => say.level === 1 ? CARDS : say.level === 2 ? SENTS : QAS;
 const curItem = () => { const L = curList(); return L[((say.idx[say.level-1] % L.length) + L.length) % L.length]; };
@@ -776,7 +848,7 @@ let cardTimer = 0;
 function startCard(){
   clearTimeout(cardTimer); clearTimeout(recogOnlyT); clearTimeout(qaTimer);
   if (curSrc){ afterTalk = null; try{ curSrc.stop(); }catch(e){} }
-  say.tries = 0; heard = []; renderCard(true); hint(say.level === 3 ? '❓' : W().sayIt);
+  say.tries = 0; say.tapped = false; heard = []; renderCard(true); hint(say.level === 3 ? '❓' : W().sayIt);
   if (say.level === 3){ setState('model'); cardTimer = setTimeout(() => speakText(targetText(), {rate: 0.85, pitch: 1.5, buddy: true}, () => {
       cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; if (state === 'model'){ toListen(); hint('❓ 🗣️'); qaArm(); } }), 550); return; }
   if (modelOn && bearFirst){ setState('model'); cardTimer = setTimeout(() => sayModel(targetText(), toListen), 550); } else toListen();
@@ -786,17 +858,17 @@ function toListen(){
 }
 function nextCard(dir){ clearTimeout(qaTimer); say.idx[say.level-1] += (dir || 1); ls.set('tm_i'+say.level, say.idx[say.level-1]); startCard(); }
 function syncTabs(){ $('tab0').classList.toggle('on', repeatSub === 'talk'); $('tab1').classList.toggle('on', repeatSub === 'words'); $('tab2').classList.toggle('on', repeatSub === 'sents'); }
-function updateModeBtn(){ const b = $('btnMode'); if (!b) return; b.textContent = appMode === 'qa' ? W().toRep : W().toQa; b.className = appMode === 'qa' ? 'toRep' : 'toQa'; }
+function updateModeBtn(){ const b = $('btnMode'); if (!b) return; if (isAct(appMode)){ b.textContent = '🏠'; b.className = 'home'; return; } b.textContent = appMode === 'qa' ? W().toRep : W().toQa; b.className = appMode === 'qa' ? 'toRep' : 'toQa'; }
 function applyMode(){
   syncSay(); syncTabs(); updateModeBtn(); window.__tm.app = appMode; window.__tm.sub = repeatSub;
   clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false; afterTalk = null;
   if (curSrc){ try{ curSrc.stop(); }catch(e){} }
   try{ speechSynthesis.cancel(); }catch(e){}
   const playing = !$('ear').classList.contains('hidden');
-  show('tabs', playing && appMode === 'repeat'); show('say', playing && say.on); hideWords(); layoutHud(); updateEar(true);
+  show('tabs', playing && appMode === 'repeat'); show('say', playing && say.on); show('act', playing && isAct(appMode)); hideWords(); layoutHud(); updateEar(true);
   if (!playing) return;
   restartRecog();
-  if (say.on) startCard(); else setState('listen');
+  if (isAct(appMode)) actBegin(); else if (say.on) startCard(); else setState('listen');
 }
 function setApp(m){ appMode = m; ls.set('tm_app', m); applyMode(); }
 function setSub(x){ repeatSub = x; ls.set('tm_sub', x); applyMode(); }
@@ -887,18 +959,18 @@ function setState(s){ if (s !== state) stateSince = performance.now(); state = s
 let earMode = '';
 function updateEar(force){
   const ear = $('ear'); const m = (state === 'record' || state === 'judge') ? 'hear' : (state === 'talk' || state === 'process' || state === 'giggle' || state === 'model') ? 'talk' : 'listen';
-  ear.classList.toggle('compact', !!(say && say.on));
+  ear.classList.toggle('compact', !!(say && say.on) || !!(act && act.on));
   if (m === earMode && !force) return; earMode = m;
   ear.classList.toggle('hear', m === 'hear'); ear.classList.toggle('talk', m === 'talk');
   $('earIco').textContent = state === 'model' ? '🗣️' : m === 'talk' ? '😄' : '👂';
   $('earLabel').textContent = m === 'hear' ? W().hear : m === 'talk' ? '🔁' : W().listen;
 }
 function show(id, on){ $(id).classList.toggle('hidden', !on); }
-function playHud(on){ ['starCount','topbar','ear','parentBtn','modeBar'].forEach(id => show(id, on)); show('tabs', on && appMode === 'repeat'); show('say', on && say.on); if (!on) $('words').classList.add('hidden'); }
+function playHud(on){ ['starCount','topbar','ear','parentBtn','modeBar'].forEach(id => show(id, on)); show('tabs', on && appMode === 'repeat'); show('say', on && say.on); show('act', on && isAct(appMode)); if (!on) $('words').classList.add('hidden'); }
 function adjustUi(on){ ['adjTop','adjBar','hE1','hE2','hM1','hM2'].forEach(id => show(id, on)); }
 function showMsg(t, cb){ $('msgText').textContent = t; $('msg').classList.toggle('long', t.length > 140); show('msg', true); $('msgBtn').onclick = () => { show('msg', false); cb && cb(); }; }
 
-async function goStart(){ stopRecog(); playHud(false); adjustUi(false); show('pick', false); show('panel', false); show('start', true); setState('off'); }
+async function goStart(){ actEnd(); stopRecog(); playHud(false); adjustUi(false); show('pick', false); show('panel', false); show('start', true); setState('off'); }
 function goPick(){ show('start', false); show('panel', false); playHud(false); show('pick', true); show('btnPickBack', !!img); setState('pick'); }
 async function goAdjust(runDetect){
   show('pick', false); show('start', false); show('panel', false); playHud(false); adjustUi(true); setState('adjust');
@@ -917,7 +989,8 @@ async function goPlay(){
   ensureAudio(); playHud(true); setState('listen'); layoutHud();
   const ok = await startMic(); window.__tm.micOk = ok; if (!ok) return;
   if (needRecog()) startRecog();
-  if (say.on){
+  if (isAct(appMode)){ actBegin(); }
+  else if (say.on){
     if (checkOn && SRClass && ls.get('tm_note','0') !== '1'){ ls.set('tm_note','1'); setState('paused'); showMsg(W().firstNote, () => startCard()); }
     else startCard();
   }
@@ -1163,11 +1236,11 @@ function computeCard(){
   let cx = (ex + g.mx)/2, cy = ey + (g.my - ey)*0.4;
   cx = Math.min(imgW - cw/2, Math.max(cw/2, cx)); cy = Math.min(imgH - ch/2, Math.max(ch/2, cy));
   const tabsOn = !$('tabs').classList.contains('hidden'), hudTop = Math.max(VH*0.09, ($('modeBar').getBoundingClientRect().bottom || 0) + VH*0.012);
-  const top = hudTop + (tabsOn ? VH*0.06 : 0), availH = say.on ? VH*0.31 - (tabsOn ? VH*0.02 : 0) : VH*0.56, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
+  const top = hudTop + (tabsOn ? VH*0.06 : 0), availH = isAct(appMode) ? VH*actFaceH() : say.on ? VH*0.31 - (tabsOn ? VH*0.02 : 0) : VH*0.56, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
   card = {w:cw*s, h:ch*s, s, cx, cy, cw, ch}; card.x = (VW - card.w)/2; card.y = top + (availH - card.h)/2;
 }
 function layoutHud(){ computeCard(); const w = $('words'); w.style.top = 'auto'; w.style.bottom = Math.max(0, VH - (card.y + card.h*0.97)) + 'px';
-  $('say').style.top = (card.y + card.h + VH*0.022) + 'px';
+  $('say').style.top = (card.y + card.h + VH*0.022) + 'px'; actLayout();
   const hb = Math.max(VH*0.09, ($('modeBar').getBoundingClientRect().bottom || 0) + VH*0.012); $('tabs').style.top = hb + 'px'; }
 // adjust layout (whole photo)
 let adj = {x:0,y:0,s:1};
@@ -1245,7 +1318,7 @@ function frameBody(now){
     else star(p.x, p.y, p.r, p.c, p.rot); }
   ctx.globalAlpha = 1;
   window.__tm.mouth = mouth;
-  if (say.on && state !== 'off' && state !== 'adjust' && state !== 'pick') drawBuddy(T);
+  if ((say.on || act.on) && state !== 'off' && state !== 'adjust' && state !== 'pick') drawBuddy(T);
   window.__tm.buddy = buddyMouth;
 }
 
@@ -1284,7 +1357,7 @@ $('btnPickBack').onclick = () => { if (img && marks) goPlay(); else goStart(); }
 $('btnAuto').onclick = () => autoFind();
 $('btnDone').onclick = () => { ls.set('tm_marks', JSON.stringify(marks)); sampleLids(); ensureAudio(); goPlay(); };
 $('btnSound').onclick = () => { ensureAudio(); setSound(!soundOn); };
-$('btnMode').onclick = () => { ensureAudio(); setApp(appMode === 'qa' ? 'repeat' : 'qa'); };
+$('btnMode').onclick = () => { ensureAudio(); if (isAct(appMode)) { goStart(); return; } setApp(appMode === 'qa' ? 'repeat' : 'qa'); };
 $('tab0').onclick = () => { ensureAudio(); setSub('talk'); };
 $('tab1').onclick = () => { ensureAudio(); setSub('words'); };
 $('tab2').onclick = () => { ensureAudio(); setSub('sents'); };
@@ -1302,8 +1375,8 @@ $('sayCard').addEventListener('pointerup', e => {
 let holdT = 0;
 $('parentBtn').addEventListener('pointerdown', e => { e.preventDefault(); clearTimeout(holdT); holdT = setTimeout(openPanel, 800); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => $('parentBtn').addEventListener(ev, () => clearTimeout(holdT)));
-function openPanel(){ clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false; afterTalk = null; if (curSrc){ try{ curSrc.stop(); }catch(e){} } try{ speechSynthesis.cancel(); }catch(e){} setState('paused'); stopRecog(); applyLang(); show('panel', true); }
-$('pClose').onclick = () => { show('panel', false); setState('listen'); cooldownUntil = performance.now() + 400; restartRecog(); if (say.on) startCard(); };
+function openPanel(){ actPause(); clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false; afterTalk = null; if (curSrc){ try{ curSrc.stop(); }catch(e){} } try{ speechSynthesis.cancel(); }catch(e){} setState('paused'); stopRecog(); applyLang(); show('panel', true); }
+$('pClose').onclick = () => { show('panel', false); setState('listen'); cooldownUntil = performance.now() + 400; restartRecog(); if (act.on) actResume(); else if (say.on) startCard(); };
 $('pCheck').onclick = () => { if (isIOS){ checkOn = false; showMsg(W().checkNote); } else { checkOn = !checkOn; srFailed = false; } ls.set('tm_check2', checkOn?'1':'0'); applyLang(); };
 $('pModel').onclick = () => { modelOn = !modelOn; ls.set('tm_bear', modelOn?'1':'0'); applyLang(); };
 $('pFirst').onclick = () => { bearFirst = !bearFirst; ls.set('tm_bearfirst', bearFirst?'1':'0'); applyLang(); };
@@ -1353,7 +1426,7 @@ function gameVisible(){ return !$('ear').classList.contains('hidden'); }
 function resumeGame(why){
   diag.wd = (diag.wd || 0) + 1; wdLast = why + ' @' + new Date().toLocaleTimeString(); diag.wdLast = wdLast;
   cooldownUntil = performance.now() + 300; pre = []; loud = 0;
-  if (say.on) startCard(); else setState('listen');
+  if (act.on) actResume(); else if (say.on) startCard(); else setState('listen');
 }
 setInterval(() => {
   const now = performance.now(), age = now - stateSince;
@@ -1366,7 +1439,7 @@ setInterval(() => {
   if (state === 'model' && age > 12000) return resumeGame('bear voice hung');
   if ((state === 'process' || state === 'judge') && age > 8000) return resumeGame(state + ' hung');
   if (state === 'talk' && !curSrc && !fakeTalk && age > 4000) return endTalk();
-  if (state === 'celebrate' && age > 6000) return nextCard(1);
+  if (state === 'celebrate' && age > 6000) return act.on ? actResume() : nextCard(1);
   if (state === 'giggle' && age > 4000) return setState('listen');
 }, 700);
 window.__dbg = {mr: () => { proc.onaudioprocess = null; enterMrMode(); }, diag: () => diag.onset, lines: () => mtLines(), setState: x => setState(x), suspend: () => ac && ac.suspend(), ctxState: () => ac && ac.state, mtToken: () => mt.token, ringLen: () => ring.length, rec: () => ({recMode, lastRecSec: window.__tm.lastPlay})};
@@ -1453,6 +1526,242 @@ $('pMicTest').onclick = () => openMicTest();
 $('mtClose').onclick = () => closeMicTest();
 $('mtRec').onclick = () => mtStart();
 
+// ===================== v6: activity modes (all on this phone; nothing is uploaded) =====================
+var ACT_MODES = ['shelf','says','meyou','show'];
+function isAct(m){ return m === 'shelf' || m === 'says' || m === 'meyou' || m === 'show'; }
+const tr = (en, ar) => lang === 'ar' ? ar : en;
+var act = {on:false, mode:'', timers:[], wait:0, phrase:'', emoji:'', lastClip:null, round:null, busy:false, sessionAt:0, breakShown:false, rounds:0, tries:0, seq:0};
+var buddyKind = 'bear';
+function actT(fn, ms){ const id = setTimeout(() => { act.timers = act.timers.filter(x => x !== id); fn(); }, ms); act.timers.push(id); return id; }
+function actClearTimers(){ act.timers.forEach(clearTimeout); act.timers = []; clearTimeout(act.wait); act.seq++; }
+function actFaceH(){ return appMode === 'show' ? 0.42 : appMode === 'says' ? 0.16 : 0.27; }
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.random()*(i + 1)|0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function actLayout(){
+  const a = $('act'); if (!a) return; const top = card.y + card.h + VH*0.012;
+  a.style.top = top + 'px'; a.style.maxHeight = Math.max(120, VH - top - 4) + 'px';
+  const ear = $('ear'); if (act.on){ ear.style.top = (card.y + card.h*0.45) + 'px'; ear.style.bottom = 'auto'; } else { ear.style.top = ''; ear.style.bottom = ''; }
+}
+function actAsk(t){ $('actQ').textContent = t || ''; $('actAsk').classList.toggle('hidden', !t); }
+function actHint(t){ $('actHint').textContent = t || ''; }
+function showSaid(on){ $('actSaid').classList.toggle('hidden', !on); }
+function toast(t){ const el = $('actToast'); el.textContent = t; show('actToast', true); clearTimeout(toast.t); toast.t = setTimeout(() => show('actToast', false), 1800); }
+// ---- the written phrase, word by word (he reads early: show the words while they are spoken) ----
+let karaRaf = 0;
+function setPhrase(text, pro){
+  act.phrase = text || ''; const el = $('actPhrase'); el.innerHTML = ''; el.classList.remove('lit');
+  if (text) text.split(' ').forEach((w, i) => { const s = document.createElement('span'); s.className = 'w' + (pro && pro.includes(i) ? ' pro' : ''); s.textContent = w; el.appendChild(s); });
+  const n = (text || '').length; const fs = Math.min(11, 92/Math.max(7, n)); el.style.fontSize = `min(${fs}vmin, ${fs*6}px)`;
+  window.__tm.phrase = act.phrase;
+}
+function litPhrase(){ const el = $('actPhrase'); el.classList.remove('lit'); void el.offsetWidth; el.classList.add('lit'); }
+function karaoke(sec, tick){
+  karaStop(); const ws = [...$('actPhrase').querySelectorAll('.w')]; if (!ws.length || !(sec > 0)) return;
+  const lens = ws.map(w => w.textContent.length + 2), tot = lens.reduce((a, b) => a + b, 0); let acc = 0;
+  const starts = lens.map(l => { const s = acc; acc += l; return s/tot*sec*1000; }); const t0 = performance.now(); let lastK = -1;
+  (function step(){ const e = performance.now() - t0; let k = -1; starts.forEach((s, i) => { if (e >= s) k = i; });
+    if (e > sec*1000 + 120) k = -1;
+    if (k !== lastK){ ws.forEach((w, i) => w.classList.toggle('on', i === k)); if (tick && k >= 0) tone(660 + k*90, 0.12, 'sine', 0, 0.12); lastK = k; }
+    if (e <= sec*1000 + 150) karaRaf = requestAnimationFrame(step); })();
+  window.__tm.kara = (window.__tm.kara || 0) + 1;
+}
+function karaStop(){ cancelAnimationFrame(karaRaf); document.querySelectorAll('#actPhrase .w.on').forEach(w => w.classList.remove('on')); }
+function actOnPlay(outSec, opts){ if (opts && opts.kara === false) return; if (act.on && act.phrase) karaoke(outSec); }
+function bearSay(text, cb){ const my = act.seq; actAsk(text); speakText(text, {rate: 0.9, pitch: 1.5, buddy: true}, () => { if (my === act.seq) cb && cb(); }); }
+
+// ---- his own voice clips ("stars"), kept in this phone's IndexedDB only ----
+const CLIP_MAX = 40;
+const normP = s => (s || '').toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim();
+async function idbDel(k){ try{ const db = await idbOpen(); await new Promise((res, rej) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').delete(k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }catch(e){} }
+async function clipsList(){ try{ const L = await idbGet('clips'); return Array.isArray(L) ? L : []; }catch(e){ return []; } }
+async function clipSave(c){
+  const x = c.x, n = Math.min(x.length, Math.round(c.sr*8)); let pk = 0; for (let i = 0; i < n; i++){ const a = Math.abs(x[i]); if (a > pk) pk = a; }
+  const g = Math.min(60, 0.9/Math.max(pk, 1e-4)), pcm = new Int16Array(n); for (let i = 0; i < n; i++) pcm[i] = Math.max(-32767, Math.min(32767, Math.round(x[i]*g*32767)));
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  await idbSet('clip:' + id, {sr: c.sr, pcm});
+  const L = await clipsList(); L.unshift({id, phrase: c.phrase, emoji: c.emoji || '', mode: c.mode || '', at: Date.now(), dur: +(n/c.sr).toFixed(2)});
+  const keep = [], drop = [], per = {};
+  L.forEach(m => { const k = normP(m.phrase); per[k] = (per[k] || 0) + 1; if (per[k] <= 3 && keep.length < CLIP_MAX) keep.push(m); else drop.push(m); });
+  await idbSet('clips', keep); for (const m of drop) await idbDel('clip:' + m.id);
+  window.__tm.clips = keep.length; return id;
+}
+async function clipLoad(m){ const d = await idbGet('clip:' + m.id); return d && d.pcm ? Object.assign({}, m, d) : null; }
+async function clipFor(phrase){ const L = await clipsList(); const m = L.find(c => normP(c.phrase) === normP(phrase)); return m ? clipLoad(m) : null; }
+async function clipDelete(id){ const L = (await clipsList()).filter(m => m.id !== id); await idbSet('clips', L); await idbDel('clip:' + id); window.__tm.clips = L.length; }
+function clipToF32(clip){
+  const p = clip.pcm, sr0 = clip.sr, sr = ac.sampleRate; let x = new Float32Array(p.length); for (let i = 0; i < p.length; i++) x[i] = p[i]/32767;
+  if (sr0 !== sr){ const n = Math.round(x.length*sr/sr0), y = new Float32Array(n); for (let i = 0; i < n; i++){ const t = i*sr0/sr, k = t|0, f = t - k; y[i] = (x[k] || 0)*(1 - f) + (x[k + 1] || 0)*f; } x = y; }
+  return x;
+}
+function playClip(clip, after, opts){ ensureAudio(); playBack([clipToF32(clip)], after, Object.assign({noStar: true}, opts || {})); }
+// model what HE should say: his own starred clip if there is one (his face talks), otherwise the buddy says it
+async function modelPhrase(text, cb, opts){
+  opts = opts || {}; const my = act.seq; setState('model');
+  let clip = null; try{ clip = await clipFor(text); }catch(e){}
+  if (opts.qa ? state !== 'model' : (my !== act.seq || !act.on)) return;
+  const done = () => { cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; if (opts.qa || my === act.seq) cb && cb(); };
+  if (clip){ window.__tm.modelBy = 'his'; playClip(clip, done, {kara: !opts.qa}); return; }
+  if (opts.read){ window.__tm.modelBy = 'read'; const sec = 0.6 + text.split(' ').length*0.6; karaoke(sec, true); const t = setTimeout(done, sec*1000 + 350); if (!opts.qa) act.timers.push(t); return; }
+  window.__tm.modelBy = 'buddy';
+  if (!opts.qa) karaoke(0.45 + text.split(' ').length*0.42);
+  speakText(text, {rate: 0.8, pitch: 1.5, buddy: true}, done);
+}
+// every recording he makes goes here first
+function routeHeard(blocks){
+  try{
+    let n = 0; blocks.forEach(b => n += b.length);
+    if (n > ac.sampleRate*0.25){
+      const x = new Float32Array(n); let o = 0; blocks.forEach(b => { x.set(b, o); o += b.length; });
+      let phrase = '', emoji = '', mode = '';
+      if (act.on){ phrase = act.phrase; emoji = act.emoji; mode = act.mode; }
+      else if (say.on){ if (say.level === 3){ phrase = qaPhrase(qaItem()); emoji = qaItem().pic || ''; mode = 'qa'; } else { phrase = targetText(); emoji = curItem()[1]; mode = 'repeat'; } }
+      act.lastClip = phrase ? {x, sr: ac.sampleRate, phrase, emoji, mode, at: Date.now()} : null;
+    }
+  }catch(e){ act.lastClip = null; }
+  if (act.on) return actHeard(blocks);
+  if (say.on){ sayHeard(blocks); if (act.lastClip) showKeep(); } else playBack(blocks);
+}
+function actHeard(blocks){
+  clearTimeout(act.wait); const my = act.seq; showSaid(true); window.__tm.lastResult = 'talked';
+  playBack(blocks, () => { if (!act.on || my !== act.seq) return; const r = act.round; if (r && r.onTalk) r.onTalk(); else actListen(8000); });
+}
+function actListen(ms){
+  heard = []; setState('listen'); cooldownUntil = Math.max(cooldownUntil, performance.now() + 300); showSaid(true);
+  clearTimeout(act.wait); const my = act.seq;
+  act.wait = setTimeout(function chk(){ if (!act.on || my !== act.seq) return;
+    if (state === 'listen'){ const r = act.round; if (r && r.onQuiet) r.onQuiet(); }
+    else if (['record','process','talk','judge'].includes(state)) act.wait = setTimeout(chk, 1200); }, ms || 8000);
+}
+// keep button in REPEAT / QUESTIONS: save his last try for Star Show
+function showKeep(){ show('keepBtn', true); clearTimeout(showKeep.t); showKeep.t = setTimeout(() => show('keepBtn', false), 7000); }
+$('keepBtn').onclick = async e => { e.stopPropagation(); show('keepBtn', false); const c = act.lastClip; if (!c) return; act.lastClip = null;
+  try{ await clipSave(c); toast('⭐ ' + tr('Saved for Star Show', 'حُفظ لعرض النجوم')); sparkle(VW/2, VH*0.8, 14); chime(); }catch(err){ toast('⚠️'); } };
+$('actSaid').onclick = async e => {
+  e.stopPropagation(); ensureAudio(); const c = act.lastClip, fresh = !!(c && Date.now() - c.at < 30000 && c.phrase === act.phrase && c.mode === act.mode);
+  if (fresh){ act.lastClip = null; try{ await clipSave(c); toast('⭐ ' + tr('Saved for Star Show', 'حُفظ لعرض النجوم')); }catch(err){} }
+  const r = act.round; window.__tm.saidTaps = (window.__tm.saidTaps || 0) + 1;
+  if (r && r.onSaid) r.onSaid(fresh); else bigSparkle();
+};
+$('actNext').onclick = e => { e.stopPropagation(); ensureAudio(); actSkip(); };
+function bigSparkle(){ sparkle(VW/2, VH*0.45, 24); chime(); }
+function breakCheck(){
+  if (act.breakShown || !act.sessionAt || Date.now() - act.sessionAt < 10*60*1000) return false;
+  act.breakShown = true; setState('act');
+  showMsg('⭐ ' + tr('Great playing! Time for a little break.\n\nGrown-up: short sessions (5–10 minutes) work best. Tap OK to keep going.', 'لعب رائع! وقت استراحة قصيرة.\n\nللأهل: الجلسات القصيرة (٥–١٠ دقائق) أفضل. اضغط موافق للمتابعة.'), () => actResume());
+  return true;
+}
+function actBegin(){
+  actClearTimers(); karaStop(); act.on = true; act.mode = appMode; act.busy = false; act.lastClip = null; act.round = null; act.tries = 0;
+  if (!act.sessionAt) act.sessionAt = Date.now();
+  buddyKind = act.mode === 'says' ? 'bunny' : 'bear';
+  $('act').className = 'm-' + act.mode; $('actGrid').innerHTML = ''; $('actGrid').className = ''; setPhrase(''); actHint(''); actAsk(''); showSaid(false);
+  show('act', true); updateModeBtn(); layoutHud(); updateEar(true); window.__tm.act = act.mode;
+  const f = {shelf: shelfStart, says: saysStart, meyou: meStart, show: showStart}[act.mode]; f && f();
+}
+function actStop(){ actClearTimers(); karaStop(); buddyTalk = false; try{ speechSynthesis.cancel(); }catch(e){} if (curSrc){ afterTalk = null; try{ curSrc.stop(); }catch(e){} } $('actFx').innerHTML = ''; }
+function actEnd(){ if (!act.on) return; actStop(); act.on = false; act.mode = ''; try{ camStop(); }catch(e){} show('act', false); show('keepBtn', false); actLayout(); window.__tm.act = ''; }
+function actPause(){ if (act.on) actStop(); }
+function actResume(){ if (!act.on) return; actStop(); act.busy = false; const f = {shelf: shelfRound, says: saysRound, meyou: meRound, show: showStart}[act.mode]; f && f(); }
+function actSkip(){ actResume(); }
+
+// ---------------- 1) TREAT SHELF: asking for things ("I want ball") ----------------
+const TREATS = [['ball','⚽','كرة','bounce'],['juice','🧃','عصير','wiggle'],['car','🚗','سيارة','zoom'],['bubbles','🫧','فقاعات','float'],['teddy','🧸','دبدوب','wiggle'],['cookie','🍪','بسكويت','munch'],
+  ['banana','🍌','موزة','munch'],['balloon','🎈','بالون','float'],['train','🚂','قطار','zoom'],['book','📖','كتاب','wiggle'],['drum','🥁','طبل','bounce'],['ice cream','🍦','بوظة','munch']];
+const trName = t => lang === 'ar' ? t[2] : t[0];
+const wantPhrase = (t, more) => more ? tr('more ' + t[0], 'كمان ' + t[2]) : tr('I want ' + t[0], 'أريد ' + t[2]);
+function shelfStart(){ shelfRound(); }
+function aiButton(e, txt, fn, extra){ const b = document.createElement('button'); b.className = 'ai' + (extra ? ' ' + extra : ''); b.innerHTML = `<span class="e">${e}</span><span class="t">${txt}</span>`;
+  b.onclick = ev => { ev.stopPropagation(); ensureAudio(); fn(b); }; $('actGrid').appendChild(b); return b; }
+function shelfRound(){
+  actClearTimers(); karaStop(); act.round = null; act.tries = 0; act.pick = null; act.busy = false;
+  if (breakCheck()) return;
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'shelf';
+  shuffle(TREATS.slice()).slice(0, 6).forEach(t => aiButton(t[1], trName(t), b => shelfPick(t, b)));
+  setPhrase(''); act.emoji = ''; showSaid(false); actHint('👆 ' + tr('Pick one!', 'اختر واحدة!'));
+  setState('act'); bearSay(tr('What do you want?', 'ماذا تريد؟'), () => { if (state === 'model') setState('act'); });
+}
+function shelfPick(t, b, more){
+  if (act.busy) return; actClearTimers(); act.busy = true; act.pick = {t, b, more}; act.tries = 0;
+  try{ speechSynthesis.cancel(); }catch(e){} buddyTalk = false;
+  document.querySelectorAll('#actGrid .ai').forEach(x => x.classList.toggle('dim', x !== b)); if (b){ b.classList.remove('pick'); void b.offsetWidth; b.classList.add('pick'); }
+  const p = wantPhrase(t, more); setPhrase(p); act.emoji = t[1]; actAsk('');
+  act.round = {onTalk: () => shelfGive(true), onSaid: () => { if (['listen','act','model'].includes(state)) shelfGive(true); else bigSparkle(); }, onQuiet: shelfQuiet};
+  actHint('👂'); window.__tm.lastResult = 'picked';
+  actT(() => modelPhrase(p, () => { actHint('🗣️ ' + tr('Your turn!', 'دورك!')); actListen(8000); }), 350);
+}
+function shelfQuiet(){
+  act.tries++;
+  if (act.tries < 2){ actHint('🙂 ' + tr('Try again!', 'حاول مرة أخرى!')); modelPhrase(act.phrase, () => { actHint('🗣️ ' + tr('Your turn!', 'دورك!')); actListen(8000); }); }
+  else shelfGive(false);
+}
+function treatSound(k){ if (!ac) return;
+  if (k === 'bounce'){ [0, 0.34, 0.68].forEach((w, i) => tone(260 - i*30, 0.2, 'sine', w, 0.3, 620 - i*60)); }
+  else if (k === 'zoom'){ tone(110, 0.9, 'sawtooth', 0.1, 0.08, 420); tone(220, 0.9, 'triangle', 0.1, 0.12, 700); }
+  else if (k === 'float'){ tone(500, 0.9, 'sine', 0, 0.18, 1200); }
+  else if (k === 'munch'){ [0, 0.3, 0.6].forEach(w => { tone(180, 0.08, 'square', w, 0.08, 90); tone(300, 0.06, 'triangle', w + 0.05, 0.1, 150); }); }
+  else { tone(700, 0.15, 'triangle', 0, 0.2, 900); tone(900, 0.15, 'triangle', 0.18, 0.2, 700); }
+}
+function flyTreat(t, b){
+  const fx = $('actFx'), s = document.createElement('div'); s.className = 'fly'; s.textContent = t[1];
+  const r = b && b.isConnected ? b.getBoundingClientRect() : {left: VW/2 - 30, top: VH*0.7, width: 60, height: 60};
+  const x1 = VW/2, y1 = VH*0.4, dx = r.left + r.width/2 - x1, dy = r.top + r.height/2 - y1;
+  s.style.left = x1 + 'px'; s.style.top = y1 + 'px'; fx.appendChild(s);
+  const go = () => { s.classList.add('k-' + t[3]); treatSound(t[3]); };
+  try{ const a = s.animate([{transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) scale(1)`}, {transform: 'translate(-50%,-50%) scale(3)'}], {duration: 550, easing: 'ease-out'}); a.onfinish = go; }catch(e){ go(); }
+  setTimeout(() => s.remove(), 2600);
+}
+function shelfGive(said){
+  const P = act.pick; if (!P) return; actClearTimers(); karaStop(); act.round = {onSaid: () => bigSparkle()}; setState('celebrate');
+  litPhrase(); flyTreat(P.t, P.b); chime(); confetti(said ? 60 : 25); window.__tm.lastResult = said ? 'gave' : 'gave-anyway';
+  const Pr = W().praise; actHint(said ? Pr[(act.rounds++) % Pr.length] : W().goodTry);
+  actT(() => bearSay(tr((/s$/.test(P.t[0]) ? 'Here are the ' : 'Here is the ') + P.t[0] + '!', 'تفضل ' + P.t[2] + '!'), () => {}), 650);
+  actT(() => shelfAfter(P.t), 2700);
+}
+function shelfAfter(t){
+  actClearTimers(); setState('act'); act.busy = false; act.pick = null; setPhrase(''); showSaid(false);
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'two';
+  aiButton('➕' + t[1], tr('more', 'كمان'), b => shelfPick(t, b, true));
+  aiButton('🧸🍪🚗', tr('something else', 'شيء آخر'), () => shelfRound());
+  actHint(''); bearSay(tr('More?', 'كمان؟'), () => { if (state === 'model') setState('act'); });
+  actT(() => { if (!act.busy) shelfRound(); }, 12000);
+}
+
+// ---------------- 2) QUESTIONS: tap answers + YES / NO, then he says the answer ----------------
+const YN = [
+  {q:'Is this a cat?', qa:'هل هذه قطة؟', pic:'🐱', yes:true, say:'Yes, it is a cat', saya:'نعم، هذه قطة'},
+  {q:'Is this a cat?', qa:'هل هذه قطة؟', pic:'🐶', yes:false, say:'No, it is a dog', saya:'لا، هذا كلب'},
+  {q:'Is the apple red?', qa:'هل التفاحة حمراء؟', pic:'🍎', yes:true, say:'Yes, it is red', saya:'نعم، حمراء'},
+  {q:'Is this a banana?', qa:'هل هذه موزة؟', pic:'🚗', yes:false, say:'No, it is a car', saya:'لا، هذه سيارة'},
+  {q:'Is the sun yellow?', qa:'هل الشمس صفراء؟', pic:'☀️', yes:true, say:'Yes, it is yellow', saya:'نعم، صفراء'},
+  {q:'Can a fish fly?', qa:'هل تطير السمكة؟', pic:'🐟', yes:false, say:'No, fish swim', saya:'لا، السمكة تسبح'},
+  {q:'Does the cow say moo?', qa:'هل تقول البقرة موو؟', pic:'🐮', yes:true, say:'Yes, moo', saya:'نعم، موو'},
+  {q:'Is this a ball?', qa:'هل هذه كرة؟', pic:'🍌', yes:false, say:'No, it is a banana', saya:'لا، هذه موزة'},
+  {q:'Can a bird fly?', qa:'هل يطير العصفور؟', pic:'🐦', yes:true, say:'Yes, birds fly', saya:'نعم، العصفور يطير'},
+  {q:'Is this the moon?', qa:'هل هذا القمر؟', pic:'🌙', yes:true, say:'Yes, it is the moon', saya:'نعم، هذا القمر'}
+].map(o => Object.assign(o, {yn:true, pics:true, a: o.yes ? ['yes','yeah','yep','yes it is'] : ['no','nope','no it is not'], aa: o.yes ? ['نعم','اه','ايوه','آه'] : ['لا','لأ'],
+  c: o.yes ? [['👍','yes','نعم'],['👎','no','لا']] : [['👎','no','لا'],['👍','yes','نعم']]}));
+(() => { const base = QAS.splice(0), open = base.filter(q => q.open), rest = base.filter(q => !q.open); let y = 0;
+  rest.forEach((q, i) => { QAS.push(q); if (i % 2 === 1 && y < YN.length) QAS.push(YN[y++]); });
+  while (y < YN.length) QAS.push(YN[y++]); open.forEach(q => QAS.push(q)); })();
+function qaPhrase(it){ if (!it || it.open) return ''; if (it.yn) return lang === 'ar' ? it.saya : it.say; return answerText(); }
+function qaRight(){
+  clearTimeout(qaTimer); clearTimeout(cardTimer); say.tapped = true; renderChoices(true, true);
+  const it = qaItem(), phrase = qaPhrase(it); window.__tm.lastResult = 'tapped-right';
+  $('sayPic').classList.remove('pop', 'yay'); void $('sayPic').offsetWidth; $('sayPic').classList.add('yay'); chime(); confetti(25);
+  const el = $('sayWord'); el.dataset.t = phrase; el.classList.remove('talkHint'); fillLetters(el, phrase, 0.04); el.classList.add('lit');
+  hint('👍 ' + W().praise[say.hits % W().praise.length]);
+  cardTimer = setTimeout(() => modelPhrase(phrase, () => { if (!say.on || say.level !== 3) return; toListen(); hint('🗣️ ' + tr('Your turn!', 'دورك!')); qaArm(); }, {qa: true}), 700);
+}
+
+document.querySelectorAll('.actBtn').forEach(b => b.onclick = () => startFrom(b.dataset.m));
+function actLabels(){ document.querySelectorAll('.actBtn').forEach(b => b.querySelector('.lbl').innerHTML = lang === 'ar' ? b.dataset.ar : b.dataset.en); $('lblSaid').textContent = tr('He said it!', 'قالها!'); $('lblKeep').textContent = tr('Keep for Star Show', 'احفظ لعرض النجوم'); $('ver').textContent = APP_VERSION; }
+$('pLang').addEventListener('click', actLabels); actLabels();
+
+function saysStart(){}
+function saysRound(){}
+function meStart(){}
+function meRound(){}
+function showStart(){}
+function camStop(){}
 // ---------- boot ----------
 window.__tm = {state:'off'};
 (async () => {
