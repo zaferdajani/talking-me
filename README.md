@@ -14,3 +14,12 @@ A "Talking Tom"-style game for young children: the face in your own photo repeat
 - Grown-ups menu: press and hold the ⚙️ button.
 
 One self-contained `index.html`. Needs https for the microphone. Grown-ups menu (hold ⚙️) has a Mic test for troubleshooting.
+
+## v6: speech-practice modes (all on the phone)
+
+- **I WANT (treat shelf):** he taps a toy or snack, the words "I want ball" light up as they are spoken, he says it, and the treat bounces, zooms or floats. Then "more ball?". Practises asking for things.
+- **QUESTIONS:** now with YES / NO cards and tap answers. After a right tap the answer is shown and spoken, then he says it in his own voice.
+- **BUNNY SAYS:** a bunny asks him to clap, wave, put his hands up, touch his nose or head, fly like a plane or jump. The front camera sees the move (MediaPipe Pose in the browser; video never leaves the phone). Then "I clap!". A grown-up ✓ button works without a camera.
+- **ME & YOU:** a toy goes to his photo or to the bear; he taps who has it, then reads and says "I have the ball" / "You have the ball" (or "My ball!" / "Your ball!"), always from his side.
+- **STAR SHOW:** his best tries, kept with "⭐ He said it!" / "⭐ Keep", played back as a short show with his face and the words lighting up (self-modelling). Grown-ups can listen to or delete each one. Saved tries are also used to model the phrase in his own voice next time.
+- No word checking is needed: any talking counts, and a grown-up button covers the rest. A gentle break reminder appears after 10 minutes.

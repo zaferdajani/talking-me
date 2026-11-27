@@ -197,6 +197,12 @@
   #actGrid.meyou .t{font-size:min(5.4vmin,30px);color:#e2559a}
   .held{position:absolute;right:2vmin;top:1vmin;font-size:min(9vh,16vmin);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
   .held.pop{animation:picPop .5s both}
+  #actGrid.list{grid-template-columns:1fr;gap:1.4vmin}
+  #actGrid.list .row{display:flex;gap:2vmin;align-items:stretch}
+  #actGrid.list .row .ai{flex:1;flex-direction:row;justify-content:flex-start;gap:3vmin;min-height:11vmin;padding:0 3vmin}
+  #actGrid.list .row .ai .e{font-size:min(8vmin,44px)}
+  #actGrid.list .row .ai .t{text-align:left}
+  #act.m-show #actGrid.one .ai{min-width:min(40vmin,220px);min-height:min(14vh,28vmin)}
 </style>
 </head>
 <body>
@@ -236,6 +242,7 @@
     <button class="big actBtn" style="background:#ffb84d" id="btn_shelf" data-m="shelf" data-en="I WANT" data-ar="أريد"><span class="ico">🧸🍪</span><span class="lbl">I WANT</span></button>
     <button class="big actBtn" style="background:#ff8fab" id="btn_says" data-m="says" data-en="BUNNY SAYS" data-ar="الأرنب يقول"><span class="ico">🐰👏</span><span class="lbl">BUNNY SAYS</span></button>
     <button class="big actBtn" style="background:#5bc0be" id="btn_meyou" data-m="meyou" data-en="ME &amp; YOU" data-ar="أنا وأنت"><span class="ico">🙋🐻</span><span class="lbl">ME &amp; YOU</span></button>
+    <button class="big actBtn" style="background:#f2b134" id="btn_show" data-m="show" data-en="STAR SHOW" data-ar="عرض النجوم"><span class="ico">⭐🎬</span><span class="lbl">STAR SHOW</span></button>
   </div>
   <div id="ver"></div>
   <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
@@ -520,7 +527,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v6.4';
+const APP_VERSION = '2026-11-27 v6.5';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -1952,11 +1959,72 @@ function meWin(said){
   actT(meRound, 2200);
 }
 
+// ---------------- 5) STAR SHOW: his best tries, played back as a little show (self-modeling) ----------------
+const SHOW = {list:[], i:0, del:''};
+function applause(){ if (!ac) return; const sr = ac.sampleRate, n = Math.round(sr*1.4), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0);
+  for (let k = 0; k < 26; k++){ const at = Math.round(Math.random()*(n - sr*0.05)), len = Math.round(sr*0.03); for (let i = 0; i < len; i++) d[at + i] += (Math.random()*2 - 1)*Math.exp(-i/(len*0.25))*0.5; }
+  for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i)/(sr*0.4));
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 900; s.buffer = b; s.connect(f); f.connect(bus); s.start(); }
+function fanfare(){ [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i > 3 ? 0.35 : 0.16, 'triangle', i*0.13, 0.22)); }
+async function showStart(){
+  actClearTimers(); karaStop(); act.busy = false; act.round = null; showSaid(false); setPhrase(''); setState('act'); const my = act.seq;
+  SHOW.list = await clipsList(); if (my !== act.seq || !act.on) return; window.__tm.showCount = SHOW.list.length;
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'two';
+  if (!SHOW.list.length){
+    actAsk('⭐ ' + tr('No stars yet!', 'لا توجد نجوم بعد!'));
+    actHint(tr('Grown-up: after a good try, tap ⭐ He said it! or ⭐ Keep', 'للأهل: بعد محاولة جميلة اضغط ⭐ قالها! أو ⭐ احفظ'));
+    aiButton('🧸🍪', tr('I want', 'أريد'), () => { appMode = 'shelf'; actEnd(); act.on = false; playHud(true); actBegin(); });
+    aiButton('🐻❓', tr('Questions', 'أسئلة'), () => { actEnd(); setApp('qa'); });
+    return;
+  }
+  aiButton('▶️', tr('Play the show', 'شغّل العرض'), () => showPlay());
+  aiButton('🗂️', tr('Grown-ups: stars', 'للأهل: النجوم'), () => showManage());
+  actAsk('⭐ ' + tr('My Star Show!', 'عرض نجومي!')); actHint(SHOW.list.length + ' ⭐');
+  actT(() => { if (!act.busy) showPlay(); }, 2500);
+}
+function showPlay(){
+  actClearTimers(); act.busy = true; const g = $('actGrid'); g.innerHTML = ''; g.className = 'one';
+  let tot = 0; SHOW.queue = SHOW.list.slice(0, 12).filter(m => (tot += (m.dur || 1.5) + 1.5) <= 60); SHOW.i = 0;
+  actAsk('⭐ ' + tr('My Star Show!', 'عرض نجومي!')); actHint(''); fanfare(); confetti(70); window.__tm.showPlayed = 0;
+  actT(showNext, 1400);
+}
+async function showNext(){
+  const my = act.seq; if (!act.on) return;
+  if (SHOW.i >= SHOW.queue.length) return showEnd();
+  const m = SHOW.queue[SHOW.i++]; let clip = null; try{ clip = await clipLoad(m); }catch(e){}
+  if (my !== act.seq || !act.on) return; if (!clip) return showNext();
+  setPhrase(m.phrase); act.emoji = m.emoji; const g = $('actGrid'); g.innerHTML = ''; g.className = 'one';
+  const b = aiButton(m.emoji || '⭐', '', () => {}, 'demo pick'); b.querySelector('.t').remove();
+  playClip(clip, () => { if (my !== act.seq) return; setState('act'); litPhrase(); applause(); confetti(30); window.__tm.showPlayed++; actT(showNext, 1300); });
+}
+function showEnd(){
+  act.busy = false; setPhrase(''); actAsk('👏 ' + tr('The end! Well done!', 'النهاية! أحسنت!')); fanfare(); confetti(80);
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'two';
+  aiButton('🔁', tr('Again!', 'مرة أخرى!'), () => showPlay());
+  aiButton('🗂️', tr('Grown-ups: stars', 'للأهل: النجوم'), () => showManage());
+  window.__tm.lastResult = 'show-end';
+}
+function showManage(){
+  actClearTimers(); karaStop(); act.busy = true; setPhrase(''); actAsk('🗂️ ' + tr('His saved tries (only on this phone)', 'محاولاته المحفوظة (على هذا الهاتف فقط)'));
+  actHint(tr('Tap to listen. 🗑 twice to delete.', 'اضغط للاستماع. 🗑 مرتين للحذف.'));
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'list';
+  SHOW.list.forEach(m => {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<button class="ai play"><span class="e">${m.emoji || '⭐'}</span><span class="t">${m.phrase}</span></button><button class="abtn del">🗑</button>`;
+    row.querySelector('.play').onclick = async ev => { ev.stopPropagation(); ensureAudio(); const c = await clipLoad(m); if (c){ setPhrase(m.phrase); playClip(c, () => setState('act')); } };
+    const del = row.querySelector('.del');
+    del.onclick = async ev => { ev.stopPropagation(); if (SHOW.del !== m.id){ SHOW.del = m.id; del.textContent = '❓🗑'; return; }
+      await clipDelete(m.id); SHOW.list = SHOW.list.filter(x => x.id !== m.id); row.remove(); SHOW.del = ''; toast('🗑'); };
+    g.appendChild(row);
+  });
+  const back = document.createElement('button'); back.className = 'abtn'; back.textContent = '⭐ ' + tr('Back to the show', 'العودة للعرض'); back.onclick = ev => { ev.stopPropagation(); showStart(); };
+  g.appendChild(back);
+}
+
 document.querySelectorAll('.actBtn').forEach(b => b.onclick = () => startFrom(b.dataset.m));
 function actLabels(){ document.querySelectorAll('.actBtn').forEach(b => b.querySelector('.lbl').innerHTML = lang === 'ar' ? b.dataset.ar : b.dataset.en); $('lblSaid').textContent = tr('He said it!', 'قالها!'); $('lblKeep').textContent = tr('Keep for Star Show', 'احفظ لعرض النجوم'); $('ver').textContent = APP_VERSION; }
 $('pLang').addEventListener('click', actLabels); actLabels();
 
-function showStart(){}
 // ---------- boot ----------
 window.__tm = {state:'off'};
 (async () => {
