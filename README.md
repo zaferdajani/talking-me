@@ -29,3 +29,9 @@ One self-contained `index.html`. Needs https for the microphone. Grown-ups menu 
 - When the phone is turned sideways, the game offers TV mode.
 - Sideways layout for AirPlay mirroring: his face big on the left, words and pictures big on the right.
 - Grown-ups menu: Bunny camera front (default) or back (wide).
+
+## v7.0: natural voice, auto-listen, answer checking
+- 🗣️ The bear and bunny now talk with pre-made child-like voice clips (`voice/`, about 3 MB, 441 lines in English and Arabic). The phone voice is only used if a clip is missing. You can switch this in the grown-ups menu ("Child voice").
+- 🎤 After a question, a big "I'm listening…" badge shows. It turns into "🔴 I hear you!" while he talks and stops by itself when he goes quiet. No taps needed.
+- ✅ The game checks his answer on the phone with a small Whisper speech model (transformers.js). It downloads once, with a progress bar, then stays cached. The audio never leaves the phone. Right answer: praise, then his own voice plays back. Not right: the bear gently says the answer and he can try again. "⭐ He said it!" lets a grown-up override.
+- English uses whisper-tiny.en (about 41 MB). Arabic uses whisper-base (about 78 MB).

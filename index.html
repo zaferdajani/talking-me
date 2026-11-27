@@ -278,6 +278,34 @@
   body.tv #actCam{width:calc(30vh*1.333)}
   body.tv #act.m-says #actGrid.one .ai{min-height:11vh}
   body.tv #act.m-says #actGrid.one .ai .e{font-size:7.5vh}
+  /* ---------- v7: listening badge, model download bar, grown-up override ---------- */
+  #lis{position:fixed;left:50%;transform:translateX(-50%);bottom:max(2.2vmin,env(safe-area-inset-bottom));z-index:22;display:flex;align-items:center;gap:2vmin;
+    background:#fff;border-radius:8vmin;padding:1.4vmin 4vmin 1.4vmin 2vmin;font-weight:900;font-size:min(4.6vmin,26px);color:#5b6ee1;box-shadow:0 1vmin 3vmin rgba(91,110,225,.28);pointer-events:none;white-space:nowrap}
+  #lis.hidden{display:none}
+  #lisIco{font-size:min(8vmin,44px);width:min(12vmin,64px);height:min(12vmin,64px);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e9edff;animation:lisPulse 1.4s ease-in-out infinite}
+  #lis.m-rec{color:#e0445a;box-shadow:0 1vmin 3vmin rgba(224,68,90,.35)}
+  #lis.m-rec #lisIco{background:#ffe1e6;animation:lisPulse .6s ease-in-out infinite}
+  #lis.m-think #lisIco{animation:lisSpin 1.2s linear infinite;background:#fff4d6}
+  .lbars{display:flex;gap:.8vmin;align-items:center;height:min(8vmin,44px)}
+  .lb{display:block;width:min(1.6vmin,9px);height:100%;border-radius:2vmin;background:currentColor;transform-origin:50% 50%;transition:transform .09s linear}
+  #lis.m-think .lbars{display:none}
+  @keyframes lisPulse{0%,100%{box-shadow:0 0 0 0 rgba(91,110,225,.45)}50%{box-shadow:0 0 0 2.4vmin rgba(91,110,225,0)}}
+  @keyframes lisSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  body.lisOn #keepBtn{bottom:calc(max(2.2vmin,env(safe-area-inset-bottom)) + min(16vmin,86px))}
+  #asrBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(1vmin,env(safe-area-inset-top)) + min(15vmin,80px));z-index:57;width:min(86vw,560px);background:#fff;border-radius:4vmin;padding:1.6vmin 3vmin;
+    font-weight:800;font-size:min(3.4vmin,17px);color:#6b6b8a;box-shadow:0 1vmin 3vmin rgba(0,0,0,.12)}
+  #asrBar.hidden,#said7.hidden{display:none}
+  #asrTrack{height:min(2.4vmin,12px);border-radius:2vmin;background:#eceaf6;margin-top:1vmin;overflow:hidden}
+  #asrFill{height:100%;width:2%;background:linear-gradient(90deg,#8fd694,#5bc0be);transition:width .3s}
+  #said7{position:fixed;right:max(3vmin,env(safe-area-inset-right));bottom:calc(max(2.2vmin,env(safe-area-inset-bottom)) + min(30vmin,160px));z-index:23;border:none;border-radius:5vmin;font:inherit;font-weight:900;
+    font-size:min(4.4vmin,24px);min-height:11vmin;padding:0 4vmin;background:#ffd166;color:#6a4b00;box-shadow:0 .8vmin 0 rgba(0,0,0,.12)}
+  body.tv #lis{left:auto;right:calc(26vw - 0px);transform:translateX(50%);font-size:5vh;bottom:1.5vh;padding:1vh 3vh 1vh 1.4vh}
+  body.tv #lisIco{width:10vh;height:10vh;font-size:6.5vh}
+  body.tv .lbars{height:7vh}
+  body.tv #said7{font-size:4.6vh;min-height:10vh;bottom:14vh;right:3vw}
+  body.tv.lisOn #keepBtn{bottom:14vh;right:auto;left:46vw}
+  body.tv #asrBar{font-size:3.6vh;width:60vw}
+  body.tv.lisOn #sayHint{visibility:hidden}
 </style>
 </head>
 <body>
@@ -306,6 +334,9 @@
 <button id="keepBtn" class="hidden">⭐ <span id="lblKeep">Keep for Star Show</span></button>
 <div id="tvSuggest" class="hidden"><span id="lblTvSug">Phone is sideways. Use TV mode?</span><button class="abtn" id="tvYes">📺 ✓</button><button class="abtn" id="tvNo">✖</button></div>
 <div id="tvTurn" class="hidden">📱↻ <span id="lblTvTurn">TV mode: turn the phone sideways</span></div>
+<div id="lis" class="hidden"><span id="lisIco">🎤</span><span class="lbars"><i class="lb"></i><i class="lb"></i><i class="lb"></i><i class="lb"></i><i class="lb"></i></span><span id="lisTxt">I'm listening…</span></div>
+<div id="asrBar" class="hidden"><div id="asrTxt"></div><div id="asrTrack"><div id="asrFill"></div></div></div>
+<button id="said7" class="hidden">⭐ <span id="lblSaid7">He said it!</span></button>
 <div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="micBar"><div id="micFill"></div></div><div id="earLabel">I'm listening...</div></div>
 <button class="small hidden" id="parentBtn">⚙️ <span id="lblHold">hold</span></button>
 
@@ -366,6 +397,7 @@
     <button class="big blue" id="pFirst">🐻🍎 <span id="lblPFirst">Bear says the word first</span>: <span id="vFirst"></span></button>
     <button class="big blue" id="pTv">📺 <span id="lblPTv">TV mode</span>: <span id="vTv"></span></button>
     <button class="big blue" id="pCam">📷 <span id="lblPCam">Bunny camera</span>: <span id="vCam"></span></button>
+    <button class="big blue" id="pVpack">🗣️ <span id="lblPVpack">Child voice</span>: <span id="vVpack"></span></button>
     <button class="big" style="background:#c9c9de" id="pMicTest">🎤 <span id="lblPMic">Mic test</span></button>
     <button class="big blue" id="pQaPics">❓🖼️ <span id="lblPQa">Question pictures</span>: <span id="vQa"></span></button>
   </div>
@@ -607,7 +639,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-28 v6.6';
+const APP_VERSION = '2026-11-28 v7.0';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -983,12 +1015,15 @@ function speakText(text, opts, cb){
   let done = false; const fin = () => { if (done) return; done = true; clearTimeout(tt); if (my !== spSeq) return; if (opts.buddy) buddyTalk = false; cb && cb(); };
   if (opts.buddy) buddyTalk = true;
   const tt = setTimeout(fin, 1500 + text.length*140);
-  if (!soundOn || !modelOn || !('speechSynthesis' in window)){ clearTimeout(tt); setTimeout(fin, opts.buddy ? 900 + text.length*45 : 300); return; }
-  try{
+  const hasClip = typeof vcFile === 'function' && !!vcFile(text);
+  if (!soundOn || !modelOn || (!('speechSynthesis' in window) && !hasClip)){ clearTimeout(tt); setTimeout(fin, opts.buddy ? 900 + text.length*45 : 300); return; }
+  const phoneVoice = () => { if (!('speechSynthesis' in window)){ fin(); return; } try{
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
     u.lang = lang === 'ar' ? 'ar-SA' : 'en-US'; const v = pickVoice(); if (v) u.voice = v;
     u.rate = opts.rate; u.pitch = opts.pitch; u.volume = 1; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
-  }catch(e){ fin(); }
+  }catch(e){ fin(); } };
+  if (hasClip && vcPlay(text, fin, phoneVoice, my)){ clearTimeout(tt); return; }
+  phoneVoice();
 }
 function sayModel(text, cb){
   setState('model'); $('sayWord').classList.add('talkHint');
@@ -2127,6 +2162,227 @@ $('tvNo').onclick = e => { e.stopPropagation(); tvAsked = true; tvApply(); };
 $('pCam').onclick = () => { camFacing = camFacing === 'user' ? 'environment' : 'user'; ls.set('tm_camfacing', camFacing); try{ camStop(); }catch(e){} tvLabels(); };
 $('pLang').addEventListener('click', tvLabels);
 addEventListener('orientationchange', () => setTimeout(resize, 250));
+
+// ================= v7: natural child voice clips, auto-listen badge, on-phone answer checking =================
+// ---- 1) VOICE PACK: pre-made clips (voice/manifest.json); the phone voice is only a fallback ----
+var VC = {man: null, raw: {}, buf: {}, src: null, on: ls.get('tm_vpack', '1') === '1'};
+const vKey = (L, t) => L + '|' + normTxt(t); window.__vKey = vKey;
+fetch('voice/manifest.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(m => { VC.man = m; window.__tm.voicePack = m ? Object.keys(m.clips || {}).length : 0; }).catch(() => {});
+function vcFile(text){ if (!VC.on || !VC.man || !VC.man.clips) return ''; return VC.man.clips[vKey(lang, text)] || ''; }
+async function vcBuffer(f){
+  if (VC.buf[f]) return VC.buf[f];
+  if (!VC.raw[f]) VC.raw[f] = fetch('voice/' + f).then(r => { if (!r.ok) throw new Error('clip ' + r.status); return r.arrayBuffer(); });
+  const ab = await VC.raw[f];
+  const b = await new Promise((res, rej) => { try{ const p = ac.decodeAudioData(ab.slice(0), res, rej); if (p && p.then) p.then(res, rej); }catch(e){ rej(e); } });
+  VC.buf[f] = b; return b;
+}
+function vcStop(){ if (VC.src){ const s = VC.src, e = VC.end; VC.src = null; VC.end = null; try{ s.onended = null; s.stop(); }catch(err){} if (e) e(); } }
+// returns true when a clip will play (fin is called at its end); otherwise the caller uses the phone voice
+function vcPlay(text, fin, fallback, my){
+  const f = vcFile(text); if (!f || !ac || !out) return false;
+  let gone = false; const giveUp = setTimeout(() => { gone = true; if (my === spSeq) fallback(); }, 2500);   // slow network: use the phone voice
+  vcBuffer(f).then(b => {
+    clearTimeout(giveUp); if (gone || my !== spSeq) return;        // too late, or something newer was asked to speak
+    vcStop(); try{ speechSynthesis.cancel(); }catch(e){}
+    const s = ac.createBufferSource(); s.buffer = b; s.connect(out); VC.src = s; window.__tm.lastClip = {text, f};
+    (window.__tm.vcLog = window.__tm.vcLog || []).push(text);
+    let ended = false; const end = () => { if (ended) return; ended = true; if (VC.src === s){ VC.src = null; VC.end = null; } fin(); };
+    VC.end = end; s.onended = end; setTimeout(end, b.duration*1000 + 1200); s.start();
+  }).catch(e => { clearTimeout(giveUp); window.__tm.vcErr = String(e); if (!gone && my === spSeq) fallback(); });
+  return true;
+}
+function vcPreload(){ if (!VC.man || !VC.man.clips || !ac) return; const pre = lang + '|'; let i = 0;
+  Object.keys(VC.man.clips).filter(k => k.startsWith(pre)).forEach(k => { const f = VC.man.clips[k]; setTimeout(() => { vcBuffer(f).catch(() => {}); }, 40*(i++)); }); }
+if ('speechSynthesis' in window){ try{ const c0 = speechSynthesis.cancel.bind(speechSynthesis); speechSynthesis.cancel = function(){ vcStop(); return c0(); }; }catch(e){} }
+window.__voiceLines = function(){
+  const keep = lang, out = [];
+  ['en', 'ar'].forEach(L => { lang = L; const en = L === 'en', add = t => { if (t && /\p{L}/u.test(t)) out.push({lang: L, text: t.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu, '').trim()}); };
+    CARDS.forEach(c => add(en ? c[0] : c[2])); SENTS.forEach(c => add(en ? c[0] : c[2]));
+    QAS.forEach(it => { add(en ? it.q : it.qa); if (it.open) return; it.c.forEach(c => add(en ? c[1] : c[2]));
+      if (it.yn) add(en ? it.say : it.saya); else add(en ? 'Is it ' + it.c[0][1] + '?' : 'هل هو ' + it.c[0][2] + '؟'); });
+    add(en ? 'Look!' : 'انظر!'); W().praise.forEach(add); add(W().tryAgain); add(W().goodTry);
+    add(tr('What do you want?', 'ماذا تريد؟')); add(tr('More?', 'كمان؟'));
+    TREATS.forEach(t => { add(wantPhrase(t, false)); add(wantPhrase(t, true)); add(tr((/s$/.test(t[0]) ? 'Here are the ' : 'Here is the ') + t[0] + '!', 'تفضل ' + t[2] + '!')); });
+    ACTIONS.forEach(a => { const c = tr(a.cmd, a.cmda); add(tr('Bunny says: ', 'الأرنب يقول: ') + c); add(c); add(tr(a.me, a.mea)); });
+    MY_ITEMS.forEach(it => ['have', 'whose'].forEach(tp => { const m = meLines(it, tp); add(m.q); add(m.me); add(m.you); }));
+  });
+  lang = keep; const seen = {}; return out.filter(o => { const k = vKey(o.lang, o.text); if (seen[k]) return false; seen[k] = 1; return true; });
+};
+
+// ---- 2) AUTO-LISTEN: a big, clear "I'm listening" badge; the v5 recorder starts by itself when he talks ----
+function lisTick(){
+  const el = $('lis'); if (!el) return;
+  const playing = !$('ear').classList.contains('hidden') && $('panel').classList.contains('hidden');
+  const want = playing && (say.on || (act.on && act.listening)) && ['listen', 'record', 'judge', 'process'].includes(state) && !$('msg').offsetParent;
+  el.classList.toggle('hidden', !want); document.body.classList.toggle('lisOn', want);
+  if (!want) return;
+  const m = state === 'record' ? 'rec' : (state === 'judge' || state === 'process') ? 'think' : 'listen';
+  if (el.dataset.m !== m){ el.dataset.m = m; el.className = 'm-' + m;
+    $('lisIco').textContent = m === 'rec' ? '🔴' : m === 'think' ? '🤔' : '🎤';
+    $('lisTxt').textContent = m === 'rec' ? tr('I hear you!', 'أنا أسمعك!') : m === 'think' ? tr('Checking…', 'لحظة…') : tr("I'm listening…", 'أنا أسمع…'); }
+  const lv = Math.min(1, Math.max(0, (Math.log10(Math.max(micLevel, 1e-5)) + 3.2)/2.2));
+  el.querySelectorAll('.lb').forEach((b, i) => { b.style.transform = 'scaleY(' + (0.25 + lv*(0.75 - Math.abs(i - 2)*0.12) + Math.random()*0.08*lv) + ')'; });
+}
+setInterval(lisTick, 90);
+// act modes: mark when the game is waiting for his voice
+const _actListen7 = actListen; actListen = function(ms){ act.listening = true; return _actListen7(ms); };
+const _actStop7 = actStop; actStop = function(){ act.listening = false; return _actStop7(); };
+
+// ---- 3) VALIDATE: on-phone Whisper (transformers.js) checks the answer; audio never leaves the phone ----
+var ASR = {on: ls.get('tm_check7', '1') === '1', worker: null, ready: false, loading: false, failed: '', jobs: {}, seq: 0, model: '', pct: 0};
+// English: small fast model; Arabic needs the bigger one to hear the words well
+const asrModelFor = L => ls.get('tm_asr_model', '') || (L === 'ar' ? 'onnx-community/whisper-base' : 'onnx-community/whisper-tiny.en');
+const ASR_LIB = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6';
+function asrSupported(){ return typeof WebAssembly === 'object' && typeof Worker === 'function'; }
+function asrLoad(){
+  if (ASR.worker && ASR.model !== asrModelFor(lang)){ try{ ASR.worker.terminate(); }catch(e){} ASR.worker = null; ASR.ready = false; ASR.loading = false; ASR.failed = ''; ASR.jobs = {}; window.__tm.asrReady = false; }
+  if (ASR.worker || !ASR.on || !asrSupported()) return;
+  ASR.model = asrModelFor(lang); ASR.pct = 0;
+  const code = `import { AutoProcessor, WhisperForConditionalGeneration, Tensor, env } from '${ASR_LIB}';
+env.allowLocalModels = false; env.useBrowserCache = true;
+let model = null, proc = null, tok = null;
+const ids = t => tok.encode(t, {add_special_tokens: false});
+const sil = {}, prior = {}; let silFeat = null, silHid = null, enOnly = false;
+async function encode(f){ const enc = await model.sessions['model'].run({input_features: f.ort_tensor}); return new Tensor(enc.last_hidden_state); }
+async function score(hidden, L2, c){
+  const T = n => tok.model.tokens_to_ids.get(n), pre = enOnly ? [T('<|startoftranscript|>'), T('<|notimestamps|>')] : [T('<|startoftranscript|>'), T('<|' + L2 + '|>'), T('<|transcribe|>'), T('<|notimestamps|>')], body = ids(' ' + c).concat([T('<|endoftext|>')]), seq = pre.concat(body);
+  const r = await model.forward({encoder_outputs: hidden, decoder_input_ids: new Tensor('int64', BigInt64Array.from(seq.map(BigInt)), [1, seq.length])});
+  const V = r.logits.dims[2], D = r.logits.data; let lp = 0;
+  for (let k = 0; k < body.length; k++){ const pos = pre.length - 1 + k, row = D.subarray(pos*V, (pos+1)*V); lp += row[body[k]] - lsm(row); }
+  return lp;
+}
+function lsm(row){ let m = -1e30; for (let i = 0; i < row.length; i++) if (row[i] > m) m = row[i]; let s = 0; for (let i = 0; i < row.length; i++) s += Math.exp(row[i] - m); return m + Math.log(s); }
+self.onmessage = async (e) => { const d = e.data;
+  try{
+    if (d.type === 'load'){
+      const files = {}, cb = p => { if (p.status === 'progress' && p.total){ files[p.file] = [p.loaded, p.total]; let a = 0, b = 0; for (const k in files){ a += files[k][0]; b += files[k][1]; } self.postMessage({type: 'progress', pct: Math.min(99, Math.round(100*a/Math.max(b, d.expect || 0)))}); } };
+      enOnly = /\.en$/.test(d.model); proc = await AutoProcessor.from_pretrained(d.model, {progress_callback: cb}); tok = proc.tokenizer;
+      model = await WhisperForConditionalGeneration.from_pretrained(d.model, {dtype: 'q8', device: 'wasm', progress_callback: cb});
+      for (const L2 of ['en', 'ar']) sil[L2] = sil[L2] || null;
+      silFeat = (await proc(new Float32Array(16000))).input_features; silHid = await encode(silFeat);
+      self.postMessage({type: 'ready'});
+    } else if (d.type === 'run'){
+      const t0 = performance.now(), inp = await proc(d.audio); let text = '', scores = null, raw = null;
+      if (d.cands && d.cands.length){
+        // forced choice: how well does each expected answer fit HIS sound, compared with how likely it is anyway (silence)
+        const L2 = d.lang === 'arabic' ? 'ar' : 'en', hid = await encode(inp.input_features);
+        scores = []; raw = [];
+        for (const c of d.cands){ const k = L2 + '|' + c; if (!(k in prior)) prior[k] = await score(silHid, L2, c);
+          const v = await score(hid, L2, c); raw.push(+v.toFixed(2)); scores.push(+(v - prior[k]).toFixed(2)); }
+        let bi = 0; scores.forEach((v, i) => { if (v > scores[bi]) bi = i; }); text = d.cands[bi];
+      } else {
+        const out = await model.generate(enOnly ? {...inp, max_new_tokens: 24, no_repeat_ngram_size: 3} : {...inp, language: d.lang, task: 'transcribe', max_new_tokens: 24, no_repeat_ngram_size: 3});
+        text = (tok.batch_decode(out, {skip_special_tokens: true})[0] || '').trim();
+      }
+      self.postMessage({type: 'result', id: d.id, text, scores, raw, ms: Math.round(performance.now() - t0)});
+    }
+  }catch(err){ self.postMessage({type: 'error', id: d.id, err: String(err && err.stack || err)}); }
+};`;
+  try{ ASR.worker = new Worker(URL.createObjectURL(new Blob([code], {type: 'text/javascript'})), {type: 'module'}); }
+  catch(e){ ASR.failed = String(e); return; }
+  ASR.loading = true; asrBar();
+  ASR.worker.onmessage = e => { const d = e.data;
+    if (d.type === 'progress'){ ASR.pct = d.pct; ASR.mb = d.mb; asrBar(); }
+    else if (d.type === 'ready'){ ASR.ready = true; ASR.loading = false; ls.set('tm_asr_ok_' + ASR.model, '1'); asrBar(); window.__tm.asrReady = true; }
+    else if (d.type === 'result'){ const j = ASR.jobs[d.id]; delete ASR.jobs[d.id]; window.__tm.asrMs = d.ms; if (j) j({text: d.text, scores: d.scores, raw: d.raw}); }
+    else if (d.type === 'error'){ if (d.id && ASR.jobs[d.id]){ const j = ASR.jobs[d.id]; delete ASR.jobs[d.id]; j(null); } else { ASR.failed = d.err; ASR.loading = false; asrBar(); } window.__tm.asrErr = d.err; } };
+  ASR.worker.onerror = e => { ASR.failed = String(e.message || 'worker'); ASR.loading = false; asrBar(); window.__tm.asrErr = ASR.failed; };
+  ASR.worker.postMessage({type: 'load', model: ASR.model, expect: /base/.test(ASR.model) ? 78e6 : 41e6});
+}
+function asrBar(){
+  const el = $('asrBar'); if (!el) return; const first = ls.get('tm_asr_ok_' + ASR.model, '0') !== '1';
+  const on = ASR.loading && first; el.classList.toggle('hidden', !on);
+  if (on){ $('asrFill').style.width = (ASR.pct || 2) + '%'; $('asrTxt').textContent = tr('Getting the word-checker ready (first time only, needs Wi-Fi)', 'تجهيز مدقق الكلمات (أول مرة فقط، يحتاج واي فاي)') + ' ' + (ASR.pct || 0) + '%' ; }
+}
+function padQ(y){ const P = 8000, z = new Float32Array(y.length + 2*P); z.set(y, P); return z; }
+async function to16k(blocks){
+  const sr = ac.sampleRate; let n = 0; blocks.forEach(b => n += b.length);
+  const x = new Float32Array(n); let o = 0; blocks.forEach(b => { x.set(b, o); o += b.length; });
+  let pk = 0; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(x[i])); const g = Math.min(60, 0.9/Math.max(pk, 1e-4)); for (let i = 0; i < n; i++) x[i] *= g;
+  const m = Math.round(n*16000/sr);
+  try{ const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext; const oc = new OAC(1, m, 16000);
+    const b = oc.createBuffer(1, n, sr); b.getChannelData(0).set(x); const s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start();
+    const r = await oc.startRendering(); return padQ(r.getChannelData(0)); }
+  catch(e){ const y = new Float32Array(m), k = sr/16000; for (let i = 0; i < m; i++){ const a = Math.floor(i*k), b2 = Math.min(n, Math.floor((i+1)*k)); let s = 0; for (let j = a; j < b2; j++) s += x[j]; y[i] = s/Math.max(1, b2 - a); } return padQ(y); }
+}
+async function asrRun(blocks, cands, ms){
+  if (!ASR.ready) return null;
+  const audio = await to16k(blocks), id = ++ASR.seq;
+  return new Promise(res => { const t = setTimeout(() => { delete ASR.jobs[id]; res(null); }, ms || 6500);
+    ASR.jobs[id] = r => { clearTimeout(t); res(r); };
+    ASR.worker.postMessage({type: 'run', id, audio, cands, lang: lang === 'ar' ? 'arabic' : 'english'}, [audio.buffer]); });
+}
+// what counts as right, and a few wrong ones to compare with (all in the game's language)
+function vCands(){
+  const ar = lang === 'ar', uniq = a => a.filter((x, i) => x && a.indexOf(x) === i);
+  if (say.level === 3){ const it = qaItem(); if (it.open) return null;
+    const good = uniq([ar ? it.c[0][2] : it.c[0][1]].concat((ar ? it.aa : it.a).filter(w => !/^\d+$/.test(w)))).slice(0, 4);
+    const bad = uniq(it.c.slice(1).map(c => ar ? c[2] : c[1])).filter(w => !good.includes(w));
+    return {good, bad, kind: 'qa'}; }
+  const L = say.level === 1 ? CARDS : SENTS, t = targetText(), i0 = ((say.idx[say.level-1] % L.length) + L.length) % L.length;
+  const bad = [5, 11, 17].map(k => L[(i0 + k) % L.length]).map(c => ar ? c[2] : c[0]).filter(w => w !== t).slice(0, say.level === 1 ? 3 : 2);
+  return {good: [t], bad, kind: say.level === 1 ? 'word' : 'sent'};
+}
+// generous on purpose: only "try again" when another answer clearly fits better (or nothing fits a single word)
+function vDecide(C, r){
+  if (!r || !r.scores) return 'unsure';
+  const g = Math.max(...r.scores.slice(0, C.good.length)), b = C.bad.length ? Math.max(...r.scores.slice(C.good.length)) : -99;
+  if (g >= b - 0.5 && (g >= 1.0 || g - b >= 0.5)) return 'correct';
+  if (b - g >= 1.5) return 'try-again';
+  if (C.kind !== 'sent' && g < 0 && b < 0.5) return 'try-again';     // nothing fits at all
+  return 'unsure';
+}
+let vLast = null;
+function vJudge(blocks){
+  const card = say.level + ':' + say.idx[say.level - 1]; vLast = {blocks, card};
+  const C = vCands(), lenient = () => { hideSaid7(); playBack(blocks, () => celebrate()); };
+  if (!C){ window.__tm.verdict = 'open'; return lenient(); }
+  setState('judge');
+  asrRun(blocks, C.good.concat(C.bad)).then(r => {
+    if (vLast && vLast.card !== card) return; if (state !== 'judge') return;
+    const v = vDecide(C, r); window.__tm.verdict = v; window.__tm.asr = r ? {best: r.text, cands: C.good.concat(C.bad), scores: r.scores} : null;
+    (window.__tm.asrLog = window.__tm.asrLog || []).push([v, r && r.text, r && r.scores]);
+    if (v === 'unsure') return lenient();
+    if (v === 'correct'){ hideSaid7();
+      const P = W().praise, w = P[(say.hits + 1) % P.length]; hint(w); confetti(20); chime();
+      setState('model'); speakText(w.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu, '').trim(), {rate: 0.9, pitch: 1.4, buddy: true}, () => playBack(blocks, () => celebrate()));
+    } else { heard = []; showSaid7(); sayMiss(); }
+  });
+}
+function vOn(){ return ASR.on && say.on && asrSupported(); }
+const _sayHeard7 = sayHeard;
+sayHeard = function(blocks){
+  clearTimeout(qaTimer);
+  if (vOn()){ if (!ASR.worker) asrLoad(); if (ASR.ready) return vJudge(blocks);
+    if (ASR.loading && !ASR.failed){ setState('judge'); const t0 = performance.now(), card = say.level + ':' + say.idx[say.level - 1];
+      const w = setInterval(() => { if (say.level + ':' + say.idx[say.level - 1] !== card || state !== 'judge'){ clearInterval(w); return; }
+        if (ASR.ready){ clearInterval(w); vJudge(blocks); } else if (performance.now() - t0 > 5000 || ASR.failed){ clearInterval(w); window.__tm.verdict = 'not-ready'; _sayHeard7(blocks); } }, 150); return; } }
+  return _sayHeard7(blocks);
+};
+// grown-up override in REPEAT / QUESTIONS: "He said it!" after a "try again"
+function showSaid7(){ $('lblSaid7').textContent = tr('He said it!', 'قالها!'); show('said7', true); clearTimeout(showSaid7.t); showSaid7.t = setTimeout(hideSaid7, 9000); }
+function hideSaid7(){ show('said7', false); }
+$('said7').onclick = e => { e.stopPropagation(); hideSaid7(); const v = vLast; if (!v || !say.on || v.card !== say.level + ':' + say.idx[say.level - 1]) return;
+  clearTimeout(cardTimer); clearTimeout(qaTimer); try{ speechSynthesis.cancel(); }catch(err){} buddyTalk = false; say.tries = 0; window.__tm.lastResult = 'grownup-yes';
+  playBack(v.blocks, () => celebrate()); };
+// the old phone word-checking (Web Speech) is replaced by this in REPEAT / QUESTIONS
+checkOn = false;
+function v7Labels(){
+  const l = $('lblPCheck'); if (l) l.textContent = tr('Check his answers (on this phone)', 'تحقق من إجاباته (على الهاتف)');
+  const v = $('vCheck'); if (v) v.textContent = (ASR.on ? W().on : W().off) + (ASR.on && ASR.ready ? ' ✓' : ASR.on && ASR.loading ? ' …' : '');
+  const lv = $('lblPVpack'); if (lv) lv.textContent = tr('Child voice', 'صوت الطفل'); const vv = $('vVpack'); if (vv) vv.textContent = VC.on ? W().on : tr('phone voice', 'صوت الهاتف');
+}
+const _applyLang7 = applyLang; applyLang = function(){ const r = _applyLang7.apply(this, arguments); try{ v7Labels(); }catch(e){} return r; };
+$('pCheck').onclick = () => { ASR.on = !ASR.on; ls.set('tm_check7', ASR.on ? '1' : '0'); if (ASR.on) asrLoad(); applyLang(); };
+$('pLang').addEventListener('click', () => { if (ASR.worker && ASR.model !== asrModelFor(lang)) asrLoad(); });
+$('pVpack').onclick = () => { VC.on = !VC.on; ls.set('tm_vpack', VC.on ? '1' : '0'); applyLang(); };
+const _goPlay7 = goPlay; goPlay = async function(){ const r = await _goPlay7.apply(this, arguments); try{ vcPreload(); if (ASR.on && say.on) asrLoad(); }catch(e){} return r; };
+const _applyMode7 = applyMode; applyMode = function(){ hideSaid7(); const r = _applyMode7.apply(this, arguments); try{ if (ASR.on && say.on && !$('ear').classList.contains('hidden')) asrLoad(); }catch(e){} return r; };
+window.__asr = ASR;
+window.__asrLoad = () => { ASR.on = true; asrLoad(); };
+window.__padQ = padQ;
+window.__asrDirect = (audio, L, cands) => new Promise(res => { const id = ++ASR.seq; ASR.jobs[id] = res; ASR.worker.postMessage({type: 'run', id, audio, cands, lang: L === 'ar' ? 'arabic' : 'english'}); });
+window.__qaIndex = a => a === 'YN-yes' ? QAS.findIndex(q => q.yn && q.yes) : QAS.findIndex(q => !q.yn && q.c.length && q.c[0][1] === a && q.pic);
 
 document.querySelectorAll('.actBtn').forEach(b => b.onclick = () => startFrom(b.dataset.m));
 function actLabels(){ document.querySelectorAll('.actBtn').forEach(b => b.querySelector('.lbl').innerHTML = lang === 'ar' ? b.dataset.ar : b.dataset.en); $('lblSaid').textContent = tr('He said it!', 'قالها!'); $('lblKeep').textContent = tr('Keep for Star Show', 'احفظ لعرض النجوم'); $('ver').textContent = APP_VERSION; }
