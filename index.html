@@ -148,7 +148,7 @@
   #actPhrase{font-weight:900;color:#5b6bd6;text-align:center;line-height:1.15;min-height:1.15em;font-size:min(10vmin,60px);max-width:100%}
   #actPhrase .w{display:inline-block;margin:0 .2em;transition:color .15s,transform .15s;text-shadow:0 .5vmin 0 #fff}
   #actPhrase .w.on{color:#ff9f1a;transform:translateY(-1.2vmin) scale(1.12);text-shadow:0 .5vmin 0 #ffe3a3}
-  #actPhrase .w.pro{color:#e2559a;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.12em}
+  #actPhrase .w.pro{color:#e2559a;background:#ffe0ee;border-radius:.25em;padding:0 .14em}
   #actPhrase.lit .w{color:#ffae1a;animation:litBounce .6s both}
   #actGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vmin;width:100%;box-sizing:border-box}
   #actGrid:empty{display:none}
@@ -183,6 +183,15 @@
   @keyframes kWiggle{0%,100%{transform:translate(-50%,-50%) scale(3)}20%{transform:translate(-50%,-50%) scale(3.3) rotate(-12deg)}40%{transform:translate(-50%,-50%) scale(3.3) rotate(12deg)}60%{transform:translate(-50%,-50%) scale(3.4) rotate(-10deg)}80%{transform:translate(-50%,-50%) scale(3.1) rotate(8deg)}}
   #actToast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:52;background:#fff;border-radius:5vmin;padding:2.5vmin 5vmin;font-size:min(5.4vmin,30px);font-weight:900;color:#e09a00;box-shadow:0 2vmin 5vmin rgba(0,0,0,.15);pointer-events:none}
   #keepBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:max(3vmin,env(safe-area-inset-bottom));z-index:21;border:none;border-radius:5vmin;font:inherit;font-weight:900;font-size:min(4.4vmin,24px);min-height:11vmin;padding:0 4vmin;background:#ffd166;color:#6a4b00;box-shadow:0 .8vmin 0 rgba(0,0,0,.12)}
+  #actCam{position:relative;width:min(64vw,340px,30vh*1.333);aspect-ratio:4/3;border-radius:5vmin;overflow:hidden;background:#3a3a55;box-shadow:0 1vmin 2vmin rgba(0,0,0,.12);flex:0 0 auto}
+  #actCam.hidden{display:none!important}
+  #actVid{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+  #actDots{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
+  #actCamMsg{position:absolute;left:2vmin;top:1vmin;font-size:min(6vmin,32px)}
+  #actCam.did{animation:camDid 1s both}
+  @keyframes camDid{0%{box-shadow:0 0 0 0 #8fd694}30%{box-shadow:0 0 0 2vmin #8fd694}100%{box-shadow:0 0 0 0 #8fd694}}
+  #actGrid.one{grid-template-columns:1fr;width:auto}
+  #actGrid.one .ai{min-width:min(30vmin,160px);min-height:min(11vh,22vmin)}
 </style>
 </head>
 <body>
@@ -220,6 +229,7 @@
     <button class="big green" id="btnRepeat"><span class="ico">🔁</span><span id="lblRepeat">REPEAT</span></button>
     <button class="big" style="background:#b48cf0" id="btnQA"><span class="ico">🐻❓</span><span id="lblQA">QUESTIONS</span></button>
     <button class="big actBtn" style="background:#ffb84d" id="btn_shelf" data-m="shelf" data-en="I WANT" data-ar="أريد"><span class="ico">🧸🍪</span><span class="lbl">I WANT</span></button>
+    <button class="big actBtn" style="background:#ff8fab" id="btn_says" data-m="says" data-en="BUNNY SAYS" data-ar="الأرنب يقول"><span class="ico">🐰👏</span><span class="lbl">BUNNY SAYS</span></button>
   </div>
   <div id="ver"></div>
   <div class="sub" id="startSub">The face says back what he says, in a funny voice. The photo and voice stay on this phone.</div>
@@ -504,7 +514,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-27 v6.2';
+const APP_VERSION = '2026-11-27 v6.3';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -1654,7 +1664,7 @@ function actBegin(){
   if (!act.sessionAt) act.sessionAt = Date.now();
   buddyKind = act.mode === 'says' ? 'bunny' : 'bear';
   $('act').className = 'm-' + act.mode; $('actGrid').innerHTML = ''; $('actGrid').className = ''; setPhrase(''); actHint(''); actAsk(''); showSaid(false);
-  show('act', true); updateModeBtn(); layoutHud(); updateEar(true); window.__tm.act = act.mode;
+  show('act', true); $('lblSaid').textContent = tr('He said it!', 'قالها!'); updateModeBtn(); layoutHud(); updateEar(true); window.__tm.act = act.mode;
   const f = {shelf: shelfStart, says: saysStart, meyou: meStart, show: showStart}[act.mode]; f && f();
 }
 function actStop(){ actClearTimers(); karaStop(); buddyTalk = false; try{ speechSynthesis.cancel(); }catch(e){} if (curSrc){ afterTalk = null; try{ curSrc.stop(); }catch(e){} } $('actFx').innerHTML = ''; }
@@ -1752,16 +1762,136 @@ function qaRight(){
   cardTimer = setTimeout(() => modelPhrase(phrase, () => { if (!say.on || say.level !== 3) return; toListen(); hint('🗣️ ' + tr('Your turn!', 'دورك!')); qaArm(); }, {qa: true}), 700);
 }
 
+// ---------------- 3) BUNNY SAYS: action words + following directions, the camera sees him move ----------------
+const ACTIONS = [
+  {id:'clap',  e:'👏', cmd:'Clap your hands!',      cmda:'صفّق بيديك!',          me:'I clap!',    mea:'أنا أصفّق!'},
+  {id:'wave',  e:'👋', cmd:'Wave bye bye!',         cmda:'لوّح باي باي!',         me:'I wave!',    mea:'أنا ألوّح!'},
+  {id:'up',    e:'🙌', cmd:'Hands up high!',        cmda:'ارفع يديك!',           me:'Hands up!',  mea:'يداي فوق!'},
+  {id:'nose',  e:'👃', cmd:'Touch your nose!',      cmda:'المس أنفك!',           me:'My nose!',   mea:'أنفي!'},
+  {id:'head',  e:'🙆', cmd:'Touch your head!',      cmda:'المس رأسك!',           me:'My head!',   mea:'رأسي!'},
+  {id:'plane', e:'✈️', cmd:'Arms out like a plane!', cmda:'افتح يديك مثل الطيارة!', me:'I fly!',     mea:'أنا أطير!'},
+  {id:'jump',  e:'🐰', cmd:'Jump like a bunny!',    cmda:'اقفز مثل الأرنب!',      me:'I jump!',    mea:'أنا أقفز!'}
+];
+const MP_POSE = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
+const cam = {stream:null, lm:null, raf:0, lastT:-1, lastRun:0, loading:null, err:''};
+const PS = {hist:[], base:null, apartAt:0, hold:0};
+const SY = {cur:null, last:'', armed:false, armedAt:0, camOk:false, tries:0};
+async function camStart(){
+  if (cam.stream && cam.stream.getVideoTracks().some(t => t.readyState === 'live')){ show('actCam', true); return true; }
+  try{ if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('no camera api');
+    cam.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 480}, height: {ideal: 360}}, audio: false}); }
+  catch(e){ cam.err = (e && e.name) || 'camera'; cam.stream = null; return false; }
+  const v = $('actVid'); v.srcObject = cam.stream; try{ await v.play(); }catch(e){}
+  show('actCam', true); layoutHud();
+  if (!cam.lm){
+    cam.loading = cam.loading || (async () => { const vision = await import(MP_BUNDLE); const fs = await vision.FilesetResolver.forVisionTasks(MP_WASM);
+      const o = d => ({baseOptions: {modelAssetPath: MP_POSE, delegate: d}, runningMode: 'VIDEO', numPoses: 1, minPoseDetectionConfidence: 0.5, minTrackingConfidence: 0.5});
+      try{ return await vision.PoseLandmarker.createFromOptions(fs, o('GPU')); }catch(e){ return await vision.PoseLandmarker.createFromOptions(fs, o('CPU')); } })();
+    try{ cam.lm = await cam.loading; }catch(e){ cam.err = 'model: ' + (e && e.message); cam.loading = null; return false; }
+  }
+  cancelAnimationFrame(cam.raf); cam.raf = requestAnimationFrame(camTick); window.__tm.cam = 'on'; return true;
+}
+function camStop(){ cancelAnimationFrame(cam.raf); cam.raf = 0; if (cam.stream) cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; const v = $('actVid'); if (v) v.srcObject = null; show('actCam', false); window.__tm.cam = 'off'; }
+function camTick(){
+  cam.raf = requestAnimationFrame(camTick); const v = $('actVid'), now = performance.now();
+  if (!cam.lm || v.readyState < 2 || window.__fakePose || now - cam.lastRun < 55) return;
+  if (v.currentTime === cam.lastT) return; cam.lastT = v.currentTime; cam.lastRun = now;
+  let r; try{ r = cam.lm.detectForVideo(v, now); }catch(e){ return; }
+  poseFrame((r && r.landmarks && r.landmarks[0]) || null);
+}
+function drawDots(lm){
+  const c = $('actDots'); if (!c || c.offsetParent === null) return; const w = c.clientWidth, h = c.clientHeight; if (c.width !== w){ c.width = w; c.height = h; }
+  const x = c.getContext('2d'); x.clearRect(0, 0, w, h); if (!lm) return;
+  x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 4; x.lineCap = 'round';
+  [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24]].forEach(([a, b]) => { x.beginPath(); x.moveTo(lm[a].x*w, lm[a].y*h); x.lineTo(lm[b].x*w, lm[b].y*h); x.stroke(); });
+  [[0,'#ffd166'],[15,'#ff8fab'],[16,'#7fc8f8']].forEach(([i, col]) => { x.beginPath(); x.arc(lm[i].x*w, lm[i].y*h, 8, 0, 7); x.fillStyle = col; x.fill(); });
+}
+function reversals(xs, m){ if (xs.length < 3) return 0; let n = 0, dir = 0, ext = xs[0];
+  for (const x of xs){
+    if (dir === 0){ if (x > ext + m){ dir = 1; ext = x; } else if (x < ext - m){ dir = -1; ext = x; } }
+    else if (dir === 1){ if (x > ext) ext = x; else if (x < ext - m){ n++; dir = -1; ext = x; } }
+    else { if (x < ext) ext = x; else if (x > ext + m){ n++; dir = 1; ext = x; } }
+  } return n; }
+// simple rules on the body points (x right, y down, 0..1). shW = shoulder width, the body's own ruler.
+function poseFeatures(lm, now){
+  const V = i => (lm[i].visibility === undefined ? 1 : lm[i].visibility) > 0.4, d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const nose = lm[0], w1 = lm[15], w2 = lm[16], shW = Math.max(0.04, Math.abs(lm[11].x - lm[12].x)), shY = (lm[11].y + lm[12].y)/2;
+  const hipOk = V(23) && V(24), hipY = hipOk ? (lm[23].y + lm[24].y)/2 : null, mid = hipOk ? hipY : shY, scale = hipOk ? Math.max(0.05, hipY - shY) : shW*1.5;
+  PS.hist.push({t: now, w1, w2, w1r: w1.y < lm[11].y - 0.1*shW, w2r: w2.y < lm[12].y - 0.1*shW, mid}); while (PS.hist.length && now - PS.hist[0].t > 1600) PS.hist.shift();
+  const f = {}, wv = V(15) && V(16);
+  if (wv){
+    f.up = w1.y < nose.y - 1.2*shW && w2.y < nose.y - 1.2*shW;
+    const head = {x: nose.x, y: nose.y - 0.55*shW};
+    f.head = d(w1, head) < 0.8*shW && d(w2, head) < 0.8*shW && w1.y > nose.y - 1.15*shW && w2.y > nose.y - 1.15*shW;
+    f.plane = Math.abs(w1.x - w2.x) > 2.8*shW && Math.abs(w1.y - shY) < 0.6*shW && Math.abs(w2.y - shY) < 0.6*shW;
+    const apart = d(w1, w2); if (apart > 1.0*shW) PS.apartAt = now;
+    f.clap = apart < 0.5*shW && w1.y > shY - 0.6*shW && now - PS.apartAt < 1500;
+  }
+  f.nose = (V(15) && d(w1, nose) < 0.4*shW) || (V(16) && d(w2, nose) < 0.4*shW);
+  const xs1 = PS.hist.filter(h => h.w1r).map(h => h.w1.x), xs2 = PS.hist.filter(h => h.w2r).map(h => h.w2.x);
+  f.wave = reversals(xs1, 0.25*shW) >= 2 || reversals(xs2, 0.25*shW) >= 2;
+  const old = PS.hist.find(h => now - h.t <= 450);
+  if (PS.base === null) PS.base = mid;
+  f.jump = !!old && (old.mid - mid) > 0.1*scale && (PS.base - mid) > 0.12*scale;
+  if (!f.jump && Math.abs(mid - PS.base) < 0.25*scale) PS.base += (mid - PS.base)*0.05;
+  return f;
+}
+function poseFrame(lm){
+  drawDots(lm); window.__tm.poseSeen = !!lm; $('actCamMsg').textContent = lm ? '🙂' : '🙈';
+  if (!lm) return; const f = poseFeatures(lm, performance.now()); window.__tm.pose = Object.keys(f).filter(k => f[k]).join(',');
+  if (!SY.armed || !SY.cur || performance.now() - SY.armedAt < 300) return;
+  const id = SY.cur.id; PS.hold = f[id] ? PS.hold + 1 : 0;
+  if (PS.hold >= (['clap','wave','jump'].includes(id) ? 1 : 4)) saysDid(true);
+}
+window.__dbg.pose = lm => { window.__fakePose = true; poseFrame(lm); };
+function saysStart(){
+  SY.armed = false; setPhrase(''); actAsk(''); actHint('📷 …'); setState('act'); const my = act.seq;
+  camStart().then(ok => { if (!act.on || act.mode !== 'says' || my !== act.seq) return; SY.camOk = ok; window.__tm.camOk = ok;
+    if (!ok){ show('actCam', false); toast('📷 ' + tr('No camera: tap ✓ when he does it', 'لا توجد كاميرا: اضغط ✓ عندما يفعلها')); }
+    saysRound(); });
+}
+function saysRound(){
+  actClearTimers(); karaStop(); SY.armed = false; SY.tries = 0; PS.hold = 0; act.busy = false;
+  if (breakCheck()) return;
+  if (!cam.stream && act.mode === 'says' && SY.camOk){ saysStart(); return; }
+  const pool = ACTIONS.filter(a => a.id !== SY.last); const a = pool[Math.random()*pool.length|0]; SY.cur = a; SY.last = a.id; window.__tm.action = a.id;
+  $('lblSaid').textContent = tr('He did it!', 'فعلها!');
+  const cmd = tr(a.cmd, a.cmda); setPhrase(cmd); act.emoji = a.e;
+  const g = $('actGrid'); g.innerHTML = ''; g.className = 'one'; const b = aiButton(a.e, '', () => {}, 'demo'); b.querySelector('.t').remove();
+  act.round = {onSaid: () => saysDid(false)}; showSaid(true); actHint('👂');
+  saysPrompt();
+}
+function saysPrompt(){
+  const a = SY.cur, cmd = tr(a.cmd, a.cmda), my = act.seq; setState('act');
+  const demo = document.querySelector('#actGrid .demo'); if (demo){ demo.classList.remove('pick'); void demo.offsetWidth; demo.classList.add('pick'); }
+  karaoke(0.9 + cmd.split(' ').length*0.42);
+  bearSay(tr('Bunny says: ', 'الأرنب يقول: ') + cmd, () => {
+    if (my !== act.seq) return; actAsk(cmd); SY.armed = true; SY.armedAt = performance.now(); PS.hold = 0; actHint('👀 ' + tr('Show me!', 'أرني!'));
+    actT(saysQuiet, 12000); });
+}
+function saysQuiet(){
+  SY.armed = false; SY.tries++;
+  if (SY.tries < 2){ actHint('🙂 ' + tr('Try again!', 'حاول مرة أخرى!')); saysPrompt(); }
+  else { actHint('🌈 ' + tr("Let's try another one!", 'لنجرب واحدة أخرى!')); actT(saysRound, 1600); }
+}
+function saysDid(byCam){
+  if (!SY.cur) return; const a = SY.cur; SY.armed = false; actClearTimers(); karaStop(); window.__tm.lastResult = byCam ? 'seen' : 'parent';
+  const camEl = $('actCam'); camEl.classList.remove('did'); void camEl.offsetWidth; camEl.classList.add('did');
+  const demo = document.querySelector('#actGrid .demo'); if (demo){ demo.classList.add('right'); }
+  chime(); confetti(50); popStar(); stars++; $('nStars').textContent = stars;
+  actHint(W().praise[(act.rounds++) % W().praise.length]); setState('celebrate');
+  const me = tr(a.me, a.mea);
+  act.round = {onTalk: () => actT(saysRound, 900), onQuiet: () => saysRound(), onSaid: () => { bigSparkle(); actT(saysRound, 900); }};
+  actT(() => { setPhrase(me, [0]); modelPhrase(me, () => { actHint('🗣️ ' + tr('Your turn!', 'دورك!')); $('lblSaid').textContent = tr('He said it!', 'قالها!'); actListen(6000); }); }, 900);
+}
+
 document.querySelectorAll('.actBtn').forEach(b => b.onclick = () => startFrom(b.dataset.m));
 function actLabels(){ document.querySelectorAll('.actBtn').forEach(b => b.querySelector('.lbl').innerHTML = lang === 'ar' ? b.dataset.ar : b.dataset.en); $('lblSaid').textContent = tr('He said it!', 'قالها!'); $('lblKeep').textContent = tr('Keep for Star Show', 'احفظ لعرض النجوم'); $('ver').textContent = APP_VERSION; }
 $('pLang').addEventListener('click', actLabels); actLabels();
 
-function saysStart(){}
-function saysRound(){}
 function meStart(){}
 function meRound(){}
 function showStart(){}
-function camStop(){}
 // ---------- boot ----------
 window.__tm = {state:'off'};
 (async () => {
