@@ -61,6 +61,46 @@
     padding:5vmin 6vmin;max-width:80vw;text-align:center;font-size:min(5.5vmin,34px);color:#5a5a7a;font-weight:700;box-shadow:0 2vmin 5vmin rgba(0,0,0,.12)}
   #msg .big{margin:3vmin auto 0;min-height:14vmin}
   #busy{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:45;background:#fff;border-radius:5vmin;padding:5vmin 7vmin;font-size:min(6vmin,36px);font-weight:800;color:#6b6b8a;box-shadow:0 2vmin 5vmin rgba(0,0,0,.12)}
+  #say{position:fixed;left:50%;transform:translateX(-50%);width:min(94vw,560px);z-index:11;display:flex;flex-direction:column;align-items:center;gap:1vh}
+  #sayTabs{display:flex;gap:2vmin}
+  .tab{border:none;border-radius:4vmin;font:inherit;font-weight:800;font-size:min(3.9vmin,24px);padding:.8vh 2.6vmin;white-space:nowrap;background:rgba(255,255,255,.75);color:#6b6b8a;box-shadow:0 .6vmin 0 rgba(0,0,0,.08)}
+  .tab.on{background:#ffb84d;color:#fff}
+  #sayCard{position:relative;width:100%;background:#fff;border-radius:6vmin;box-shadow:0 1.2vmin 0 rgba(0,0,0,.07),0 2vmin 5vmin rgba(0,0,0,.08);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2vh 13vmin 1.6vh;box-sizing:border-box;touch-action:none}
+  #sayPic{width:min(17vh,32vmin);height:min(17vh,32vmin);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(11.5vh,22vmin);line-height:1;
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  #sayPic.pop{animation:picPop .5s both}
+  @keyframes picPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+  #sayPic.yay{animation:picYay .8s both}
+  @keyframes picYay{0%,100%{transform:scale(1)}30%{transform:scale(1.22) rotate(-6deg)}60%{transform:scale(1.1) rotate(6deg)}}
+  #sayWord{font-weight:900;color:#5b6bd6;line-height:1.08;text-align:center;margin-top:.6vh;word-break:break-word}
+  #sayWord b{white-space:nowrap;font-weight:inherit}
+  #sayWord span{display:inline-block;transition:color .25s,transform .25s}
+  #sayWord.lit span{color:#ffae1a;animation:litBounce .6s both;text-shadow:0 .5vmin 0 #ffe3a3}
+  #sayWord.talkHint span{animation:hintPulse 1s ease-in-out both}
+  @keyframes litBounce{0%{transform:translateY(0)}40%{transform:translateY(-2.4vmin) scale(1.2)}100%{transform:translateY(0)}}
+  @keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);border:none;background:#eef6ff;border-radius:50%;width:11vmin;height:11vmin;max-width:64px;max-height:64px;
+    font:inherit;font-size:min(6vmin,34px);font-weight:900;color:#7fa8d8;display:flex;align-items:center;justify-content:center;box-shadow:0 .6vmin 0 rgba(0,0,0,.06)}
+  #prevBtn{left:1.5vmin}#nextBtn{right:1.5vmin}
+  #sayHint{font-size:min(5.4vmin,32px);font-weight:800;color:#7a7aa0;min-height:1.3em;text-align:center;background:rgba(255,255,255,.7);border-radius:4vmin;padding:0 3vmin}
+  #ear.compact #earBall{width:min(15vmin,96px);height:min(15vmin,96px);font-size:min(9vmin,58px)}
+  #ear.compact #earLabel{display:none}
+  #btnMode{font-size:min(8vmin,48px);min-width:18vmin;min-height:18vmin;border-radius:5vmin}
+  #buddy{position:absolute;left:1vmin;top:1vmin;width:min(17vmin,100px);height:min(17vmin,100px);pointer-events:none}
+  #qaChoices{display:flex;gap:2vmin;justify-content:center;margin-top:.8vh;flex-wrap:nowrap}
+  .choice{border:none;border-radius:4vmin;background:#f3f7ff;box-shadow:0 .8vmin 0 rgba(0,0,0,.07);padding:.5vh 1.5vmin;display:flex;flex-direction:column;align-items:center;font:inherit;min-width:19vmin;flex:0 1 auto}
+  .choice .ce{font-size:min(7vh,13vmin);line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+  .choice .ct{font-size:min(5vmin,28px);font-weight:900;color:#5b6bd6}
+  .choice.right{background:#fff3c4;box-shadow:0 0 0 1vmin #ffd166}
+  .choice.right .ct{color:#ff9f1a}
+  .choice.nope{animation:nope .45s}
+  @keyframes nope{0%,100%{transform:translateX(0)}25%{transform:translateX(-2vmin)}75%{transform:translateX(2vmin)}}
+  #say.qa #sayCard{padding-left:9vmin;padding-right:9vmin}
+  #say.qa #buddy{width:min(21vmin,120px);height:min(21vmin,120px)}
+  #say.qa #sayPic{width:min(13vh,26vmin);height:min(13vh,26vmin);font-size:min(8.5vh,17vmin)}
+  #say.qa #sayPic.none{display:none}
+  #ear.compact{left:auto;right:2vmin;transform:none}
   #resume{position:fixed;inset:0;z-index:60;background:rgba(207,238,251,.85);display:flex;align-items:center;justify-content:center}
 </style>
 </head>
@@ -69,7 +109,12 @@
 
 <!-- play HUD -->
 <div id="starCount" class="hidden">⭐ <span id="nStars">0</span></div>
-<div class="topbar hidden" id="topbar"><button class="small" id="btnSound" aria-label="sound">🔊</button></div>
+<div class="topbar hidden" id="topbar"><button class="small" id="btnMode" aria-label="mode">💬</button><button class="small" id="btnSound" aria-label="sound">🔊</button></div>
+<div id="say" class="hidden">
+  <div id="sayTabs"><button class="tab on" id="tab1">🍎 <span id="lblTab1">Words</span></button><button class="tab" id="tab2">💬 <span id="lblTab2">Sentences</span></button><button class="tab" id="tab3">❓ <span id="lblTab3">Questions</span></button></div>
+  <div id="sayCard"><canvas id="buddy"></canvas><button class="arrow" id="prevBtn" aria-label="back">‹</button><div id="sayPic"></div><div id="sayWord"></div><div id="qaChoices" class="hidden"></div><button class="arrow" id="nextBtn" aria-label="next">›</button></div>
+  <div id="sayHint"></div>
+</div>
 <div id="words" class="hidden"></div>
 <div id="ear" class="hidden"><div id="earBall"><div id="earRing"></div><span id="earIco">👂</span></div><div id="earLabel">I'm listening...</div></div>
 <button class="small hidden" id="parentBtn">⚙️ <span id="lblHold">hold</span></button>
@@ -116,6 +161,12 @@
     <button class="big blue" id="pWords">🔤 <span id="lblPWords">Words</span>: <span id="vWords"></span></button>
     <button class="big blue" id="pLang">🌐 <span id="vLang">EN</span></button>
   </div>
+  <div class="row">
+    <button class="big blue" id="pCheck">✅ <span id="lblPCheck">Check words</span>: <span id="vCheck"></span></button>
+    <button class="big blue" id="pModel">🗣️ <span id="lblPModel">Helper voice</span>: <span id="vModel"></span></button>
+    <button class="big blue" id="pQaPics">❓🖼️ <span id="lblPQa">Question pictures</span>: <span id="vQa"></span></button>
+  </div>
+  <div class="info" id="lblCheckNote"></div>
   <div class="info" id="pInfo"></div>
   <div class="info" id="lblWordsNote">“Words” shows what he said in big letters. It uses the phone's speech service, which may send the voice online (Google on Chrome, Apple on Safari). Off by default.</div>
   <div class="row"><button class="big green" id="pClose">✓ <span id="lblPClose">Back to play</span></button>
@@ -145,7 +196,11 @@ const WORDS = {
       micFail:'The microphone did not start. Please allow the microphone. (On a phone the page must open with https.)',
       noMic:'This browser has no microphone access here. Open the page with https in Safari or Chrome.',
       hold:'hold',parent:'Grown-ups',photo:'Change photo',mouth:'Fix mouth',voice:'Voice',words:'Words',close:'Back to play',on:'on',off:'off',
-      vo:{0:'normal',4:'high',6:'funny',8:'chipmunk'},repeats:'Repeats this time',badPhoto:'That photo did not open. Please try another one.'},
+      vo:{0:'normal',4:'high',6:'funny',8:'chipmunk'},repeats:'Repeats this time',badPhoto:'That photo did not open. Please try another one.',
+      sayIt:'Say it! 🗣️',tryAgain:'Try again! 🙂',goodTry:'Good try! ⭐',praise:['Yay! 🎉','Super! 🌟','Well done! 👏','Great! 🎉','Wow! ✨'],
+      tab1:'Words',tab2:'Sentences',tab3:'Questions',look:'Look! 👀',qaPics:'Question pictures',check:'Check words',model:'Helper voice',
+      checkNote:'“Check words” lets the phone listen to see if he said the word. The phone sends the voice to its speech service (Google on Chrome, Apple on Safari) to do this. Turn it off and any talking counts.',
+      firstNote:'Grown-up: in “Say it!” the phone checks the words with its speech service (Google or Apple). You can turn checking off: hold ⚙️.'},
   ar:{title:'وجهي يتكلم',start:'اضغط للبدء',sub:'الوجه يعيد ما يقوله بصوت مضحك. الصورة والصوت يبقيان على هذا الهاتف.',
       listen:'أنا أسمعك...',hear:'أسمعك!',talk:'',pickTitle:'للأهل: اختر صورة لوجهه',take:'التقط صورة',choose:'اختر صورة',
       pickSub:'الوجه للأمام، الفم مغلق، إضاءة جيدة. الصورة تبقى على هذا الهاتف ولا تُرفع أبداً.',
@@ -154,12 +209,18 @@ const WORDS = {
       micFail:'لم يعمل الميكروفون. اسمح بالميكروفون من فضلك. (على الهاتف يجب فتح الصفحة عبر https.)',
       noMic:'هذا المتصفح لا يسمح بالميكروفون هنا. افتح الصفحة عبر https في سفاري أو كروم.',
       hold:'اضغط مطولاً',parent:'للأهل',photo:'تغيير الصورة',mouth:'ضبط الفم',voice:'الصوت',words:'الكلمات',close:'العودة للعب',on:'تشغيل',off:'إيقاف',
-      vo:{0:'عادي',4:'عالٍ',6:'مضحك',8:'سنجاب'},repeats:'مرات التكرار',badPhoto:'لم تفتح الصورة. جرّب صورة أخرى.'}
+      vo:{0:'عادي',4:'عالٍ',6:'مضحك',8:'سنجاب'},repeats:'مرات التكرار',badPhoto:'لم تفتح الصورة. جرّب صورة أخرى.',
+      sayIt:'قلها! 🗣️',tryAgain:'حاول مرة أخرى! 🙂',goodTry:'محاولة جميلة! ⭐',praise:['يااي! 🎉','ممتاز! 🌟','أحسنت! 👏','رائع! 🎉','واو! ✨'],
+      tab1:'كلمات',tab2:'جمل',tab3:'أسئلة',look:'انظر! 👀',qaPics:'صور الأسئلة',check:'تحقق من الكلمات',model:'صوت المساعد',
+      checkNote:'«تحقق من الكلمات» يجعل الهاتف يستمع ليعرف إن قال الكلمة. يرسل الهاتف الصوت إلى خدمة الكلام (جوجل في كروم، أبل في سفاري). أوقفه وسيُحسب أي كلام.',
+      firstNote:'للأهل: في «قلها!» يتحقق الهاتف من الكلمات عبر خدمة الكلام (جوجل أو أبل). يمكنك إيقاف التحقق: اضغط مطولاً على ⚙️.'}
 };
 const ls = {get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}, set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
 let lang = ls.get('tm_lang','en');
 let soundOn = ls.get('tm_sound','1') === '1';
 let wordsOn = ls.get('tm_words','0') === '1';
+let checkOn = ls.get('tm_check','1') === '1';
+let modelOn = ls.get('tm_model','1') === '1';
 let semis = +ls.get('tm_semis','6'); if (![0,4,6,8].includes(semis)) semis = 6;
 const W = () => WORDS[lang] || WORDS.en;
 function applyLang(){
@@ -173,6 +234,11 @@ function applyLang(){
   $('vVoice').textContent = w.vo[semis]; $('vWords').textContent = wordsOn ? w.on : w.off;
   $('btnSound').textContent = soundOn ? '🔊' : '🔇'; $('btnSound').classList.toggle('off', !soundOn);
   $('pInfo').textContent = w.repeats + ': ' + stars;
+  $('lblPCheck').textContent = w.check; $('vCheck').textContent = checkOn ? w.on : w.off;
+  $('lblPModel').textContent = w.model; $('vModel').textContent = modelOn ? w.on : w.off; $('lblCheckNote').textContent = w.checkNote;
+  $('lblTab1').textContent = w.tab1; $('lblTab2').textContent = w.tab2; $('lblTab3').textContent = w.tab3;
+  $('lblPQa').textContent = w.qaPics; $('vQa').textContent = qaPics ? w.on : w.off;
+  if (typeof renderCard === 'function' && say.ready) renderCard(false);
   if (!$('adjTop').classList.contains('hidden') && !detecting) $('adjTop').textContent = w.adjust;
   updateEar(true);
 }
@@ -199,7 +265,8 @@ function geom(){
   const ew = dEye*marks.ewr, eh = ew*marks.ehr, cornerY = (m1[1]+m2[1])/2;
   // the lip line follows a smile/frown curve through the corners and the middle
   const lineY = x => { const u = Math.min(1, Math.abs((x - mx)/(mw/2))); return my + (cornerY - my)*u*u; };
-  return {e1,e2,m1,m2,dEye,mx,my,mw,yB,ew,eh,lineY};
+  const b1 = marks.b1 ? P(marks.b1) : [e1[0], e1[1] - dEye*0.36], b2 = marks.b2 ? P(marks.b2) : [e2[0], e2[1] - dEye*0.36];
+  return {e1,e2,m1,m2,dEye,mx,my,mw,yB,ew,eh,lineY,b1,b2};
 }
 function sampleLids(){
   try{
@@ -241,7 +308,8 @@ async function detectFace(){
     const ehPx = (Math.abs(lm[145].y-lm[159].y) + Math.abs(lm[374].y-lm[386].y))/2*imgH;
     const a = e1[0] < e2[0] ? [e1,e2] : [e2,e1];
     const m = lm[61].x < lm[291].x ? [pt(61),pt(291)] : [pt(291),pt(61)];
-    return {e1:a[0],e2:a[1],m1:m[0],m2:m[1],my:(lm[13].y+lm[14].y)/2,chin:lm[152].y,
+    const br = [pt(105), pt(334)].sort((p1,p2) => p1[0]-p2[0]);
+    return {e1:a[0],e2:a[1],m1:m[0],m2:m[1],my:(lm[13].y+lm[14].y)/2,chin:lm[152].y,b1:br[0],b2:br[1],
             ewr:Math.min(0.7,Math.max(0.3,ewPx/dEye*1.05)), ehr:Math.min(0.9,Math.max(0.35,(ehPx*1.6)/Math.max(1,ewPx))), auto:true};
   })();
   return Promise.race([run, new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), 20000))]);
@@ -355,10 +423,14 @@ function finishRecord(dur){
   setState('process');
   const keepTail = 0.2, dropBlocks = Math.max(0, Math.floor((silence - keepTail)/dur));
   const blocks = rec.slice(0, rec.length - dropBlocks); rec = [];
-  setTimeout(() => playBack(blocks), 0);
+  lastRecEnd = performance.now();
+  setTimeout(() => { if (say.on) judgeAttempt(blocks); else playBack(blocks); }, 0);
 }
+let lastRecEnd = 0;
 let curSrc = null, talkEndTimer = 0;
-function playBack(blocks){
+let afterTalk = null;
+function playBack(blocks, after){
+  afterTalk = after || null;
   const sr = ac.sampleRate; let n = 0; blocks.forEach(b => n += b.length);
   let x = new Float32Array(n), o = 0; blocks.forEach(b => { x.set(b, o); o += b.length; });
   let peak = 0; for (let i=0;i<n;i++){ const a = Math.abs(x[i]); if (a > peak) peak = a; }
@@ -369,61 +441,316 @@ function playBack(blocks){
   const buf = ac.createBuffer(1, y.length, sr); (buf.copyToChannel ? buf.copyToChannel(y, 0) : buf.getChannelData(0).set(y));
   const src = ac.createBufferSource(); src.buffer = buf; src.playbackRate.value = r; src.connect(bus);
   curSrc = src; setState('talk'); stars++; $('nStars').textContent = stars; applyLang(); popStar();
-  showWords(recogText && recogAt >= recStartAt - 500 ? recogText : '');
+  if (!say.on) showWords(recogText && recogAt >= recStartAt - 500 ? recogText : '');
   const done = () => { if (curSrc !== src) return; curSrc = null; clearTimeout(talkEndTimer); endTalk(); };
   src.onended = done; src.start();
   talkEndTimer = setTimeout(done, (y.length/sr/r)*1000 + 1500);
   window.__tm.lastPlay = {inSec: n/sr, outSec: y.length/sr/r, semis};
 }
-function endTalk(){ cooldownUntil = performance.now() + 450; pre = []; loud = 0; setTimeout(hideWords, 1800); if (state === 'talk' || state === 'giggle') setState('listen'); }
+function endTalk(){ cooldownUntil = performance.now() + 450; pre = []; loud = 0; setTimeout(hideWords, 1800); if (state === 'talk' || state === 'giggle') setState('listen');
+  if (afterTalk){ const f = afterTalk; afterTalk = null; f(); } }
 
-// ---------- optional speech-to-words ----------
-let recog = null, recogText = '', recogAt = 0, recogWant = false;
+// ---------- speech recognition (optional; used for "Words" in free talk and for checking in "Say it!") ----------
+const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, recogText = '', recogAt = 0, recogWant = false, srFailed = false, heard = [], heardAt = 0, ignoreRecogUntil = 0, recogOnlyT = 0;
+function needRecog(){ return !!(SRClass && stream && !srFailed && (say.on ? checkOn : wordsOn)); }
 function startRecog(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!wordsOn || !SR || recog) return;
+  if (!needRecog() || recog) return;
   recogWant = true;
   try{
-    recog = new SR(); recog.continuous = true; recog.interimResults = true; recog.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
+    recog = new SRClass(); recog.continuous = true; recog.interimResults = true; recog.maxAlternatives = 3; recog.lang = lang === 'ar' ? 'ar-JO' : 'en-US';
     recog.onresult = ev => {
-      if (state !== 'record' && state !== 'process' && state !== 'talk') return;
-      let t = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) t += ev.results[i][0].transcript;
-      t = t.trim(); if (!t) return; recogText = t; recogAt = performance.now();
-      if (state === 'talk') showWords(t);
+      const now = performance.now();
+      if (now < ignoreRecogUntil || state === 'model' || state === 'paused' || state === 'giggle' || state === 'talk' && say.on) return;
+      let t = ''; const alts = [];
+      for (let i = ev.resultIndex; i < ev.results.length; i++){ const r = ev.results[i]; t += r[0].transcript + ' '; for (let j = 0; j < r.length; j++) alts.push(r[j].transcript); }
+      t = t.trim(); if (!t) return; alts.unshift(t);
+      if (say.on){
+        heard = heard.concat(alts).slice(-24); heardAt = now; window.__tm.heard = heard.slice();
+        // if the phone gave the mic to recognition only (some Androids), judge from the words alone
+        if (state === 'listen'){ clearTimeout(recogOnlyT); recogOnlyT = setTimeout(() => { if (state === 'listen' && say.on && matchHeard().ok) sayCorrect(null); }, 1400); }
+      } else {
+        if (state !== 'record' && state !== 'process' && state !== 'talk') return;
+        recogText = t; recogAt = now; if (state === 'talk') showWords(t);
+      }
     };
-    recog.onerror = ev => { if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){ recogWant = false; } };
-    recog.onend = () => { recog = null; if (recogWant && wordsOn && stream) setTimeout(startRecog, 400); };
+    recog.onerror = ev => { if (['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(ev.error)){ srFailed = true; recogWant = false; } window.__tm.srError = ev.error; };
+    recog.onend = () => { recog = null; if (recogWant && needRecog()) setTimeout(startRecog, 350); };
     recog.start();
   }catch(e){ recog = null; }
 }
 function stopRecog(){ recogWant = false; if (recog){ try{ recog.abort(); }catch(e){} recog = null; } }
-let shownWords = '';
-function showWords(t){
-  if (!t || t === shownWords) return; shownWords = t; const el = $('words'); el.innerHTML = '';
-  let i = 0;
+function restartRecog(){ stopRecog(); if (needRecog()) setTimeout(startRecog, 200); }
+function fillLetters(el, t, step){
+  el.innerHTML = ''; let i = 0; const joined = /[\u0600-\u06FF]/.test(t);
   t.split(/\s+/).forEach((word, wi) => {
     if (wi) el.appendChild(document.createTextNode(' '));
     const w = document.createElement('b'); w.style.whiteSpace = 'nowrap'; w.style.fontWeight = 'inherit';
-    [...word].forEach(ch => { const s = document.createElement('span'); s.textContent = ch; s.style.animationDelay = (i++*0.05)+'s'; w.appendChild(s); });
+    (joined ? [word] : [...word]).forEach(ch => { const sp = document.createElement('span'); sp.textContent = ch; sp.style.animationDelay = (i++*step)+'s'; w.appendChild(sp); });
     el.appendChild(w);
   });
+}
+let shownWords = '';
+function showWords(t){
+  if (!t || t === shownWords) return; shownWords = t; const el = $('words'); el.innerHTML = '';
+  fillLetters(el, t, 0.05);
   layoutHud();
   el.classList.remove('hidden');
 }
 function hideWords(){ if (state === 'talk') return; shownWords = ''; $('words').classList.add('hidden'); }
 
+// ---------- "Say it!" practice cards ----------
+const CARDS = [
+  ['car','🚗','سيارة','#ffe3e3'],['cat','🐱','قطة','#fff1d6'],['dog','🐶','كلب','#ffeedd'],['ball','⚽','كرة','#e3f4ff'],['apple','🍎','تفاحة','#ffe3e8'],
+  ['coffee','☕','قهوة','#f3e7dc'],['fish','🐟','سمكة','#dff3ff'],['sun','☀️','شمس','#fff6c9'],['bus','🚌','باص','#fff1d0'],['cake','🎂','كعكة','#ffe6f2'],
+  ['duck','🦆','بطة','#e8f7e0'],['moon','🌙','قمر','#e9e6ff'],['tree','🌳','شجرة','#e3f6dc'],['milk','🥛','حليب','#eef6ff'],['shoe','👟','حذاء','#e6f0ff'],
+  ['bird','🐦','عصفور','#e0f2ff'],['banana','🍌','موزة','#fff7cc'],['train','🚂','قطار','#ffe9e0'],['star','⭐','نجمة','#fff6d0'],['hat','👒','قبعة','#f3ffe0'],
+  ['cow','🐮','بقرة','#f2f2f2'],['frog','🐸','ضفدع','#e2f7d9'],['egg','🥚','بيضة','#fff8e8'],['book','📖','كتاب','#ece6ff'],['bee','🐝','نحلة','#fff4c4'],
+  ['boat','⛵','قارب','#dff1ff'],['house','🏠','بيت','#ffe9dc'],['flower','🌸','وردة','#ffe6f0'],['bear','🐻','دب','#f5e6d8'],['juice','🧃','عصير','#fff0d6'],
+  ['pizza','🍕','بيتزا','#fff0dc'],['water','💧','ماء','#e0f3ff']
+];
+const SENTS = [
+  ['The cat is big','🐱','القطة كبيرة','#fff1d6'],['I see a car','🚗','أرى سيارة','#ffe3e3'],['Red ball','🔴⚽','كرة حمراء','#e3f4ff'],['I want milk','🥛','أريد حليب','#eef6ff'],
+  ['Hello sun','☀️','مرحبا شمس','#fff6c9'],['The dog runs','🐶','الكلب يركض','#ffeedd'],['I like cake','🎂','أحب الكعكة','#ffe6f2'],['Big bus','🚌','باص كبير','#fff1d0'],
+  ['The fish swims','🐟','السمكة تسبح','#dff3ff'],['Good night moon','🌙','تصبح على خير يا قمر','#e9e6ff'],['I eat a banana','🍌','آكل موزة','#fff7cc'],
+  ['The duck says quack','🦆','البطة تقول كواك','#e8f7e0'],['Daddy drinks coffee','☕','بابا يشرب قهوة','#f3e7dc'],['Choo choo train','🚂','تشو تشو قطار','#ffe9e0'],
+  ['A yellow star','⭐','نجمة صفراء','#fff6d0'],['My shoes','👟','حذائي','#e6f0ff'],['The bird sings','🐦','العصفور يغني','#e0f2ff'],['Green tree','🌳','شجرة خضراء','#e3f6dc'],
+  ['I love you','❤️','أحبك','#ffe3ea'],['Hello bee','🐝','مرحبا نحلة','#fff4c4']
+];
+// ---------- Q&A: a cartoon buddy asks, he answers ----------
+const QAS = [
+  {q:'What is this?', qa:'ما هذا؟', pic:'🐱', a:['cat','kitty','kitten'], aa:['قطة','قط','بسة','بس','بسينة'], c:[['🐱','cat','قطة'],['🐶','dog','كلب'],['🐟','fish','سمكة']]},
+  {q:'What does the cat say?', qa:'ماذا تقول القطة؟', pic:'🐱', a:['meow','miaow','mew','meo','miao'], aa:['مياو','مواء','ميو','مياو مياو'], c:[['🐱','meow','مياو'],['🐶','woof','هاو'],['🐮','moo','موو']]},
+  {q:'What color is the sun?', qa:'ما لون الشمس؟', pic:'☀️', a:['yellow','orange'], aa:['اصفر','صفراء','صفرا','برتقالي'], c:[['🟡','yellow','أصفر'],['🔵','blue','أزرق'],['🟢','green','أخضر']]},
+  {q:'What do you drink?', qa:'ماذا تشرب؟', pic:'', a:['milk','water','juice','tea'], aa:['حليب','ماء','مي','مية','عصير','شاي'], c:[['🥛','milk','حليب'],['🚗','car','سيارة'],['👟','shoe','حذاء']]},
+  {q:'Where is the car?', qa:'أين السيارة؟', pic:'', pics:true, a:['here','there','car','this'], aa:['هنا','هناك','هون','هاي','سيارة'], c:[['🚗','car','سيارة'],['🐱','cat','قطة'],['🌳','tree','شجرة']]},
+  {q:'What is this?', qa:'ما هذا؟', pic:'🚗', a:['car','cars'], aa:['سيارة','سياره','سيارات'], c:[['🚗','car','سيارة'],['🚌','bus','باص'],['🍎','apple','تفاحة']]},
+  {q:'What does the dog say?', qa:'ماذا يقول الكلب؟', pic:'🐶', a:['woof','bark','ruff','wolf','wow','bow wow'], aa:['هاو','عو','هو هو','عوعو','هاو هاو'], c:[['🐶','woof','هاو'],['🐱','meow','مياو'],['🦆','quack','كواك']]},
+  {q:'What color is the apple?', qa:'ما لون التفاحة؟', pic:'🍎', a:['red'], aa:['احمر','حمراء','حمرا'], c:[['🔴','red','أحمر'],['🔵','blue','أزرق'],['🟡','yellow','أصفر']]},
+  {q:'What do you eat?', qa:'ماذا تأكل؟', pic:'', a:['apple','banana','cake','pizza','food','bread','rice','egg','chicken'], aa:['موز','موزة','تفاح','تفاحة','كعكة','بيتزا','أكل','خبز','رز','بيض','دجاج'], c:[['🍌','banana','موزة'],['🎩','hat','قبعة'],['🚌','bus','باص']]},
+  {q:'Where is the cat?', qa:'أين القطة؟', pic:'', pics:true, a:['here','there','cat','this'], aa:['هنا','هناك','هون','هاي','قطة'], c:[['🐱','cat','قطة'],['🐶','dog','كلب'],['🚂','train','قطار']]},
+  {q:'What does the cow say?', qa:'ماذا تقول البقرة؟', pic:'🐮', a:['moo','mu','moo moo'], aa:['مو','موو','ماء'], c:[['🐮','moo','موو'],['🐶','woof','هاو'],['🐱','meow','مياو']]},
+  {q:'What color is the tree?', qa:'ما لون الشجرة؟', pic:'🌳', a:['green'], aa:['اخضر','خضراء','خضرا'], c:[['🟢','green','أخضر'],['🔴','red','أحمر'],['🔵','blue','أزرق']]},
+  {q:'What do you wear on your feet?', qa:'ماذا تلبس في قدميك؟', pic:'🦶', a:['shoe','shoes','socks','sock'], aa:['حذاء','كندرة','بوط','جزمة','شوز','جرابات'], c:[['👟','shoes','حذاء'],['🎩','hat','قبعة'],['🍎','apple','تفاحة']]},
+  {q:'What is this?', qa:'ما هذا؟', pic:'🍎', a:['apple','apples'], aa:['تفاحة','تفاح','تفاحه'], c:[['🍎','apple','تفاحة'],['🍌','banana','موزة'],['⚽','ball','كرة']]},
+  {q:'What does the duck say?', qa:'ماذا تقول البطة؟', pic:'🦆', a:['quack','quack quack','kwak','wack'], aa:['كواك','واك','كواك كواك'], c:[['🦆','quack','كواك'],['🐮','moo','موو'],['🐶','woof','هاو']]},
+  {q:'What flies in the sky?', qa:'ماذا يطير في السماء؟', pic:'☁️', a:['bird','birds','plane','airplane','bee','butterfly'], aa:['عصفور','طائرة','طيارة','طير','عصافير','فراشة'], c:[['🐦','bird','عصفور'],['🐟','fish','سمكة'],['🐮','cow','بقرة']]},
+  {q:'What do we see at night?', qa:'ماذا نرى في الليل؟', pic:'🌃', a:['moon','stars','star'], aa:['قمر','نجوم','نجمة','القمر'], c:[['🌙','moon','قمر'],['☀️','sun','شمس'],['🚗','car','سيارة']]},
+  {q:'How many stars?', qa:'كم نجمة؟', pic:'⭐⭐', a:['two','2','to','too'], aa:['اثنين','اثنتين','ثنتين','اثنان','٢','2','تنين'], c:[['⭐⭐','two','اثنين'],['⭐','one','واحد'],['⭐⭐⭐','three','ثلاثة']]},
+  {q:'What is your name?', qa:'ما اسمك؟', pic:'😊', open:true, a:[], aa:[], c:[]}
+];
+let qaPics = ls.get('tm_qapics','1') === '1', qaTimer = 0, qaOrder = null;
+const qaItem = () => QAS[((say.idx[2] % QAS.length) + QAS.length) % QAS.length];
+const answerText = () => { const it = qaItem(); return it.open ? '' : (lang === 'ar' ? it.c[0][2] : it.c[0][1]); };
+function qaMatch(){
+  const it = qaItem(); if (it.open) return {ok: heard.length > 0, any: heard.length > 0};
+  const ans = (lang === 'ar' ? it.aa.concat(it.a) : it.a.concat(it.aa)).map(normTxt);
+  let ok = false;
+  heard.forEach(h => { const H = normTxt(h), hw = H.split(' ').map(stripAl), flat = H.replace(/ /g, '');
+    ans.forEach(a => { if (!a) return; if (flat.includes(a.replace(/ /g, ''))) ok = true;
+      else if (!a.includes(' ') && hw.some(x => x === stripAl(a) || (a.length > 2 && tokOk(x, a)))) ok = true; }); });
+  return {ok, any: heard.length > 0};
+}
+function renderChoices(show, highlight){
+  const box = $('qaChoices'), it = qaItem(); box.innerHTML = '';
+  if (!show || !it.c.length){ box.classList.add('hidden'); return; }
+  if (!qaOrder) qaOrder = it.c.map((_, i) => i).sort(() => Math.random() - 0.5);
+  qaOrder.forEach(i => { const c = it.c[i], b = document.createElement('button'); b.className = 'choice' + (highlight && i === 0 ? ' right' : '');
+    b.innerHTML = `<span class="ce">${c[0]}</span><span class="ct">${lang === 'ar' ? c[2] : c[1]}</span>`; b.dataset.i = i;
+    b.onclick = ev => { ev.stopPropagation(); ensureAudio(); qaTap(i, b); }; box.appendChild(b); });
+  box.classList.remove('hidden');
+}
+function qaArm(){ clearTimeout(qaTimer); qaTimer = setTimeout(function chk(){ if (!say.on || say.level !== 3) return;
+  if (state === 'listen') qaMiss(null); else if (state === 'record' || state === 'judge' || state === 'process') qaTimer = setTimeout(chk, 1500); }, 9000); }
+function qaTap(i, b){
+  if (!['listen','model','record','judge'].includes(state)) return;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if (i === 0){ renderChoices(true, true); sayCorrect(null); }
+  else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); qaMiss(null); }
+}
+function qaMiss(blocks){
+  clearTimeout(qaTimer); say.tries++; window.__tm.lastResult = 'miss';
+  const it = qaItem();
+  if (say.tries >= 2 || it.open){
+    renderChoices(true, true); hint(W().goodTry); confetti(15);
+    const a = answerText(); setState('model');
+    const go = () => { setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1200); };
+    if (a) speakText(a, {rate: 0.8, pitch: 1.5, buddy: true}, go); else go();
+    return;
+  }
+  softBoop();
+  const wasShown = qaPics || it.pics; renderChoices(true, false);
+  hint(wasShown ? W().tryAgain : W().look);
+  setState('model');
+  const line = wasShown ? (lang === 'ar' ? 'هل هو ' + answerText() + '؟' : 'Is it ' + answerText() + '?') : (lang === 'ar' ? 'انظر!' : 'Look!');
+  cardTimer = setTimeout(() => speakText(line, {rate: 0.85, pitch: 1.5, buddy: true}, () => { cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; toListen(); hint(wasShown ? W().tryAgain : W().look); qaArm(); }), 500);
+}
+// the buddy: a round cartoon bear drawn on a small canvas, mouth moves while it talks
+let buddyTalk = false, buddyMouth = 0;
+function drawBuddy(t){
+  const c = $('buddy'); if (!c || c.offsetParent === null) return;
+  const w = c.clientWidth, h = c.clientHeight, d = Math.min(2, DPR); if (c.width !== Math.round(w*d)){ c.width = Math.round(w*d); c.height = Math.round(h*d); }
+  const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+  const target = buddyTalk ? 0.25 + 0.75*Math.abs(Math.sin(t*12))*(0.6 + 0.4*Math.sin(t*3.3)) : 0;
+  buddyMouth += (target - buddyMouth)*0.35;
+  const r = Math.min(w, h)*0.36, cx = w/2, cy = h*0.54 + Math.sin(t*2.2)*h*0.015 - buddyMouth*h*0.01;
+  const C = (X, Y, R, col) => { x.beginPath(); x.arc(X, Y, R, 0, 7); x.fillStyle = col; x.fill(); };
+  C(cx - r*0.78, cy - r*0.78, r*0.34, '#c98d5c'); C(cx + r*0.78, cy - r*0.78, r*0.34, '#c98d5c');
+  C(cx - r*0.78, cy - r*0.78, r*0.18, '#f2b9a0'); C(cx + r*0.78, cy - r*0.78, r*0.18, '#f2b9a0');
+  C(cx, cy, r, '#d9a06b');
+  x.beginPath(); x.ellipse(cx, cy + r*0.32, r*0.55, r*0.42, 0, 0, 7); x.fillStyle = '#f6dcc0'; x.fill();
+  const bl = (t % 3.7) < 0.12;
+  [-1, 1].forEach(s => { if (bl){ x.beginPath(); x.moveTo(cx + s*r*0.42 - r*0.12, cy - r*0.12); x.lineTo(cx + s*r*0.42 + r*0.12, cy - r*0.12); x.strokeStyle = '#3b2a22'; x.lineWidth = r*0.06; x.lineCap = 'round'; x.stroke(); }
+    else { C(cx + s*r*0.42, cy - r*0.12, r*0.13, '#3b2a22'); C(cx + s*r*0.42 + r*0.04, cy - r*0.17, r*0.045, '#fff'); } });
+  C(cx - r*0.62, cy + r*0.18, r*0.13, 'rgba(255,140,150,.45)'); C(cx + r*0.62, cy + r*0.18, r*0.13, 'rgba(255,140,150,.45)');
+  x.beginPath(); x.ellipse(cx, cy + r*0.14, r*0.13, r*0.09, 0, 0, 7); x.fillStyle = '#4a3328'; x.fill();
+  const mo = buddyMouth;
+  if (mo > 0.05){ x.beginPath(); x.ellipse(cx, cy + r*0.42, r*0.2*(1 - mo*0.2), r*0.05 + r*0.2*mo, 0, 0, 7); x.fillStyle = '#7a2a35'; x.fill();
+    x.save(); x.clip(); C(cx, cy + r*0.42 + r*0.2*mo, r*0.15, '#ef8a9a'); x.restore(); }
+  else { x.beginPath(); x.arc(cx, cy + r*0.3, r*0.16, 0.15*Math.PI, 0.85*Math.PI); x.strokeStyle = '#4a3328'; x.lineWidth = r*0.05; x.lineCap = 'round'; x.stroke(); }
+}
+
+const say = {on: ls.get('tm_mode','say') !== 'free', level: [1,2,3].includes(+ls.get('tm_level','1')) ? +ls.get('tm_level','1') : 1, idx: [+ls.get('tm_i1','0')||0, +ls.get('tm_i2','0')||0, +ls.get('tm_i3','0')||0], tries: 0, ready: true, hits: 0};
+const curList = () => say.level === 1 ? CARDS : say.level === 2 ? SENTS : QAS;
+const curItem = () => { const L = curList(); return L[((say.idx[say.level-1] % L.length) + L.length) % L.length]; };
+const targetText = () => { const it = curItem(); if (say.level === 3) return lang === 'ar' ? it.qa : it.q; return lang === 'ar' ? it[2] : it[0]; };
+function renderCard(anim){
+  const it = curItem(), t = targetText(), el = $('sayWord'), qa = say.level === 3;
+  $('tab1').classList.toggle('on', say.level === 1); $('tab2').classList.toggle('on', say.level === 2); $('tab3').classList.toggle('on', qa);
+  $('say').classList.toggle('qa', qa);
+  if (!anim && el.dataset.t === t) return; el.dataset.t = t;
+  if (qa){ $('sayPic').textContent = it.pic; $('sayPic').classList.toggle('none', !it.pic); $('sayPic').style.background = 'radial-gradient(circle at 50% 45%, #fff 0 35%, #e8f1ff 70%)';
+    if (anim) qaOrder = null; renderChoices(qaPics || !!it.pics, false); }
+  else { $('qaChoices').classList.add('hidden'); $('sayPic').classList.remove('none'); $('sayPic').textContent = it[1]; $('sayPic').style.background = `radial-gradient(circle at 50% 45%, #fff 0 35%, ${it[3]} 70%)`; }
+  if (anim){ $('sayPic').classList.remove('pop','yay'); void $('sayPic').offsetWidth; $('sayPic').classList.add('pop'); }
+  el.classList.remove('lit','talkHint'); fillLetters(el, t, 0.04);
+  const n = Math.max(...t.split(' ').map(w => w.length)), total = t.length;
+  const fs = say.level === 1 ? Math.min(17, 80/Math.max(3,n)) : say.level === 2 ? Math.min(11, 70/Math.max(4,n), 150/Math.max(8,total)) : Math.min(8.5, 62/Math.max(4,n), 150/Math.max(10,total));
+  el.style.fontSize = `min(${fs}vmin, ${fs*6.4}px)`;
+  $('tab1').classList.toggle('on', say.level === 1); $('tab2').classList.toggle('on', say.level === 2);
+  window.__tm.target = t; window.__tm.level = say.level; window.__tm.answer = qa ? answerText() : t;
+}
+function hint(t){ $('sayHint').textContent = t; }
+let cardTimer = 0;
+function startCard(){
+  clearTimeout(cardTimer); clearTimeout(recogOnlyT); clearTimeout(qaTimer);
+  if (curSrc){ afterTalk = null; try{ curSrc.stop(); }catch(e){} }
+  say.tries = 0; heard = []; renderCard(true); hint(say.level === 3 ? '❓' : W().sayIt);
+  if (say.level === 3){ setState('model'); cardTimer = setTimeout(() => speakText(targetText(), {rate: 0.85, pitch: 1.5, buddy: true}, () => {
+      cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; if (state === 'model'){ toListen(); hint('❓ 🗣️'); qaArm(); } }), 550); return; }
+  if (modelOn){ setState('model'); cardTimer = setTimeout(() => sayModel(targetText(), toListen), 550); } else toListen();
+}
+function toListen(){
+  if (!say.on) return; heard = []; setState('listen'); cooldownUntil = Math.max(cooldownUntil, performance.now() + 300); hint(say.level === 3 ? '❓ 🗣️' : W().sayIt);
+}
+function nextCard(dir){ clearTimeout(qaTimer); say.idx[say.level-1] += (dir || 1); ls.set('tm_i'+say.level, say.idx[say.level-1]); startCard(); }
+function setLevel(l){ say.level = l; ls.set('tm_level', l); startCard(); }
+function pickVoice(){ try{ const vs = speechSynthesis.getVoices(), want = lang === 'ar' ? 'ar' : 'en';
+  return vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want) && /female|samantha|karen|moira|google/i.test(v.name)) || vs.find(v => v.lang && v.lang.toLowerCase().startsWith(want)); }catch(e){ return null; } }
+let spSeq = 0;
+function speakText(text, opts, cb){
+  const my = ++spSeq;
+  let done = false; const fin = () => { if (done) return; done = true; clearTimeout(tt); if (my !== spSeq) return; if (opts.buddy) buddyTalk = false; cb && cb(); };
+  if (opts.buddy) buddyTalk = true;
+  const tt = setTimeout(fin, 1500 + text.length*140);
+  if (!soundOn || !('speechSynthesis' in window)){ setTimeout(fin, 700); return; }
+  try{
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'ar' ? 'ar-SA' : 'en-US'; const v = pickVoice(); if (v) u.voice = v;
+    u.rate = opts.rate; u.pitch = opts.pitch; u.volume = 1; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
+  }catch(e){ fin(); }
+}
+function sayModel(text, cb){
+  if (!modelOn){ cb && cb(); return; }
+  setState('model'); $('sayWord').classList.add('talkHint');
+  speakText(text, {rate: 0.75, pitch: 1.3, buddy: true}, () => { $('sayWord').classList.remove('talkHint'); cooldownUntil = performance.now() + 500; ignoreRecogUntil = performance.now() + 700; if (state === 'model') cb && cb(); });
+}
+// --- generous fuzzy matching ---
+function normTxt(t){
+  return (t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064B-\u065F\u0670]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+function lev(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let prev = Array.from({length:n+1}, (_,j) => j);
+  for (let i=1;i<=m;i++){ const cur = [i]; for (let j=1;j<=n;j++) cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); prev = cur; } return prev[n]; }
+const stripAl = w => (w.length > 3 && w.startsWith('ال')) ? w.slice(2) : w;
+function tokOk(h, t){
+  h = stripAl(h); t = stripAl(t); if (h === t) return true;
+  const tol = t.length <= 3 ? 1 : t.length <= 6 ? 2 : 3;
+  if (lev(h, t) <= tol) return true;
+  if (h.length >= 3 && (h.startsWith(t) || t.startsWith(h))) return true;
+  return false;
+}
+function matchScore(heardStr, target){
+  const H = normTxt(heardStr), Tt = normTxt(target); if (!H) return 0;
+  if (H.replace(/ /g,'').includes(Tt.replace(/ /g,''))) return 1;
+  const hw = H.split(' '), tw = Tt.split(' '); let content = tw.filter(w => w.length > 2); if (!content.length) content = tw;
+  let hit = 0; content.forEach(w => { if (hw.some(h => tokOk(h, w))) hit++; });
+  return hit / content.length;
+}
+function matchHeard(){
+  if (say.level === 3) return qaMatch();
+  const t = targetText(), need = say.level === 1 ? 0.99 : 0.6; let best = 0;
+  heard.forEach(h => { best = Math.max(best, matchScore(h, t)); });
+  return {ok: best >= need, best, any: heard.length > 0};
+}
+window.__tm = window.__tm || {}; 
+function judgeAttempt(blocks){
+  setState('judge'); const start = performance.now();
+  const checking = checkOn && SRClass && !srFailed && !!recog;
+  const tick = () => {
+    if (!say.on) return;
+    const m = matchHeard();
+    if (m.ok) return sayCorrect(blocks);
+    if (!checking) return sayCorrect(blocks);                          // no checking: any talking counts
+    if (performance.now() - start < 1400) return setTimeout(tick, 100); // give recognition a moment
+    if (!m.any) return sayCorrect(blocks);                             // recognition heard nothing: be generous
+    sayMiss(blocks);
+  };
+  tick();
+}
+function confetti(n){ const cs = ['#ff7fa8','#7fc8f8','#8fd694','#ffd166','#c3a6ff','#ffb84d'];
+  for (let i=0;i<n;i++) parts.push({x:Math.random()*VW, y:-Math.random()*VH*0.2, vx:(Math.random()-.5)*VW*0.3, vy:Math.random()*VH*0.2, life:2.2, r:Math.min(VW,VH)*0.012*(1+Math.random()), c:cs[i%cs.length], rot:Math.random()*6, rect:true}); }
+function sayCorrect(blocks){
+  clearTimeout(recogOnlyT); clearTimeout(qaTimer); if (state === 'talk') return;
+  if (say.level === 3) renderChoices(true, true);
+  say.hits++; window.__tm.hits = say.hits; window.__tm.lastResult = 'correct';
+  const P = W().praise; hint(P[say.hits % P.length]);
+  $('sayWord').classList.remove('talkHint'); $('sayWord').classList.add('lit');
+  $('sayPic').classList.remove('pop'); void $('sayPic').offsetWidth; $('sayPic').classList.add('yay');
+  confetti(60); chime();
+  const go = () => { setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1100); };
+  if (blocks) playBack(blocks, go);
+  else funnySpeak(say.level === 3 ? (answerText() || targetText()) : targetText(), go);
+}
+function sayMiss(blocks){
+  if (say.level === 3) return qaMiss(blocks);
+  say.tries++; window.__tm.lastResult = 'miss';
+  if (say.tries >= 2){ hint(W().goodTry); $('sayWord').classList.add('lit'); confetti(20); playBack(blocks, () => { setState('celebrate'); cardTimer = setTimeout(() => nextCard(1), 1000); }); return; }
+  hint(W().tryAgain); softBoop();
+  cardTimer = setTimeout(() => { if (modelOn) sayModel(targetText(), () => { toListen(); hint(W().tryAgain); }); else { toListen(); hint(W().tryAgain); } }, 700);
+}
+function chime(){ if (!ac) return; [523,659,784,1047].forEach((f,i) => tone(f, 0.22, 'triangle', i*0.08, 0.25)); }
+function softBoop(){ if (!ac) return; tone(440, 0.18, 'sine', 0, 0.18, 560); tone(560, 0.2, 'sine', 0.16, 0.16, 660); }
+// recognition-only success (no recording available): the phone voice says it in a funny voice, mouth moves
+let fakeTalk = false;
+function funnySpeak(text, cb){
+  setState('talk'); fakeTalk = true; stars++; $('nStars').textContent = stars; popStar();
+  speakText(text, {rate: 1.05, pitch: 2}, () => { fakeTalk = false; endTalk(); cb && cb(); });
+}
+
 // ---------- UI state ----------
 function setState(s){ state = s; window.__tm.state = s; updateEar(); }
 let earMode = '';
 function updateEar(force){
-  const ear = $('ear'); const m = (state === 'record') ? 'hear' : (state === 'talk' || state === 'process' || state === 'giggle') ? 'talk' : 'listen';
+  const ear = $('ear'); const m = (state === 'record' || state === 'judge') ? 'hear' : (state === 'talk' || state === 'process' || state === 'giggle' || state === 'model') ? 'talk' : 'listen';
+  ear.classList.toggle('compact', !!(say && say.on));
   if (m === earMode && !force) return; earMode = m;
   ear.classList.toggle('hear', m === 'hear'); ear.classList.toggle('talk', m === 'talk');
-  $('earIco').textContent = m === 'talk' ? '😄' : '👂';
+  $('earIco').textContent = state === 'model' ? '🗣️' : m === 'talk' ? '😄' : '👂';
   $('earLabel').textContent = m === 'hear' ? W().hear : m === 'talk' ? '🔁' : W().listen;
 }
 function show(id, on){ $(id).classList.toggle('hidden', !on); }
-function playHud(on){ ['starCount','topbar','ear','parentBtn'].forEach(id => show(id, on)); if (!on) $('words').classList.add('hidden'); }
+function playHud(on){ ['starCount','topbar','ear','parentBtn'].forEach(id => show(id, on)); show('say', on && say.on); if (!on) $('words').classList.add('hidden'); }
 function adjustUi(on){ ['adjTop','adjBar','hE1','hE2','hM1','hM2'].forEach(id => show(id, on)); }
 function showMsg(t, cb){ $('msgText').textContent = t; show('msg', true); $('msgBtn').onclick = () => { show('msg', false); cb && cb(); }; }
 
@@ -443,8 +770,13 @@ async function autoFind(){
 }
 async function goPlay(){
   adjustUi(false); show('pick', false); show('start', false); show('panel', false);
-  ensureAudio(); playHud(true); setState('listen');
-  const ok = await startMic(); if (ok && wordsOn) startRecog();
+  ensureAudio(); playHud(true); setState('listen'); layoutHud();
+  const ok = await startMic(); if (!ok) return;
+  if (needRecog()) startRecog();
+  if (say.on){
+    if (checkOn && SRClass && ls.get('tm_note','0') !== '1'){ ls.set('tm_note','1'); setState('paused'); showMsg(W().firstNote, () => startCard()); }
+    else startCard();
+  }
 }
 
 // ---------- canvas ----------
@@ -482,13 +814,14 @@ function drawFace(open, blink){
     ctx.save(); ctx.beginPath(); ctx.moveTo(x0, L(x0) - 0.5);
     for (let x = x0; x <= x1; x += g.mw/40) ctx.lineTo(x, L(x) - 0.5 - d(x)*0.12);
     for (let x = x1; x >= x0; x -= g.mw/40) ctx.lineTo(x, L(x) + d(x) + 1);
-    ctx.lineTo(x0, L(x0)); ctx.closePath(); ctx.fillStyle = '#5b1f2c'; ctx.fill(); ctx.clip();
+    ctx.lineTo(x0, L(x0)); ctx.closePath(); const cg = ctx.createLinearGradient(0, g.my - D*0.2, 0, g.my + D); cg.addColorStop(0, '#2a0a0e'); cg.addColorStop(1, '#4d1720');
+    ctx.fillStyle = cg; ctx.fill(); ctx.clip();
     const tH = Math.min(D*0.32, g.mw*0.09), tx0 = g.mx - g.mw*0.4, tx1 = g.mx + g.mw*0.4;
     ctx.beginPath(); ctx.moveTo(tx0, L(tx0) - D*0.3);
     for (let x = tx0; x <= tx1; x += g.mw/40) ctx.lineTo(x, L(x) - D*0.3);
     for (let x = tx1; x >= tx0; x -= g.mw/40) ctx.lineTo(x, L(x) + tH);
-    ctx.closePath(); ctx.fillStyle = '#fffaf2'; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(g.mx, g.my + D*1.0, g.mw*0.26, D*0.45, 0, 0, 7); ctx.fillStyle = '#e8708a'; ctx.fill();
+    ctx.closePath(); ctx.fillStyle = 'rgba(220,212,200,.45)'; if (D > g.mw*0.12) ctx.fill();
+    ctx.beginPath(); ctx.ellipse(g.mx, g.my + D*1.0, g.mw*0.24, D*0.42, 0, 0, 7); ctx.fillStyle = 'rgba(160,70,78,.85)'; ctx.fill();
     ctx.restore();
     // move the jaw down in thin strips (chin bottom stays put so the neck stays joined)
     const sw = Math.max(1, (x1-x0)/90);
@@ -514,6 +847,168 @@ function drawFace(open, blink){
     });
   }
 }
+// ---------- WebGL face warp: smooth jaw drop, soft mouth cavity, lid blinks, brow and cheek motion ----------
+const FW = (() => {
+  let gl = null, cvs = null, prog = null, tex = null, texFor = null, U = {}, ok = false, tried = false;
+  const VS = 'attribute vec2 a; varying vec2 v; void main(){ v = a*0.5+0.5; gl_Position = vec4(a,0.0,1.0); }';
+  const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 v;
+uniform sampler2D T; uniform vec2 S; uniform vec4 C;
+uniform vec4 M;   // mouth x, lip-line y (middle), mouth width, corner y
+uniform vec4 J;   // opening px, wide(-1 round..1 wide), chin y, fixed y below chin
+uniform vec4 E1; uniform vec4 E2; // eye x, y, width, height
+uniform vec4 BR;  // blink 0..1, brow lift px, cheek lift px, eye distance
+uniform vec4 BW;  // brow1 x,y, brow2 x,y
+float win(float u, float k){ u = clamp(u, -1.0, 1.0); return pow(0.5 + 0.5*cos(3.14159265*u), k); }
+float lineY(float x){ float u = min(1.0, abs((x - M.x)/(M.z*0.5))); return M.y + (M.w - M.y)*u*u; }
+float eyeY(vec2 p, vec4 e, float c, inout float lash){
+  float u = (p.x - e.x)/(e.z*0.62);
+  if (abs(u) >= 1.0 || c <= 0.002) return p.y;
+  float s = sqrt(1.0 - u*u), hh = e.w*0.5;
+  float top0 = e.y - hh*s*1.08, bot0 = e.y + hh*s*0.92;
+  float lid = top0 + c*(bot0 - top0);
+  float tt = top0 - hh*1.5*s - 1.0;
+  lash += c*s*0.6*exp(-pow((p.y - lid)/max(hh*0.13, 0.8), 2.0));
+  if (p.y > tt && p.y < lid) return tt + (p.y - tt)*(top0 - tt)/max(lid - tt, 0.001);
+  return p.y;
+}
+void main(){
+  vec2 p = C.xy + vec2(v.x, 1.0 - v.y)*C.zw;
+  vec2 q = p; float lash = 0.0;
+  // blinks: upper lid skin slides down over the eye
+  float y1 = eyeY(p, E1, BR.x, lash);
+  float y2 = eyeY(vec2(p.x, y1), E2, BR.x, lash);
+  q.y = y2;
+  // brows lift a little
+  float d = BR.w;
+  float g1 = exp(-pow((p.x - BW.x)/(d*0.32), 2.0) - pow((p.y - BW.y)/(d*0.2), 2.0));
+  float g2 = exp(-pow((p.x - BW.z)/(d*0.32), 2.0) - pow((p.y - BW.w)/(d*0.2), 2.0));
+  q.y += BR.y*(g1 + g2);
+  // cheeks rise a touch when talking
+  float gc = exp(-pow((p.x - (M.x - M.z*0.95))/(M.z*0.6), 2.0) - pow((p.y - (M.y - M.z*0.55))/(M.z*0.5), 2.0))
+           + exp(-pow((p.x - (M.x + M.z*0.95))/(M.z*0.6), 2.0) - pow((p.y - (M.y - M.z*0.55))/(M.z*0.5), 2.0));
+  q.y += BR.z*gc;
+  // lip shape: wide (ee) or round (oo)
+  float gm = exp(-pow((p.x - M.x)/(M.z*0.9), 2.0) - pow((p.y - M.y)/(M.z*0.6), 2.0));
+  q.x = M.x + (q.x - M.x)*(1.0 - J.y*0.1*gm);
+  vec3 cav = vec3(0.0); float cavA = 0.0, rim = 0.0;
+  float D = J.x;
+  if (D > 0.25){
+    float x = q.x, y = q.y, L = lineY(x);
+    float wM = win((x - M.x)/(M.z*0.7), 1.25), wJ = win((x - M.x)/(M.z*1.4), 1.0);
+    float up = D*0.18*wM, gap = D*wM;
+    float Tp = L - up, Bt = L + gap;
+    // lower lip + jaw + chin move down together, fading out below the chin (neck stays joined)
+    float s = y - gap;
+    for (int i = 0; i < 5; i++){
+      float t = smoothstep(L, L + M.z*0.45, s);
+      float w = mix(wM, wJ, t);
+      s = y - D*w*(1.0 - smoothstep(J.z, J.w, s));
+    }
+    // upper lip lifts slightly
+    float su = y + up;
+    for (int i = 0; i < 4; i++){ su = y + up*smoothstep(L - M.z*0.5, L, su); }
+    float h = Bt - Tp, soft = clamp(h*0.28, 0.7, 3.5);
+    if (y >= Bt) { q.y = max(s, L + 0.5); rim = exp(-pow((y - Bt)/max(soft*1.6, 1.0), 2.0))*wM; }
+    else if (y <= Tp) { q.y = min(su, L - 0.5); rim = exp(-pow((Tp - y)/max(soft*1.6, 1.0), 2.0))*wM; }
+    else {
+      q.y = (y < (Tp + Bt)*0.5) ? L - 1.0 : L + 1.0;
+      cavA = smoothstep(Tp, Tp + soft, y)*(1.0 - smoothstep(Bt - soft, Bt, y));
+      float ty = clamp((y - Tp)/max(h, 0.001), 0.0, 1.0);
+      float cx = (x - M.x)/(M.z*0.5);
+      vec3 dark = mix(vec3(0.16, 0.04, 0.05), vec3(0.30, 0.08, 0.10), smoothstep(0.0, 1.0, ty));
+      dark *= mix(0.55, 1.0, wM);                                    // darker toward the corners
+      float tv = (ty - 0.95)/0.55; float tong = 1.0 - smoothstep(0.55, 1.0, sqrt(cx*cx*1.6 + tv*tv));
+      dark = mix(dark, vec3(0.62, 0.27, 0.30), tong*0.8*smoothstep(5.0, 14.0, h));
+      float th = clamp(h*0.2, 0.0, M.z*0.075);
+      float teeth = (1.0 - smoothstep(Tp + th*0.5, Tp + th, y))*(1.0 - smoothstep(0.45, 0.75, abs(cx)))*smoothstep(8.0, 18.0, h);
+      dark = mix(dark, vec3(0.86, 0.83, 0.78), teeth*0.55);
+      cav = dark;
+    }
+  }
+  vec4 col = texture2D(T, clamp(q/S, vec2(0.0), vec2(1.0)));
+  col.rgb *= 1.0 - rim*0.22;
+  col.rgb = mix(col.rgb, cav, cavA);
+  col.rgb *= 1.0 - min(lash, 0.75);
+  gl_FragColor = vec4(col.rgb, 1.0);
+}`;
+  function sh(type, src){ const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+  function init(){
+    if (tried) return ok; tried = true;
+    if (qs.has('nogl')) return ok = false;
+    try{
+      cvs = document.createElement('canvas'); cvs.width = cvs.height = 2;
+      gl = cvs.getContext('webgl', {premultipliedAlpha:false, preserveDrawingBuffer:true, antialias:false}) || cvs.getContext('experimental-webgl');
+      if (!gl) return ok = false;
+      prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      gl.useProgram(prog);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+      ['T','S','C','M','J','E1','E2','BR','BW'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+      cvs.addEventListener('webglcontextlost', e => { e.preventDefault(); ok = false; });
+      ok = true;
+    }catch(e){ console.warn('webgl face warp off:', e); ok = false; }
+    return ok;
+  }
+  function render(im, crop, w, h, P){
+    if (!ok) return null;
+    try{
+      if (texFor !== im){
+        if (!tex) tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        texFor = im;
+      }
+      w = Math.max(2, Math.min(1400, Math.round(w))); h = Math.max(2, Math.min(1800, Math.round(h)));
+      if (cvs.width !== w || cvs.height !== h){ cvs.width = w; cvs.height = h; }
+      gl.viewport(0, 0, w, h);
+      gl.uniform1i(U.T, 0); gl.uniform2f(U.S, im.naturalWidth || im.width, im.naturalHeight || im.height);
+      gl.uniform4f(U.C, crop.x, crop.y, crop.w, crop.h);
+      gl.uniform4f(U.M, P.mx, P.my, P.mw, P.cornerY); gl.uniform4f(U.J, P.D, P.wide, P.chinY, P.yB);
+      gl.uniform4f(U.E1, P.e1[0], P.e1[1], P.ew, P.eh); gl.uniform4f(U.E2, P.e2[0], P.e2[1], P.ew, P.eh);
+      gl.uniform4f(U.BR, P.blink, P.brow, P.cheek, P.dEye); gl.uniform4f(U.BW, P.b1[0], P.b1[1], P.b2[0], P.b2[1]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (gl.getError && gl.isContextLost && gl.isContextLost()) { ok = false; return null; }
+      return cvs;
+    }catch(e){ console.warn(e); ok = false; return null; }
+  }
+  return {init, render, get ok(){ return ok; }};
+})();
+// one call that draws the animated face for a crop (in image coordinates, caller sets the transform)
+let anim = {wide: 0, brow: 0, browKick: 0};
+function drawFaceAny(open, blinkC, crop, outW, outH){
+  const g = geom();
+  if (FW.init()){
+    const chinY = marks.chin != null ? marks.chin*imgH : g.my + g.mw*0.95;
+    const P = {mx:g.mx, my:g.my, mw:g.mw, cornerY:(g.m1[1]+g.m2[1])/2, D:g.mw*0.5*open, wide:anim.wide*open, chinY: chinY - g.mw*0.15, yB: Math.min(imgH + g.mw, chinY + Math.max(g.mw*0.9, g.mw*0.5*open*2.2)),
+      e1:g.e1, e2:g.e2, ew:g.ew, eh:g.eh, blink:blinkC, brow:anim.brow, cheek:g.mw*0.035*open, dEye:g.dEye, b1:g.b1, b2:g.b2};
+    const c = FW.render(img, crop, outW, outH, P);
+    if (c){ ctx.drawImage(c, crop.x, crop.y, crop.w, crop.h); window.__tm.renderer = 'webgl'; return; }
+  }
+  window.__tm.renderer = 'canvas2d';
+  drawFace(open, blinkC > 0.5 ? 1 : 0);
+}
+// simple "viseme" guess from the sound coming out (low = round O, bright = wide EE)
+let fBuf = null;
+function updateViseme(){
+  if (!an) return; if (!fBuf) fBuf = new Float32Array(an.frequencyBinCount);
+  an.getFloatFrequencyData(fBuf); const hz = ac.sampleRate/an.fftSize; let lo = 0, mid = 0, hi = 0;
+  for (let i = 1; i < fBuf.length; i++){ const f = i*hz, e = Math.pow(10, fBuf[i]/10); if (f < 250) continue; if (f < 1100) lo += e; else if (f < 3200) mid += e; else if (f < 8000) hi += e; }
+  const tot = lo + mid + hi; if (tot < 1e-9) return;
+  const target = Math.max(-1, Math.min(1, ((mid + hi*1.4) - lo*1.2)/tot*1.6));
+  anim.wide += (target - anim.wide)*0.25;
+}
+// blink shape: quick close, tiny hold, slower open
+function blinkCurve(t){ if (t < 0) return 0; if (t < 70) return t/70; if (t < 110) return 1; if (t < 230) return 1 - (t - 110)/120; return 0; }
+
 // play layout
 let card = {x:0,y:0,w:0,h:0,s:1,cx:0,cy:0,cw:0,ch:0};
 function computeCard(){
@@ -522,10 +1017,11 @@ function computeCard(){
   const ex = (g.e1[0]+g.e2[0])/2, ey = (g.e1[1]+g.e2[1])/2;
   let cx = (ex + g.mx)/2, cy = ey + (g.my - ey)*0.4;
   cx = Math.min(imgW - cw/2, Math.max(cw/2, cx)); cy = Math.min(imgH - ch/2, Math.max(ch/2, cy));
-  const top = VH*0.14, availH = VH*0.58, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
+  const top = say.on ? VH*0.105 : VH*0.14, availH = say.on ? VH*0.33 : VH*0.58, availW = VW*0.9, s = Math.min(availW/cw, availH/ch);
   card = {w:cw*s, h:ch*s, s, cx, cy, cw, ch}; card.x = (VW - card.w)/2; card.y = top + (availH - card.h)/2;
 }
-function layoutHud(){ computeCard(); const w = $('words'); w.style.top = 'auto'; w.style.bottom = Math.max(0, VH - (card.y + card.h*0.97)) + 'px'; }
+function layoutHud(){ computeCard(); const w = $('words'); w.style.top = 'auto'; w.style.bottom = Math.max(0, VH - (card.y + card.h*0.97)) + 'px';
+  $('say').style.top = (card.y + card.h + VH*0.022) + 'px'; }
 // adjust layout (whole photo)
 let adj = {x:0,y:0,s:1};
 function computeAdj(){ if (!img) return; const top = VH*0.17, bot = VH*0.17, s = Math.min(VW*0.96/imgW, (VH-top-bot)/imgH); adj = {s, x:(VW-imgW*s)/2, y:top + ((VH-top-bot) - imgH*s)/2}; }
@@ -553,16 +1049,21 @@ function frame(now){
   ctx.setTransform(DPR,0,0,DPR,0,0); drawBg(T, dt);
   // mouth follows the sound coming out
   let target = 0;
-  if (state === 'talk' || state === 'giggle'){ const l = outLevel(); target = Math.min(1, Math.max(0, (l - 0.015)*5.5)); }
+  if ((state === 'talk' && !fakeTalk) || state === 'giggle'){ const l = outLevel(); target = Math.min(1, Math.max(0, (l - 0.015)*5.5)); }
+  if (state === 'talk' && fakeTalk) target = 0.25 + 0.6*Math.abs(Math.sin(T*11))*Math.abs(Math.sin(T*3.7 + 1));
   mouth += (target - mouth) * (target > mouth ? 0.55 : 0.28);
-  if (now > nextBlink){ blinkUntil = now + 140; nextBlink = now + 2200 + Math.random()*3000; }
-  const blink = now < blinkUntil ? 1 : 0;
+  if (now > nextBlink){ blinkUntil = now; nextBlink = now + 2200 + Math.random()*3200; if (Math.random() < 0.15) nextBlink = now + 320; }
+  const blink = (window.__tm.holdBlink > now) ? 1 : blinkCurve(now - blinkUntil);
+  if (state === 'talk' || state === 'giggle') updateViseme(); else anim.wide *= 0.9;
+  if (Math.random() < dt*0.25) anim.browKick = 1; anim.browKick *= Math.pow(0.15, dt);
+  const gB = marks && img ? geom().dEye : 100;
+  anim.brow += ((mouth*0.05 + anim.browKick*0.04)*gB - anim.brow)*0.15;
   wiggle *= Math.pow(0.04, dt);
   if (img && marks && state === 'adjust'){
     computeAdj(); ctx.save(); ctx.translate(adj.x, adj.y); ctx.scale(adj.s, adj.s);
     ctx.fillStyle = '#fff'; ctx.fillRect(-6/adj.s, -6/adj.s, imgW + 12/adj.s, imgH + 12/adj.s);
     const prev = dragging || detecting ? 0 : Math.max(0, Math.sin(T*3.2))*0.75;
-    drawFace(prev, dragging ? 0 : blink);
+    drawFaceAny(prev, dragging ? 0 : blink, {x:0, y:0, w:imgW, h:imgH}, imgW*adj.s*DPR, imgH*adj.s*DPR);
     const g = geom(); ctx.strokeStyle = 'rgba(255,95,147,.9)'; ctx.lineWidth = 3/adj.s; ctx.setLineDash([8/adj.s,6/adj.s]);
     ctx.beginPath(); ctx.moveTo(g.m1[0], g.m1[1]); ctx.lineTo(g.m2[0], g.m2[1]); ctx.stroke(); ctx.setLineDash([]);
     ctx.restore();
@@ -577,7 +1078,7 @@ function frame(now){
     rrect(-card.w/2 - b, -card.h/2 - b, card.w + 2*b, card.h + 2*b, r + b); ctx.fill(); ctx.shadowColor = 'transparent';
     rrect(-card.w/2, -card.h/2, card.w, card.h, r); ctx.clip();
     ctx.scale(card.s, card.s); ctx.translate(-card.cx, -card.cy);
-    drawFace(mouth, blink);
+    drawFaceAny(mouth, blink, {x:card.cx - card.cw/2, y:card.cy - card.ch/2, w:card.cw, h:card.ch}, card.w*DPR*sc, card.h*DPR*sc);
     ctx.restore();
     if (state === 'talk' && mouth > 0.45 && Math.random() < 0.25){ const g = geom();
       const sx = card.x + card.w/2 + (g.mx - card.cx)*card.s, sy = card.y + card.h/2 + (g.my - card.cy)*card.s; sparkle(sx, sy, 1); }
@@ -586,9 +1087,13 @@ function frame(now){
     $('earRing').style.transform = `scale(${1 + lv*0.35})`; $('earBall').style.transform = `scale(${1 + lv*0.12})`;
   }
   for (let i = parts.length - 1; i >= 0; i--){ const p = parts[i]; p.life -= dt; if (p.life <= 0){ parts.splice(i,1); continue; }
-    p.x += p.vx*dt; p.y += p.vy*dt; p.vy += VH*0.6*dt; p.rot += dt*4; ctx.globalAlpha = Math.min(1, p.life*2); star(p.x, p.y, p.r, p.c, p.rot); }
+    p.x += p.vx*dt; p.y += p.vy*dt; p.vy += VH*(p.rect ? 0.25 : 0.6)*dt; p.rot += dt*(p.rect ? 7 : 4); ctx.globalAlpha = Math.min(1, p.life*2);
+    if (p.rect){ ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r*0.45, p.r*2*Math.abs(Math.cos(p.rot*1.3)) + 1, p.r*0.9); ctx.restore(); }
+    else star(p.x, p.y, p.r, p.c, p.rot); }
   ctx.globalAlpha = 1;
   window.__tm.mouth = mouth;
+  if (say.on && state !== 'off' && state !== 'adjust' && state !== 'pick') drawBuddy(T);
+  window.__tm.buddy = buddyMouth;
   requestAnimationFrame(frame);
 }
 
@@ -622,23 +1127,48 @@ $('btnPickBack').onclick = () => { if (img && marks) goPlay(); else goStart(); }
 $('btnAuto').onclick = () => autoFind();
 $('btnDone').onclick = () => { ls.set('tm_marks', JSON.stringify(marks)); sampleLids(); ensureAudio(); goPlay(); };
 $('btnSound').onclick = () => { ensureAudio(); setSound(!soundOn); };
+function setMode(on){
+  say.on = on; ls.set('tm_mode', on ? 'say' : 'free'); $('btnMode').textContent = on ? '💬' : '🍎';
+  show('say', on); hideWords(); layoutHud(); updateEar(true); clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false;
+  if (curSrc){ afterTalk = null; try{ curSrc.stop(); }catch(e){} }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  restartRecog();
+  if (on) startCard(); else setState('listen');
+}
+$('btnMode').onclick = () => { ensureAudio(); setMode(!say.on); };
+$('tab1').onclick = () => { ensureAudio(); setLevel(1); };
+$('tab2').onclick = () => { ensureAudio(); setLevel(2); };
+$('tab3').onclick = () => { ensureAudio(); setLevel(3); };
+$('pQaPics').onclick = () => { qaPics = !qaPics; ls.set('tm_qapics', qaPics?'1':'0'); applyLang(); };
+$('prevBtn').onclick = e => { e.stopPropagation(); ensureAudio(); nextCard(-1); };
+$('nextBtn').onclick = e => { e.stopPropagation(); ensureAudio(); nextCard(1); };
+let swipeX = null;
+$('sayCard').addEventListener('pointerdown', e => { if (e.target.closest('.arrow')) return; swipeX = e.clientX; });
+$('sayCard').addEventListener('pointerup', e => {
+  if (swipeX === null) return; const dx = e.clientX - swipeX; swipeX = null; ensureAudio();
+  if (Math.abs(dx) > 50) { nextCard(dx < 0 ? 1 : -1); return; }
+  if (state === 'listen'){ $('sayPic').classList.remove('pop','yay'); void $('sayPic').offsetWidth; $('sayPic').classList.add('yay'); if (modelOn) sayModel(targetText(), toListen); }
+});
 // parent corner: press and hold
 let holdT = 0;
 $('parentBtn').addEventListener('pointerdown', e => { e.preventDefault(); clearTimeout(holdT); holdT = setTimeout(openPanel, 800); });
 ['pointerup','pointercancel','pointerleave'].forEach(ev => $('parentBtn').addEventListener(ev, () => clearTimeout(holdT)));
-function openPanel(){ if (curSrc){ try{ curSrc.stop(); }catch(e){} } setState('paused'); stopRecog(); applyLang(); show('panel', true); }
-$('pClose').onclick = () => { show('panel', false); setState('listen'); cooldownUntil = performance.now() + 400; if (wordsOn) startRecog(); };
+function openPanel(){ clearTimeout(cardTimer); clearTimeout(qaTimer); buddyTalk = false; afterTalk = null; if (curSrc){ try{ curSrc.stop(); }catch(e){} } try{ speechSynthesis.cancel(); }catch(e){} setState('paused'); stopRecog(); applyLang(); show('panel', true); }
+$('pClose').onclick = () => { show('panel', false); setState('listen'); cooldownUntil = performance.now() + 400; restartRecog(); if (say.on) startCard(); };
+$('pCheck').onclick = () => { checkOn = !checkOn; ls.set('tm_check', checkOn?'1':'0'); applyLang(); };
+$('pModel').onclick = () => { modelOn = !modelOn; ls.set('tm_model', modelOn?'1':'0'); applyLang(); };
 $('pPhoto').onclick = () => { stopMic(); goPick(); };
 $('pMouth').onclick = () => { stopMic(); goAdjust(false); };
 $('pHome').onclick = () => goStart();
 $('pVoice').onclick = () => { const L = [6,8,4,0]; semis = L[(L.indexOf(semis)+1) % L.length]; ls.set('tm_semis', semis); applyLang(); };
 $('pWords').onclick = () => { wordsOn = !wordsOn; ls.set('tm_words', wordsOn?'1':'0'); applyLang(); };
 $('pLang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; ls.set('tm_lang', lang); applyLang(); };
+$('btnMode').textContent = say.on ? '💬' : '🍎';
 $('btnResume').onclick = () => { ensureAudio(); show('resume', false); };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden){ if (curSrc){ try{ curSrc.stop(); }catch(e){} } stopRecog(); }
-  else if (ac && ac.state !== 'running' && state !== 'off'){ ac.resume().catch(()=>{}); setTimeout(() => { if (ac.state !== 'running') show('resume', true); else if (wordsOn && stream) startRecog(); }, 300); }
-  else if (wordsOn && stream) startRecog();
+  else if (ac && ac.state !== 'running' && state !== 'off'){ ac.resume().catch(()=>{}); setTimeout(() => { if (ac.state !== 'running') show('resume', true); else startRecog(); }, 300); }
+  else startRecog();
 });
 
 // ---------- boot ----------

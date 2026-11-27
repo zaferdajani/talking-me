@@ -4,7 +4,10 @@ A "Talking Tom"-style game for young children: the face in your own photo repeat
 
 - A grown-up picks a photo (camera or gallery). The photo is saved only on this device (IndexedDB) and is never uploaded.
 - The microphone listens; when the child talks, the face says it back pitched up, with the mouth moving, blinking and stars.
+- “Say it!” cards: a picture and a word (then short sentences) to repeat; when he says it, his own face says it back.
+- Questions: a cartoon bear asks simple questions (with or without picture choices); he answers by voice or by tapping.
 - Tap the face to make it giggle. No game over, no ads, no reading needed. English/Arabic.
+- Face animation is a WebGL warp in the browser (jaw drop, soft mouth, eyelid blinks, brows, cheeks), with a simple fallback.
 - Optional face finding (MediaPipe, loaded from a CDN) runs in the browser; otherwise place the eye/mouth dots by hand.
 - Grown-ups menu: press and hold the ⚙️ button.
 
