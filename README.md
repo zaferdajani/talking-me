@@ -35,3 +35,11 @@ One self-contained `index.html`. Needs https for the microphone. Grown-ups menu 
 - 🎤 After a question, a big "I'm listening…" badge shows. It turns into "🔴 I hear you!" while he talks and stops by itself when he goes quiet. No taps needed.
 - ✅ The game checks his answer on the phone with a small Whisper speech model (transformers.js). It downloads once, with a progress bar, then stays cached. The audio never leaves the phone. Right answer: praise, then his own voice plays back. Not right: the bear gently says the answer and he can try again. "⭐ He said it!" lets a grown-up override.
 - English uses whisper-tiny.en (about 41 MB). Arabic uses whisper-base (about 78 MB).
+
+## v7.1: one answer at a time, and the mic stays on
+- After the bear asks, he can either *say* the answer or *tap* a picture. The first one counts. A right tap gets praise and the next question — the game no longer reads the choice and then waits for him to say it again.
+- Pictures cannot be tapped while the bear is still asking.
+- About 6 seconds of quiet: the bear gently asks again. It never sits there stuck.
+- If the word-checker is not ready, any clear voice is a "good try" and his recording plays back.
+- After every voice clip (Questions, Repeat, I Want, and the other games), the mic is woken up again. On iPhone, a clip could pause the sound engine or mute the mic, so the ear meter sat empty and nothing was recorded.
+- Mic test now shows whether the checker loaded, the last result, and whether the mic is still running after a clip.
