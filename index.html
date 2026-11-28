@@ -642,7 +642,7 @@ let stream = null, micSrc = null, proc = null, micLevel = 0, noise = 0.003, loud
 let state = 'off'; // off | pick | adjust | listen | record | process | talk | giggle | paused
 let cooldownUntil = 0, stars = 0; // repeats this session
 const MINTHR = 0.0055, SILENCE_END = 0.8, MAX_REC = 8;   // low floor for phone mics; the noise floor adapts
-const APP_VERSION = '2026-11-28 v7.1';
+const APP_VERSION = '2026-11-28 v7.2';
 // mic setups the grown-ups can switch in Mic test. A = the setup that was loud on his iPhone in v3.
 const AMODES = {
   A: {name:'Standard', c:{echoCancellation:true,  noiseSuppression:true,  autoGainControl:true},  session:'auto'},
@@ -2391,7 +2391,8 @@ window.__qaIndex = a => a === 'YN-yes' ? QAS.findIndex(q => q.yn && q.yes) : QAS
 // On iPhone, playing a clip can pause the sound engine or mute the mic. The meter then sits empty and nothing records.
 function keepMicAlive(why){
   try{ if (ac && ac.state !== 'running') ac.resume(); }catch(e){}
-  try{ if (isIOS && navigator.audioSession) navigator.audioSession.type = 'play-and-record'; }catch(e){}
+  // never force play-and-record: in v4 that made his iPhone mic ~12x quieter. Leave the type at 'auto' (or whatever the Mic test setup chose).
+  try{ if (navigator.audioSession && AMODES[amode] && navigator.audioSession.type !== AMODES[amode].session) navigator.audioSession.type = AMODES[amode].session; }catch(e){}
   if (stream) stream.getAudioTracks().forEach(t => { try{ t.enabled = true; }catch(e){} });
   const now = performance.now();
   const live = !!(stream && stream.getAudioTracks().some(t => t.readyState === 'live'));

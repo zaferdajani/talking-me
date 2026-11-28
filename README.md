@@ -43,3 +43,7 @@ One self-contained `index.html`. Needs https for the microphone. Grown-ups menu 
 - If the word-checker is not ready, any clear voice is a "good try" and his recording plays back.
 - After every voice clip (Questions, Repeat, I Want, and the other games), the mic is woken up again. On iPhone, a clip could pause the sound engine or mute the mic, so the ear meter sat empty and nothing was recorded.
 - Mic test now shows whether the checker loaded, the last result, and whether the mic is still running after a clip.
+
+## v7.2
+- Removed the iPhone "play-and-record" audio session (in v4 it made the mic about 12 times quieter). The session stays on "auto" unless a grown-up picks Call mode in Mic test.
+- The other mic fixes stay: the sound engine is resumed after each clip, and the recorder is reconnected if the ear meter goes still. Clips already play through the same sound engine, not a separate audio tag.
