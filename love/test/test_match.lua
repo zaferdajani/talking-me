@@ -1,0 +1,12 @@
+local M = require("match")
+assert(M.norm("Hello, Sun!") == "hello sun")
+assert(M.norm("القطّة") == M.norm("القطه"))
+assert(M.tokOk("kat", "cat")); assert(not M.tokOk("dog", "cat"))
+assert(M.kidOk("mooooo", "moo")); assert(M.kidOk("mu", "moo")); assert(M.kidOk("bana", "banana"))
+assert(M.score("i want the milk please", "I want milk") >= 0.6)
+assert(M.tokOk("القطة", "قطة"))
+local C = {good = {"cat"}, bad = {"dog", "fish"}, kind = "qa"}
+assert(M.decide(C, {text = "dog", scores = {2.0, 0.1, -1}}) == "correct")
+assert(M.decide(C, {text = "dog", scores = {-1.0, 1.0, -1}}) == "try-again")
+assert(M.decide(C, nil) == "unsure")
+print("MATCH OK")

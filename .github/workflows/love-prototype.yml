@@ -1,0 +1,125 @@
+name: LÖVE prototype (test + iPhone + Android)
+
+# Builds the Step 0 LÖVE prototype in love/ and publishes it to the
+# "love-prototype-latest" release:
+#   TalkingMe-LOVE-iPhone.ipa   unsigned; install from Windows with Sideloadly (free Apple ID, 7 days)
+#   TalkingMe-LOVE-android.apk  debug-signed; install directly
+# Public repository, so the macOS runner costs nothing.
+on:
+  push:
+    paths:
+      - "love/**"
+      - ".github/workflows/love-prototype.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LuaJIT, LÖVE, Xvfb
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q luajit xvfb
+          sudo apt-get install -y -q love || true   # its man-page post-install step can fail; the binary is fine
+          love --version
+      - name: Module tests (VAD, WSOLA, MATCH, WAV, ARABIC)
+        working-directory: love/test
+        run: for t in test_vad test_wsola test_match test_wav test_arabic; do LUA_PATH="../lib/?.lua;;" luajit $t.lua; done
+      - name: Headless self-test in LÖVE (fake mic -> VAD -> +6 playback -> face shader)
+        working-directory: love
+        run: |
+          ALSOFT_DRIVERS=null timeout 60 xvfb-run -a -s "-screen 0 720x1280x24" love . --selftest | tee selftest.out
+          grep -q '"utteranceDetected": true' selftest.out
+          grep -q '"shaderCompiled": true' selftest.out
+          python3 -c "import json,re,sys; d=json.load(open('$HOME/.local/share/love/talkingme/selftest.json')); assert d['mouthMaxOpen']>0.5, d; print('SELFTEST OK')"
+          mkdir -p ../out && cp ~/.local/share/love/talkingme/* ../out/
+      - name: Package game.love
+        run: cd love && zip -9 -q -r ../game.love . -x "test/*" "build/*" "selftest.out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game
+          path: |
+            game.love
+            out/
+
+  android:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: game }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Get love-android 11.5a
+        run: git clone --depth 1 --branch 11.5a --recursive --shallow-submodules https://github.com/love2d/love-android.git
+      - name: Embed the game and build (record flavour = microphone permission)
+        working-directory: love-android
+        run: |
+          mkdir -p app/src/embed/assets
+          cp ../game.love app/src/embed/assets/game.love
+          ./gradlew --no-daemon assembleEmbedRecordDebug
+          find app/build/outputs -name "*.apk" -exec cp {} ../TalkingMe-LOVE-android.apk \;
+          ls -la ../TalkingMe-LOVE-android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: TalkingMe-LOVE-android.apk }
+
+  ios:
+    needs: test
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: game }
+      - name: Get LÖVE 11.5 iOS source (libraries included)
+        run: |
+          curl -sSfL -o src.zip https://github.com/love2d/love/releases/download/11.5/love-11.5-ios-source.zip
+          unzip -q src.zip -x "__MACOSX/*"
+          ls love-11.5-ios-source/platform/xcode/ios/libraries
+      - name: Patch the audio session so the microphone records
+        run: python3 love/build/ios_patch.py love-11.5-ios-source
+      - name: Build love-ios (unsigned)
+        working-directory: love-11.5-ios-source/platform/xcode
+        run: |
+          xcodebuild -list -project love.xcodeproj
+          xcodebuild -project love.xcodeproj -target love-ios -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            SYMROOT="$GITHUB_WORKSPACE/xbuild" build | tail -40
+          ls "$GITHUB_WORKSPACE/xbuild/Release-iphoneos"
+      - name: Put the game inside, add the microphone text, make the .ipa
+        run: |
+          APP=$(find xbuild/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          echo "app: $APP"
+          cp game.love "$APP/game.love"
+          P="$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Talking Me listens so his face can say his words back. The sound stays on this phone.'" "$P" || \
+            /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription 'Talking Me listens so his face can say his words back. The sound stays on this phone.'" "$P"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Talking Me'" "$P" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 'Talking Me'" "$P"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier com.dajani.talkingme.love" "$P"
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -q -r -y TalkingMe-LOVE-iPhone.ipa Payload
+          ls -la TalkingMe-LOVE-iPhone.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: ios, path: TalkingMe-LOVE-iPhone.ipa }
+
+  release:
+    needs: [android, ios]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - name: Publish to the love-prototype-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ls -la . out || true
+          gh release view love-prototype-latest >/dev/null 2>&1 || \
+            gh release create love-prototype-latest --prerelease --target "${{ github.sha }}" \
+              --title "Talking Me — LÖVE prototype (Step 0)" --notes "Built automatically from love/."
+          gh release upload love-prototype-latest TalkingMe-LOVE-iPhone.ipa TalkingMe-LOVE-android.apk game.love \
+            out/selftest-mouth-open.png out/selftest-arabic.png --clobber
+          gh release edit love-prototype-latest --notes "Built from ${{ github.sha }} on ${{ github.ref_name }}. iPhone: install TalkingMe-LOVE-iPhone.ipa with Sideloadly. Android: open TalkingMe-LOVE-android.apk."
