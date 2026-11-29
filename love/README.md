@@ -4,6 +4,9 @@ This follows the build brief *Talking Me: Technical Handover* (29 Nov 2026): **p
 camera/mic path on his iPhone before any gameplay**, then decide LÖVE or Unity.
 
 ## What this prototype does
+- The Repeat → Words screen in the live web game's look: sky, clouds, the bear, big colour pictures,
+  three picture choices (right = chime + star, wrong = soft boop), "Your turn!", "I'm listening…".
+  Test numbers and the voice pitch are behind the grown-ups ⚙ (press and hold 1 s).
 - Listens with the microphone and detects when he talks (the tested `vad.lua`, 42.7 ms blocks).
 - Plays his words back in the cute voice (+6 semitones by default; normal / +4 / +6 / +8 buttons)
   through the talking face: the handover's face-warp shader with jaw drop, mouth cavity, blinks and
@@ -38,5 +41,6 @@ LÖVE 11.5 sets the iOS audio session to *SoloAmbient*, which gives no microphon
 
 ## Licences
 Lua modules `vad, fft, wsola, match, wav` and `face/facewarp.glsl`: from the handover pack (own code).
-Fonts: Nunito and Noto Sans Arabic, SIL Open Font License (`assets/fonts/OFL-*.txt`).
+Pictures: Twemoji (`assets/emoji/`), © Twitter/X and contributors, CC-BY 4.0 — https://github.com/jdecked/twemoji.
+Fonts: Fredoka, Nunito and Noto Sans Arabic, SIL Open Font License (`assets/fonts/OFL-*.txt`).
 `assets/test/apple.mp3`: one clip from this repository's voice pack (Kokoro-82M, Apache-2.0).

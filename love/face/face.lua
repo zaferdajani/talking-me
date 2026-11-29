@@ -10,32 +10,42 @@ function Face.demoImage(size)
   local cv = love.graphics.newCanvas(size, size)
   local S = size
   love.graphics.push("all"); love.graphics.setCanvas(cv); love.graphics.origin()
-  love.graphics.clear(0.80, 0.90, 0.98, 1)
-  local skin = {0.96, 0.80, 0.68}
-  love.graphics.setColor(0.30, 0.20, 0.14); love.graphics.ellipse("fill", 0.5 * S, 0.36 * S, 0.33 * S, 0.30 * S)  -- hair
-  love.graphics.setColor(skin); love.graphics.rectangle("fill", 0.42 * S, 0.70 * S, 0.16 * S, 0.30 * S)        -- neck
-  love.graphics.ellipse("fill", 0.21 * S, 0.47 * S, 0.05 * S, 0.07 * S); love.graphics.ellipse("fill", 0.79 * S, 0.47 * S, 0.05 * S, 0.07 * S)
-  love.graphics.ellipse("fill", 0.5 * S, 0.50 * S, 0.29 * S, 0.33 * S)                                          -- face
-  love.graphics.setColor(0.30, 0.20, 0.14); love.graphics.arc("fill", 0.5 * S, 0.33 * S, 0.30 * S, math.pi, 2 * math.pi) -- fringe
-  love.graphics.setColor(0.98, 0.70, 0.66, 0.55)
-  love.graphics.circle("fill", 0.33 * S, 0.58 * S, 0.05 * S); love.graphics.circle("fill", 0.67 * S, 0.58 * S, 0.05 * S)       -- cheeks
+  -- soft pink blanket background, like a photo taken at home
+  love.graphics.clear(0.97, 0.80, 0.84, 1)
+  local skin, skinD = {0.98, 0.83, 0.70}, {0.93, 0.72, 0.60}
+  -- t-shirt (navy with little stars) and a short neck
+  love.graphics.setColor(0.24, 0.30, 0.62); love.graphics.ellipse("fill", 0.5 * S, 1.02 * S, 0.46 * S, 0.24 * S)
+  love.graphics.setColor(1, 0.85, 0.35)
+  for _, p in ipairs({{0.30, 0.90}, {0.62, 0.86}, {0.74, 0.95}, {0.42, 0.97}}) do love.graphics.circle("fill", p[1] * S, p[2] * S, 0.014 * S) end
+  love.graphics.setColor(skinD); love.graphics.rectangle("fill", 0.44 * S, 0.70 * S, 0.12 * S, 0.12 * S, 0.03 * S)
+  -- ears, round child face
+  love.graphics.setColor(skin)
+  love.graphics.circle("fill", 0.215 * S, 0.50 * S, 0.055 * S); love.graphics.circle("fill", 0.785 * S, 0.50 * S, 0.055 * S)
+  love.graphics.ellipse("fill", 0.5 * S, 0.50 * S, 0.29 * S, 0.30 * S)
+  -- messy brown hair with a fringe
+  love.graphics.setColor(0.33, 0.21, 0.13)
+  love.graphics.arc("fill", 0.5 * S, 0.44 * S, 0.31 * S, math.pi * 1.02, math.pi * 1.98)
+  for k = 0, 6 do love.graphics.circle("fill", (0.27 + k * 0.077) * S, (0.31 + (k % 2) * 0.012) * S, 0.06 * S) end
+  -- big eyes
   for _, ex in ipairs({0.39, 0.61}) do
-    love.graphics.setColor(1, 1, 1); love.graphics.ellipse("fill", ex * S, 0.45 * S, 0.055 * S, 0.035 * S)
-    love.graphics.setColor(0.33, 0.22, 0.12); love.graphics.circle("fill", ex * S, 0.45 * S, 0.027 * S)
-    love.graphics.setColor(0.05, 0.05, 0.05); love.graphics.circle("fill", ex * S, 0.45 * S, 0.013 * S)
-    love.graphics.setColor(1, 1, 1); love.graphics.circle("fill", ex * S + 0.008 * S, 0.443 * S, 0.006 * S)
-    love.graphics.setColor(0.30, 0.20, 0.14); love.graphics.setLineWidth(0.012 * S)
-    love.graphics.arc("line", "open", ex * S, 0.40 * S, 0.06 * S, -2.5, -0.64)                                  -- brow
+    love.graphics.setColor(1, 1, 1); love.graphics.ellipse("fill", ex * S, 0.47 * S, 0.058 * S, 0.046 * S)
+    love.graphics.setColor(0.40, 0.25, 0.14); love.graphics.circle("fill", ex * S, 0.472 * S, 0.036 * S)
+    love.graphics.setColor(0.08, 0.05, 0.04); love.graphics.circle("fill", ex * S, 0.472 * S, 0.019 * S)
+    love.graphics.setColor(1, 1, 1); love.graphics.circle("fill", ex * S + 0.012 * S, 0.461 * S, 0.010 * S)
+    love.graphics.circle("fill", ex * S - 0.012 * S, 0.484 * S, 0.004 * S)
+    love.graphics.setColor(0.33, 0.21, 0.13); love.graphics.setLineWidth(0.011 * S)
+    love.graphics.arc("line", "open", ex * S, 0.44 * S, 0.055 * S, -2.6, -0.55)                                  -- brow
   end
-  love.graphics.setColor(0.85, 0.62, 0.52); love.graphics.setLineWidth(0.008 * S)
-  love.graphics.arc("line", "open", 0.5 * S, 0.555 * S, 0.03 * S, 0.3, math.pi - 0.3)                           -- nose
-  love.graphics.setColor(0.85, 0.42, 0.45); love.graphics.ellipse("fill", 0.5 * S, 0.64 * S, 0.075 * S, 0.022 * S) -- lips
-  love.graphics.setColor(0.55, 0.22, 0.25); love.graphics.setLineWidth(0.005 * S)
-  love.graphics.line(0.43 * S, 0.64 * S, 0.5 * S, 0.645 * S, 0.57 * S, 0.64 * S)                                 -- lip line
+  love.graphics.setColor(0.98, 0.62, 0.62, 0.45)
+  love.graphics.circle("fill", 0.31 * S, 0.585 * S, 0.055 * S); love.graphics.circle("fill", 0.69 * S, 0.585 * S, 0.055 * S)
+  love.graphics.setColor(skinD); love.graphics.ellipse("fill", 0.5 * S, 0.56 * S, 0.026 * S, 0.018 * S)          -- button nose
+  love.graphics.setColor(0.86, 0.45, 0.47); love.graphics.ellipse("fill", 0.5 * S, 0.645 * S, 0.06 * S, 0.02 * S) -- lips
+  love.graphics.setColor(0.62, 0.27, 0.30); love.graphics.setLineWidth(0.006 * S)
+  love.graphics.line(0.44 * S, 0.640 * S, 0.5 * S, 0.648 * S, 0.56 * S, 0.640 * S)
   love.graphics.setCanvas(); love.graphics.pop()
   local img = love.graphics.newImage(cv:newImageData())
-  return img, {e1 = {0.39, 0.45}, e2 = {0.61, 0.45}, m1 = {0.43, 0.64}, m2 = {0.57, 0.64}, my = 0.642, chin = 0.82,
-               b1 = {0.39, 0.385}, b2 = {0.61, 0.385}}
+  return img, {e1 = {0.39, 0.472}, e2 = {0.61, 0.472}, m1 = {0.44, 0.644}, m2 = {0.56, 0.644}, my = 0.645, chin = 0.79,
+               b1 = {0.39, 0.40}, b2 = {0.61, 0.40}, ewr = 0.5, ehr = 0.8}
 end
 
 function Face.new(img, marks)
@@ -124,11 +134,15 @@ function Face:draw(x, y, w, h)
   local g = self.g; local cw, ch = g.crop[3], g.crop[4]
   local s = math.min(w / cw, h / ch)
   local bob = math.sin(self.t * 1.6) * 0.012 * h - self.open * 0.02 * h
-  local rot = math.sin(self.t * 1.1) * 0.03 + math.sin(self.t * 25) * 0.08 * self.wiggle
+  local rot = -0.03 + math.sin(self.t * 1.1) * 0.012 + math.sin(self.t * 25) * 0.08 * self.wiggle
   local sc = s * (1 + 0.015 * self.open)
   love.graphics.push(); love.graphics.translate(x + w / 2, y + h / 2 + bob); love.graphics.rotate(rot); love.graphics.scale(sc)
   -- rounded card frame
-  love.graphics.setColor(1, 1, 1); love.graphics.rectangle("fill", -cw / 2 - 10 / sc, -ch / 2 - 10 / sc, cw + 20 / sc, ch + 20 / sc, 40 / sc)
+  local fr = 12 / sc
+  love.graphics.setColor(0.35, 0.40, 0.60, 0.18); love.graphics.rectangle("fill", -cw / 2 - fr, -ch / 2 - fr + 8 / sc, cw + 2 * fr, ch + 2 * fr, 46 / sc)
+  love.graphics.setColor(1, 1, 1); love.graphics.rectangle("fill", -cw / 2 - fr, -ch / 2 - fr, cw + 2 * fr, ch + 2 * fr, 46 / sc)
+  love.graphics.stencil(function() love.graphics.rectangle("fill", -cw / 2, -ch / 2, cw, ch, 36 / sc) end, "replace", 1)
+  love.graphics.setStencilTest("greater", 0)
   if self.shader then
     if not self.mesh or self.meshW ~= cw or self.meshH ~= ch then
       self.mesh = love.graphics.newMesh({{0, 0, 0, 0}, {cw, 0, 1, 0}, {cw, ch, 1, 1}, {0, ch, 0, 1}}, "fan")
@@ -149,6 +163,7 @@ function Face:draw(x, y, w, h)
     love.graphics.setColor(1, 1, 1)
     love.graphics.draw(self.img, love.graphics.newQuad(g.crop[1], g.crop[2], cw, ch, g.W, g.H), -cw / 2, -ch / 2)
   end
+  love.graphics.setStencilTest()
   love.graphics.pop()
   self.box = {x, y, w, h}
 end
